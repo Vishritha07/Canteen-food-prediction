@@ -1,11 +1,18 @@
 
-from pydantic import BaseModel
 from datetime import date
-from typing import Literal
+from pydantic import BaseModel
 
 
-class PredictionInput(BaseModel):
+class PredictionRequest(BaseModel):
     date: date
-    meal: Literal["Breakfast", "Lunch", "Dinner"]
-    canteen_section: Literal["A", "B", "C", "D"]
-    food_category: Literal["Rice", "Vegetables", "Meat", "Soup"]
+    food_item: str
+    meal_type: str
+    event_type: str
+    exam_type: str
+    product_type: str
+
+
+class PredictionResponse(BaseModel):
+    food_item: str
+    measurement_unit: str
+    predicted_quantity: float | int
