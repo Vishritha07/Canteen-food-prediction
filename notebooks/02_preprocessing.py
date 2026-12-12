@@ -1,99 +1,215 @@
 
-
 import pandas as pd
 from pathlib import Path
 
-# Project folder
-BASE_DIR = Path(__file__).resolve().parents[1]
+# ==========================================
+# 1. FILE PATHS
+# ==========================================
 
-# Load new dataset
-dataset_path = BASE_DIR / "dataset" / "food_preparation_training_dataset.csv"
-df = pd.read_csv(dataset_path)
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Clean column names
-df.columns = df.columns.str.strip()
+INPUT_FILE = BASE_DIR / "dataset" / "food_preparation_training_dataset.csv"
+OUTPUT_FILE = BASE_DIR / "dataset" / "preprocessed_food_dataset.csv"
 
-# Convert Date column
-df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+# ==========================================
+# 2. LOAD ORIGINAL DATASET
+# ==========================================
 
-# Extract date-related features
-df["DayOfMonth"] = df["Date"].dt.day
-df["Month"] = df["Date"].dt.month
-df["DayOfWeek"] = df["Date"].dt.dayofweek
+df = pd.read_csv(INPUT_FILE)
 
-# Select input features
-X = df[
-    [
-        "DayOfMonth",
-        "Month",
-        "DayOfWeek",
-        "Meal_Type",
-        "Event_Type",
-        "Exam_Type",
-        "Engineering_Attendance",
-        "Engineering_Canteen_Visits",
-        "Degree_Student_Visits",
-        "PU_Student_Visits",
-        "Diploma_Student_Visits",
-        "Food_Item",
-        "Product_Type",
-        "Historical_Popularity",
-        "Previous_Operating_Day_Quantity_Wasted"
-    ]
-].copy()
+print("Original dataset shape:", df.shape)
 
-# Select target variable
-y = df["Quantity_Available"].copy()
+# ==========================================
+# 3. HANDLE DATE COLUMN
+# ==========================================
 
-# Handle missing values
-categorical_columns = X.select_dtypes(include=["object"]).columns
-
-for column in categorical_columns:
-    X[column] = X[column].fillna("Unknown")
-
-numeric_columns = X.select_dtypes(include=["number"]).columns
-
-for column in numeric_columns:
-    X[column] = X[column].fillna(X[column].median())
-
-# Encode categorical variables
-X = pd.get_dummies(X, columns=categorical_columns, dtype=int)
-
-# Remove records with missing target or invalid date
-valid_rows = y.notna() & df["Date"].notna()
-
-X = X.loc[valid_rows].reset_index(drop=True)
-y = y.loc[valid_rows].reset_index(drop=True)
-dates = df.loc[valid_rows, "Date"].reset_index(drop=True)
-
-# Display results
-print("\nPreprocessing Completed Successfully!")
-
-print("\nInput Features:")
-print(X.head())
-
-print("\nTarget Values:")
-print(y.head())
-
-print("\nInput Shape:", X.shape)
-print("Target Shape:", y.shape)
-
-print("\nMissing Values in Inputs:")
-print(X.isnull().sum().sum())
-
-print("\nTarget Column: Quantity_Available")
-
-# Save processed dataset
-processed_dir = BASE_DIR / "dataset"
-processed_dir.mkdir(exist_ok=True)
-
-processed_df = X.copy()
-processed_df.insert(0, "Date", dates)
-processed_df["Quantity_Available"] = y
-
-processed_df.to_csv(
-    processed_dir / "preprocessed_food_dataset.csv",
-    index=False
+df["Date"] = pd.to_datetime(
+    df["Date"],
+    format="%Y-%m-%d",
+    errors="coerce"
 )
 
-print("\nProcessed dataset saved successfully!")
+invalid_dates = df["Date"].isna().sum()
+
+if invalid_dates > 0:
+    print(f"Removing {invalid_dates} rows with invalid dates.")
+
+df = df.dropna(subset=["Date"])
+
+# ==========================================
+# 4. HANDLE TARGET COLUMN
+# ==========================================
+
+df["Quantity_Available"] = pd.to_numeric(
+    df["Quantity_Available"],
+    errors="coerce"
+)
+
+df = df.dropna(subset=["Quantity_Available"])
+
+# ==========================================
+# 5. FILTER ADVANCE-PREPARED FOOD ITEMS
+# ==========================================
+
+if "Measurement_Unit" not in df.columns:
+    raise ValueError("Measurement_Unit column is missing.")
+
+df["Measurement_Unit"] = (
+    df["Measurement_Unit"]
+    .astype("string")
+    .str.strip()
+    .str.lower()
+)
+
+# Keep only food items prepared in advance
+df = df[
+    df["Measurement_Unit"].isin(["pieces", "kg"])
+].copy()
+
+print("\nRows after filtering:", len(df))
+
+print("\nMeasurement unit distribution:")
+print(df["Measurement_Unit"].value_counts())
+
+print("\nFood items retained:", df["Food_Item"].nunique())
+
+# ==========================================
+# 6. REMOVE DUPLICATE RECORDS
+# ==========================================
+
+before_duplicates = len(df)
+
+df = df.drop_duplicates()
+
+duplicates_removed = before_duplicates - len(df)
+
+print("Duplicate rows removed:", duplicates_removed)
+
+# ==========================================
+# 7. EXTRACT DATE FEATURES
+# ==========================================
+
+df["DayOfMonth"] = df["Date"].dt.day
+df["Month"] = df["Date"].dt.month
+df["DayOfWeek"] = df["Date"].dt.day_of_week
+
+# ==========================================
+# 8. SELECT MODEL FEATURES
+# ==========================================
+
+feature_columns = [
+    "DayOfMonth",
+    "Month",
+    "DayOfWeek",
+    "Meal_Type",
+    "Event_Type",
+    "Exam_Type",
+    "Food_Item",
+    "Product_Type",
+]
+
+target_column = "Quantity_Available"
+
+required_columns = (
+    feature_columns
+    + [target_column, "Measurement_Unit"]
+)
+
+missing_columns = [
+    col for col in required_columns
+    if col not in df.columns
+]
+
+if missing_columns:
+    raise ValueError(
+        f"Required columns missing from dataset: {missing_columns}"
+    )
+
+# ==========================================
+# 9. KEEP REQUIRED COLUMNS
+# ==========================================
+
+df = df[
+    ["Date"]
+    + feature_columns
+    + ["Measurement_Unit", target_column]
+].copy()
+
+# ==========================================
+# 10. HANDLE CATEGORICAL VALUES
+# ==========================================
+
+categorical_columns = [
+    "Meal_Type",
+    "Event_Type",
+    "Exam_Type",
+    "Food_Item",
+    "Product_Type",
+]
+
+for col in categorical_columns:
+
+    df[col] = (
+        df[col]
+        .astype("string")
+        .str.strip()
+        .fillna("None")
+    )
+
+    df[col] = df[col].replace("", "None")
+
+# ==========================================
+# 11. SORT DATA CHRONOLOGICALLY
+# ==========================================
+
+df = df.sort_values(
+    by=["Date", "Food_Item"]
+).reset_index(drop=True)
+
+# ==========================================
+# 12. SAVE PREPROCESSED DATASET
+# ==========================================
+
+OUTPUT_FILE.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+df.to_csv(OUTPUT_FILE, index=False)
+
+# ==========================================
+# 13. DISPLAY RESULTS
+# ==========================================
+
+print("\n===================================")
+print("DATA PREPROCESSING COMPLETED")
+print("===================================")
+
+print("\nOriginal rows:", len(pd.read_csv(INPUT_FILE)))
+print("Prepared rows:", len(df))
+print("Prepared columns:", len(df.columns))
+
+print("\nDate range:")
+print(df["Date"].min(), "to", df["Date"].max())
+
+print("\nNumber of unique dates:", df["Date"].nunique())
+
+print("\nNumber of food items:", df["Food_Item"].nunique())
+
+print("\nFood item distribution:")
+print(df["Food_Item"].value_counts())
+
+print("\nMeasurement unit distribution:")
+print(df["Measurement_Unit"].value_counts())
+
+print("\nSelected model features:")
+for feature in feature_columns:
+    print("-", feature)
+
+print("\nPrediction target:", target_column)
+
+print("\nMissing values:")
+print(df.isnull().sum())
+
+print("\nSaved file:")
+print(OUTPUT_FILE)
