@@ -32,7 +32,29 @@ MODEL_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ==========================================
-# 2. LOAD TRAIN AND TEST DATASETS
+# 2. MODEL FEATURES
+# ==========================================
+
+numeric_features = [
+    "DayOfMonth",
+    "Month",
+    "DayOfWeek"
+]
+
+categorical_features = [
+    "Meal_Type",
+    "Event_Type",
+    "Exam_Type",
+    "Food_Item",
+    "Product_Type"
+]
+
+feature_columns = numeric_features + categorical_features
+
+target_column = "Actual_Preparation"
+
+# ==========================================
+# 3. LOAD TRAINING AND TEST DATA
 # ==========================================
 
 train_df = pd.read_csv(TRAIN_FILE)
@@ -42,123 +64,147 @@ print("Training dataset shape:", train_df.shape)
 print("Testing dataset shape:", test_df.shape)
 
 # ==========================================
-# 3. DEFINE FEATURES AND TARGET
+# 4. VALIDATE REQUIRED COLUMNS
 # ==========================================
-
-feature_columns = [
-    "DayOfMonth",
-    "Month",
-    "DayOfWeek",
-    "Meal_Type",
-    "Event_Type",
-    "Exam_Type",
-    "Food_Item",
-    "Product_Type",
-]
-
-numeric_features = [
-    "DayOfMonth",
-    "Month",
-    "DayOfWeek",
-]
-
-categorical_features = [
-    "Meal_Type",
-    "Event_Type",
-    "Exam_Type",
-    "Food_Item",
-    "Product_Type",
-]
-
-target_column = "Quantity_Available"
 
 required_columns = (
-    feature_columns
-    + ["Measurement_Unit", target_column]
+    ["Date", "Measurement_Unit"]
+    + feature_columns
+    + [target_column]
 )
 
-for col in required_columns:
-    if col not in train_df.columns:
-        raise ValueError(
-            f"Column missing from training data: {col}"
-        )
+for dataset_name, dataset in [
+    ("Training", train_df),
+    ("Testing", test_df)
+]:
 
-    if col not in test_df.columns:
+    missing_columns = [
+        col for col in required_columns
+        if col not in dataset.columns
+    ]
+
+    if missing_columns:
         raise ValueError(
-            f"Column missing from testing data: {col}"
+            f"{dataset_name} dataset is missing columns: "
+            f"{missing_columns}"
         )
 
 # ==========================================
-# 4. DEFINE MODEL TRAINING FUNCTION
+# 5. CHECK MISSING VALUES
 # ==========================================
 
-def train_and_evaluate(unit):
+print("\nMissing values in training dataset:")
+print(train_df[required_columns].isnull().sum())
 
-    print("\n")
-    print("=" * 45)
-    print(f"TRAINING {unit.upper()} MODEL")
-    print("=" * 45)
+print("\nMissing values in testing dataset:")
+print(test_df[required_columns].isnull().sum())
 
-    # Filter training and testing records by unit
-    unit_train = train_df[
-        train_df["Measurement_Unit"] == unit
-    ].copy()
+# ==========================================
+# 6. CLEAN DATE AND TARGET
+# ==========================================
 
-    unit_test = test_df[
-        test_df["Measurement_Unit"] == unit
-    ].copy()
+train_df["Date"] = pd.to_datetime(
+    train_df["Date"],
+    errors="coerce"
+)
 
-    print("\nTraining rows:", len(unit_train))
-    print("Testing rows:", len(unit_test))
+test_df["Date"] = pd.to_datetime(
+    test_df["Date"],
+    errors="coerce"
+)
 
-    if unit_train.empty or unit_test.empty:
+for dataset_name, dataset in [
+    ("Training", train_df),
+    ("Testing", test_df)
+]:
+
+    if dataset["Date"].isna().any():
         raise ValueError(
-            f"Training or testing data is empty for {unit}"
+            f"Invalid dates found in {dataset_name} dataset."
         )
 
-    # Prepare features and target
-    X_train = unit_train[feature_columns].copy()
-    X_test = unit_test[feature_columns].copy()
-
-    y_train = pd.to_numeric(
-        unit_train[target_column],
+    dataset[target_column] = pd.to_numeric(
+        dataset[target_column],
         errors="coerce"
     )
 
-    y_test = pd.to_numeric(
-        unit_test[target_column],
-        errors="coerce"
-    )
-
-    # Remove invalid target values
-    train_valid = y_train.notna()
-    test_valid = y_test.notna()
-
-    X_train = X_train.loc[train_valid]
-    y_train = y_train.loc[train_valid]
-
-    X_test = X_test.loc[test_valid]
-    y_test = y_test.loc[test_valid]
-
-    if X_train.empty or X_test.empty:
+    if dataset[target_column].isna().any():
         raise ValueError(
-            f"No valid target values for {unit}"
+            f"Missing or invalid target values in {dataset_name} dataset."
         )
 
-    # ======================================
-    # 5. PREPROCESSING PIPELINE
-    # ======================================
+    if dataset["Measurement_Unit"].isna().any():
+        raise ValueError(
+            f"Missing measurement units in {dataset_name} dataset."
+        )
+
+    invalid_units = set(dataset["Measurement_Unit"].unique()) - {
+        "kg", "pieces"
+    }
+
+    if invalid_units:
+        raise ValueError(
+            f"Invalid measurement units in {dataset_name}: "
+            f"{invalid_units}"
+        )
+
+# ==========================================
+# 7. SEPARATE KG AND PIECES DATA
+# ==========================================
+
+train_kg = train_df[
+    train_df["Measurement_Unit"] == "kg"
+].copy()
+
+test_kg = test_df[
+    test_df["Measurement_Unit"] == "kg"
+].copy()
+
+train_pieces = train_df[
+    train_df["Measurement_Unit"] == "pieces"
+].copy()
+
+test_pieces = test_df[
+    test_df["Measurement_Unit"] == "pieces"
+].copy()
+
+print("\n===================================")
+print("DATASET SEPARATION")
+print("===================================")
+
+print("\nKG records:")
+print("Training:", len(train_kg))
+print("Testing:", len(test_kg))
+
+print("\nPieces records:")
+print("Training:", len(train_pieces))
+print("Testing:", len(test_pieces))
+
+# ==========================================
+# 8. CREATE RANDOM FOREST PIPELINE
+# ==========================================
+
+def create_model():
 
     numeric_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median"))
+            (
+                "imputer",
+                SimpleImputer(strategy="median")
+            )
         ]
     )
 
     categorical_transformer = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="most_frequent")),
-            ("onehot", OneHotEncoder(handle_unknown="ignore"))
+            (
+                "imputer",
+                SimpleImputer(strategy="most_frequent")
+            ),
+            (
+                "onehot",
+                OneHotEncoder(handle_unknown="ignore")
+            )
         ]
     )
 
@@ -173,13 +219,9 @@ def train_and_evaluate(unit):
                 "categorical",
                 categorical_transformer,
                 categorical_features
-            ),
+            )
         ]
     )
-
-    # ======================================
-    # 6. RANDOM FOREST MODEL
-    # ======================================
 
     random_forest = RandomForestRegressor(
         n_estimators=300,
@@ -187,32 +229,73 @@ def train_and_evaluate(unit):
         n_jobs=-1
     )
 
-    model_pipeline = Pipeline(
+    model = Pipeline(
         steps=[
             ("preprocessor", preprocessor),
             ("model", random_forest)
         ]
     )
 
-    # ======================================
-    # 7. TRAIN MODEL
-    # ======================================
+    return model
+
+# ==========================================
+# 9. TRAIN AND EVALUATE FUNCTION
+# ==========================================
+
+all_metrics = []
+all_predictions = []
+all_feature_importance = []
+
+
+def train_and_evaluate(
+    unit,
+    train_data,
+    test_data
+):
+
+    print("\n===================================")
+    print(f"TRAINING {unit.upper()} MODEL")
+    print("===================================")
+
+    if train_data.empty or test_data.empty:
+        raise ValueError(
+            f"Insufficient training or testing data for {unit}."
+        )
+
+    # ------------------------------
+    # Prepare features and target
+    # ------------------------------
+
+    X_train = train_data[feature_columns].copy()
+    X_test = test_data[feature_columns].copy()
+
+    y_train = train_data[target_column]
+    y_test = test_data[target_column]
+
+    print("\nTraining records:", len(X_train))
+    print("Testing records:", len(X_test))
+
+    # ------------------------------
+    # Create and train model
+    # ------------------------------
+
+    model = create_model()
 
     print("\nTraining Random Forest model...")
 
-    model_pipeline.fit(X_train, y_train)
+    model.fit(X_train, y_train)
 
     print("Training completed!")
 
-    # ======================================
-    # 8. MAKE PREDICTIONS
-    # ======================================
+    # ------------------------------
+    # Make predictions
+    # ------------------------------
 
-    predictions = model_pipeline.predict(X_test)
+    predictions = model.predict(X_test)
 
-    # ======================================
-    # 9. EVALUATE MODEL
-    # ======================================
+    # ------------------------------
+    # Evaluate model
+    # ------------------------------
 
     mae = mean_absolute_error(
         y_test,
@@ -220,62 +303,80 @@ def train_and_evaluate(unit):
     )
 
     rmse = np.sqrt(
-        mean_squared_error(y_test, predictions)
+        mean_squared_error(
+            y_test,
+            predictions
+        )
     )
 
-    r2 = r2_score(y_test, predictions)
+    r2 = r2_score(
+        y_test,
+        predictions
+    )
 
     print("\n========== MODEL EVALUATION ==========")
-    print(f"Measurement unit: {unit}")
+    print("Measurement unit:", unit)
     print(f"MAE  : {mae:.4f}")
     print(f"RMSE : {rmse:.4f}")
     print(f"R2   : {r2:.4f}")
     print("======================================")
 
-    # ======================================
-    # 10. SAVE EVALUATION METRICS
-    # ======================================
+    # ------------------------------
+    # Store evaluation metrics
+    # ------------------------------
 
-    metrics = {
+    all_metrics.append({
         "Measurement_Unit": unit,
         "Training_Rows": len(X_train),
         "Testing_Rows": len(X_test),
         "MAE": mae,
         "RMSE": rmse,
         "R2": r2
-    }
-
-    # ======================================
-    # 11. SAVE ACTUAL VS PREDICTED RESULTS
-    # ======================================
-
-    predictions_df = pd.DataFrame({
-        "Date": unit_test.loc[test_valid, "Date"].values,
-        "Measurement_Unit": unit,
-        "Food_Item": unit_test.loc[test_valid, "Food_Item"].values,
-        "Meal_Type": unit_test.loc[test_valid, "Meal_Type"].values,
-        "Actual_Quantity": y_test.values,
-        "Predicted_Quantity": predictions,
-        "Difference": y_test.values - predictions
     })
 
-    # ======================================
-    # 12. SAVE FEATURE IMPORTANCE
-    # ======================================
+    # ------------------------------
+    # Save test predictions
+    # ------------------------------
 
-    trained_preprocessor = model_pipeline.named_steps[
-        "preprocessor"
-    ]
+    predictions_df = test_data[
+        [
+            "Date",
+            "Food_Item",
+            "Meal_Type",
+            "Event_Type",
+            "Exam_Type"
+        ]
+    ].copy()
 
-    trained_rf = model_pipeline.named_steps["model"]
+    predictions_df["Measurement_Unit"] = unit
+    predictions_df["Actual_Preparation"] = y_test.values
+    predictions_df["Predicted_Preparation"] = predictions
+
+    predictions_df["Error"] = (
+        predictions_df["Actual_Preparation"]
+        - predictions_df["Predicted_Preparation"]
+    )
+
+    predictions_df["Absolute_Error"] = (
+        predictions_df["Error"].abs()
+    )
+
+    all_predictions.append(predictions_df)
+
+    # ------------------------------
+    # Calculate feature importance
+    # ------------------------------
+
+    preprocessor = model.named_steps["preprocessor"]
+    random_forest = model.named_steps["model"]
 
     transformed_feature_names = (
-        trained_preprocessor.get_feature_names_out()
+        preprocessor.get_feature_names_out()
     )
 
     importance_df = pd.DataFrame({
         "Feature": transformed_feature_names,
-        "Importance": trained_rf.feature_importances_
+        "Importance": random_forest.feature_importances_
     })
 
     importance_df = importance_df.sort_values(
@@ -283,94 +384,125 @@ def train_and_evaluate(unit):
         ascending=False
     )
 
-    # ======================================
-    # 13. SAVE MODEL AND FEATURE COLUMNS
-    # ======================================
+    importance_df["Measurement_Unit"] = unit
+
+    all_feature_importance.append(importance_df)
+
+    print("\nTop 10 Important Features:")
+
+    print(
+        importance_df[
+            ["Feature", "Importance"]
+        ].head(10).to_string(index=False)
+    )
+
+    # ------------------------------
+    # Save trained model
+    # ------------------------------
 
     model_file = (
         MODEL_DIR / f"food_preparation_{unit}_model.pkl"
     )
 
+    joblib.dump(model, model_file)
+
+    # Save updated feature-column list.
     feature_file = (
         MODEL_DIR / f"feature_columns_{unit}.pkl"
     )
 
-    joblib.dump(model_pipeline, model_file)
     joblib.dump(feature_columns, feature_file)
 
     print("\nSaved model:", model_file)
     print("Saved feature columns:", feature_file)
 
-    print("\nTop 10 important features:")
-    print(importance_df.head(10).to_string(index=False))
-
-    return (
-        metrics,
-        predictions_df,
-        importance_df.assign(Measurement_Unit=unit)
-    )
-
 
 # ==========================================
-# 14. TRAIN BOTH MODELS
+# 10. TRAIN KG MODEL
 # ==========================================
 
-all_metrics = []
-all_predictions = []
-all_importance = []
-
-for unit in ["pieces", "kg"]:
-
-    metrics, predictions, importance = train_and_evaluate(unit)
-
-    all_metrics.append(metrics)
-    all_predictions.append(predictions)
-    all_importance.append(importance)
+train_and_evaluate(
+    unit="kg",
+    train_data=train_kg,
+    test_data=test_kg
+)
 
 # ==========================================
-# 15. SAVE COMBINED REPORTS
+# 11. TRAIN PIECES MODEL
 # ==========================================
 
-pd.DataFrame(all_metrics).to_csv(
+train_and_evaluate(
+    unit="pieces",
+    train_data=train_pieces,
+    test_data=test_pieces
+)
+
+# ==========================================
+# 12. SAVE EVALUATION REPORT
+# ==========================================
+
+metrics_df = pd.DataFrame(all_metrics)
+
+metrics_df.to_csv(
     REPORT_DIR / "model_evaluation.csv",
     index=False
 )
 
-pd.concat(
+# ==========================================
+# 13. SAVE TEST PREDICTIONS
+# ==========================================
+
+predictions_df = pd.concat(
     all_predictions,
     ignore_index=True
-).to_csv(
+)
+
+predictions_df.to_csv(
     REPORT_DIR / "test_predictions.csv",
     index=False
 )
 
-pd.concat(
-    all_importance,
+# ==========================================
+# 14. SAVE FEATURE IMPORTANCE
+# ==========================================
+
+importance_df = pd.concat(
+    all_feature_importance,
     ignore_index=True
-).to_csv(
+)
+
+importance_df.to_csv(
     REPORT_DIR / "feature_importance.csv",
     index=False
 )
 
 # ==========================================
-# 16. FINAL RESULTS
+# 15. DISPLAY FINAL RESULTS
 # ==========================================
 
-print("\n")
-print("=" * 45)
-print("BOTH MODELS TRAINED SUCCESSFULLY")
-print("=" * 45)
+print("\n===================================")
+print("TRAINING AND EVALUATION COMPLETED")
+print("===================================")
 
-print("\nModel evaluation:")
-print(pd.DataFrame(all_metrics).to_string(index=False))
+print("\nMODEL EVALUATION:")
 
-print("\nSaved reports:")
+print(
+    metrics_df.to_string(index=False)
+)
+
+print("\nTotal test predictions:", len(predictions_df))
+
+print("\nSaved model files:")
+print("- models/food_preparation_kg_model.pkl")
+print("- models/food_preparation_pieces_model.pkl")
+
+print("\nSaved feature files:")
+print("- models/feature_columns_kg.pkl")
+print("- models/feature_columns_pieces.pkl")
+
+print("\nSaved report files:")
 print("- reports/model_evaluation.csv")
 print("- reports/test_predictions.csv")
 print("- reports/feature_importance.csv")
-
-print("\nModel files:")
-print("- models/food_preparation_pieces_model.pkl")
-print("- models/food_preparation_kg_model.pkl")
 
 print("\nModel development completed successfully!")
