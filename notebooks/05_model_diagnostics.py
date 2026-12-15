@@ -28,7 +28,7 @@ df = pd.read_csv(PREDICTION_FILE)
 df["Date"] = pd.to_datetime(df["Date"])
 
 df["Error"] = (
-    df["Actual_Quantity"] - df["Predicted_Quantity"]
+    df["Actual_Preparation"] - df["Predicted_Preparation"]
 )
 
 df["Absolute_Error"] = df["Error"].abs()
