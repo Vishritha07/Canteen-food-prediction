@@ -3,9 +3,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from backend.schemas import PredictionRequest
-from backend.model_loader import load_model_artifacts, load_dataset_metadata
+from backend.model_loader import load_model_artifacts, load_dataset_metadata , load_menu_metadata
 from backend.prediction import predict_food_quantity
 from backend import persistence
+from typing import Literal
 
 app = FastAPI(title="Canteen Food Prediction API", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -13,6 +14,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 try:
     models, feature_columns = load_model_artifacts()
     metadata = load_dataset_metadata()
+    menu_items = load_menu_metadata(metadata["food_details"])
     persistence.initialize()
 except Exception as exc:
     raise RuntimeError(f"Could not initialize prediction backend: {exc}")
@@ -39,10 +41,10 @@ class DailySave(BaseModel):
     wasted_quantity: float = Field(ge=0)
 
 class FoodSave(BaseModel):
-    name: str
-    meal_period: str
-    category: str
-    unit: str
+    name: str = Field(min_length=1)
+    meal_period: Literal["Breakfast", "Lunch", "Snacks"]
+    category: Literal["Prepared Food", "Made to Order", "Prepacked"]
+    unit: Literal["kg", "pieces"]
 
 @app.get("/")
 def home(): return {"message": "Canteen Food Prediction API is running."}
@@ -94,34 +96,134 @@ def get_records():
 
 @app.get("/api/food-items")
 def get_food_items():
-    base=[]
-    for name, details in metadata["food_details"].items():
-        for meal in details.get("meal_types", []):
-            base.append({"name":name,"meal_period":meal,"category":details["product_types"][0] if details["product_types"] else "Go-to-order","unit":details["measurement_unit"],"active":True,"model_supported":True})
-    overrides = persistence.rows("SELECT * FROM food_overrides")
-    by_name={x["name"]:x for x in overrides}
-    merged=[]
-    for item in base:
-        override=by_name.get(item["name"])
+    overrides = persistence.rows(
+        "SELECT * FROM food_overrides"
+    )
+
+    by_name = {item["name"]: item for item in overrides}
+
+    merged = []
+
+    for original in menu_items:
+        item = original.copy()
+
+        override = by_name.get(item["name"])
+
         if override:
-            item.update(meal_period=override["meal_period"],category=override["category"],unit=override["unit"],active=bool(override["active"]))
-        if item["active"]: merged.append(item)
+            item["active"] = bool(override["active"])
+
+        if item["active"]:
+            merged.append(item)
+
+    # Include admin-added foods that are not in the original dataset.
+    original_names = {item["name"] for item in menu_items}
+
+    for override in overrides:
+        if override["name"] not in original_names and override["active"]:
+            merged.append({
+                "name": override["name"],
+                "meal_period": override["meal_period"],
+                "category": override["category"],
+                "unit": override["unit"],
+                "active": True,
+                "model_supported": False
+            })
+
     return merged
 
 @app.post("/api/food-items")
 def add_food(item: FoodSave):
-    with persistence.connect() as db:
-        db.execute("INSERT OR REPLACE INTO food_overrides(name,meal_period,category,unit,active) VALUES(?,?,?,?,1)", (item.name,item.meal_period,item.category,item.unit))
-    return {"message":"Food item saved. New items are administrative records and are not model-predictable until training data/model support is added."}
+    name = item.name.strip()
 
+    if not name:
+        raise HTTPException(
+            status_code=400,
+            detail="Food name cannot be empty."
+        )
+
+    # Prevent duplicate names from the original menu.
+    existing_menu_item = next(
+        (food for food in menu_items if food["name"].lower() == name.lower()),
+        None
+    )
+
+    if existing_menu_item:
+        raise HTTPException(
+            status_code=400,
+            detail="This food item already exists in the original menu."
+        )
+
+    existing_override = persistence.rows(
+        "SELECT * FROM food_overrides WHERE LOWER(name) = LOWER(?)",
+        (name,)
+    )
+
+    if existing_override:
+        raise HTTPException(
+            status_code=400,
+            detail="This food item already exists."
+        )
+
+    with persistence.connect() as db:
+        db.execute(
+            """
+            INSERT INTO food_overrides
+            (name, meal_period, category, unit, active)
+            VALUES (?, ?, ?, ?, 1)
+            """,
+            (name, item.meal_period, item.category, item.unit)
+        )
+
+    return {
+        "message": "Food item added successfully.",
+        "food_item": {
+            "name": name,
+            "meal_period": item.meal_period,
+            "category": item.category,
+            "unit": item.unit,
+            "active": True,
+            "model_supported": False
+        }
+    }
 @app.patch("/api/food-items/{name}")
 def deactivate_food(name: str):
-    details = metadata["food_details"].get(name)
-    if not details:
-        raise HTTPException(status_code=404, detail="Food item not found.")
-    meal = details.get("meal_types", ["Breakfast"])[0]
-    category = details.get("product_types", ["Go-to-order"])[0]
-    unit = details["measurement_unit"]
-    with persistence.connect() as db:
-        db.execute("INSERT INTO food_overrides(name,meal_period,category,unit,active) VALUES(?,?,?,?,0) ON CONFLICT(name) DO UPDATE SET active=0", (name, meal, category, unit))
-    return {"message":"Food item deactivated."}
+    existing = persistence.rows(
+        "SELECT * FROM food_overrides WHERE name = ?",
+        (name,)
+    )
+
+    # Check whether the food exists in the original menu.
+    menu_item = next(
+        (item for item in menu_items if item["name"] == name),
+        None
+    )
+
+    if not menu_item and not existing:
+        raise HTTPException(
+            status_code=404,
+            detail="Food item not found."
+        )
+
+    if existing:
+        with persistence.connect() as db:
+            db.execute(
+                "UPDATE food_overrides SET active = 0 WHERE name = ?",
+                (name,)
+            )
+    else:
+        with persistence.connect() as db:
+            db.execute(
+                """
+                INSERT INTO food_overrides
+                (name, meal_period, category, unit, active)
+                VALUES (?, ?, ?, ?, 0)
+                """,
+                (
+                    menu_item["name"],
+                    menu_item["meal_period"],
+                    menu_item["category"],
+                    menu_item["unit"]
+                )
+            )
+
+    return {"message": f"{name} deactivated successfully."}
