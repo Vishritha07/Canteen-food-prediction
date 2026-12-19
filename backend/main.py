@@ -1,5 +1,7 @@
 
-from datetime import date as Date
+import csv
+from datetime import date as Date, datetime, timedelta
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -409,6 +411,257 @@ def get_records():
         ON d.prediction_id = p.id
         ORDER BY p.date DESC, p.id DESC
     """)
+
+
+
+# --------------------------------------------------
+# HISTORICAL RECORDS
+# --------------------------------------------------
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+HISTORICAL_DATASET_FILE = (
+    BASE_DIR / "dataset" / "food_preparation_training_dataset.csv"
+)
+
+
+def load_historical_dataset():
+    """
+    Read the original historical CSV without changing or writing to it.
+    The CSV is the source of truth for the original historical records.
+    """
+
+    if not HISTORICAL_DATASET_FILE.exists():
+        raise RuntimeError(
+            "Historical dataset not found: "
+            f"{HISTORICAL_DATASET_FILE}"
+        )
+
+    records = []
+
+    with HISTORICAL_DATASET_FILE.open(
+        "r",
+        encoding="utf-8-sig",
+        newline=""
+    ) as dataset_file:
+        reader = csv.DictReader(dataset_file)
+
+        required_columns = {
+            "Date",
+            "Day",
+            "Meal_Type",
+            "Event_Type",
+            "Exam_Type",
+            "Food_Item",
+            "Product_Type",
+            "Historical_Popularity",
+            "Quantity_Available",
+            "Measurement_Unit",
+            "Actual_Preparation"
+        }
+
+        missing_columns = required_columns - set(reader.fieldnames or [])
+
+        if missing_columns:
+            raise RuntimeError(
+                "Historical dataset is missing columns: "
+                + ", ".join(sorted(missing_columns))
+            )
+
+        for row in reader:
+            parsed_date = datetime.strptime(
+                row["Date"].strip(),
+                "%d-%m-%Y"
+            ).date()
+
+            records.append({
+                "date": parsed_date.isoformat(),
+                "day": row["Day"].strip(),
+                "meal_type": row["Meal_Type"].strip(),
+                "event_type": row["Event_Type"].strip() or "-",
+                "exam_type": row["Exam_Type"].strip() or "-",
+                "food_item": row["Food_Item"].strip(),
+                "product_type": row["Product_Type"].strip(),
+                "historical_popularity": (
+                    row["Historical_Popularity"].strip() or "-"
+                ),
+                "quantity_available": (
+                    row["Quantity_Available"].strip() or "-"
+                ),
+                "measurement_unit": row["Measurement_Unit"].strip(),
+                "actual_preparation": (
+                    row["Actual_Preparation"].strip() or "-"
+                )
+            })
+
+    return records
+
+
+@app.get("/api/historical-records")
+def get_historical_records(
+    page: int = 1,
+    page_size: int = 100
+):
+    """
+    Return original CSV history plus daily records after the CSV date range.
+
+    Original CSV rows are read-only. New daily records are read from SQLite.
+    """
+
+    if page < 1:
+        raise HTTPException(
+            status_code=400,
+            detail="Page must be 1 or greater."
+        )
+
+    if page_size < 1 or page_size > 500:
+        raise HTTPException(
+            status_code=400,
+            detail="Page size must be between 1 and 500."
+        )
+
+    try:
+        historical_records = load_historical_dataset()
+
+        if not historical_records:
+            raise RuntimeError("The historical dataset is empty.")
+
+        latest_historical_date = max(
+            Date.fromisoformat(record["date"])
+            for record in historical_records
+        )
+
+        # Read daily date metadata and saved food quantities from SQLite.
+        saved_daily_rows = persistence.rows("""
+            SELECT
+                dd.date,
+                dd.event_type,
+                dd.exam_type,
+                dfe.food_item,
+                dfe.quantity_available,
+                dfe.actual_preparation
+            FROM daily_dates AS dd
+            LEFT JOIN daily_food_entries AS dfe
+                ON dfe.date = dd.date
+            ORDER BY dd.date ASC, dfe.food_item ASC
+        """)
+
+        daily_dates = {}
+
+        for saved_row in saved_daily_rows:
+            saved_date = Date.fromisoformat(saved_row["date"])
+
+            daily_dates.setdefault(
+                saved_date,
+                {
+                    "event_type": saved_row["event_type"] or "-",
+                    "exam_type": saved_row["exam_type"] or "-",
+                    "entries": {}
+                }
+            )
+
+            if saved_row["food_item"]:
+                daily_dates[saved_date]["entries"][
+                    saved_row["food_item"]
+                ] = saved_row
+
+        # Use the original menu only. Admin-added menu items are not part
+        # of the original historical dataset.
+        original_menu = menu_items
+
+        # Reuse the latest historical popularity value for each original
+        # food item when displaying dates after the CSV ends.
+        popularity_by_food = {}
+
+        for record in historical_records:
+            popularity_by_food[record["food_item"]] = (
+                record["historical_popularity"]
+            )
+
+        latest_daily_date = max(
+            daily_dates.keys(),
+            default=latest_historical_date
+        )
+
+        end_date = max(Date.today(), latest_daily_date)
+
+        # Add one row per original menu item for each date after the
+        # historical CSV ends. Unentered quantities remain "-".
+        current_date = latest_historical_date + timedelta(days=1)
+
+        while current_date <= end_date:
+            date_data = daily_dates.get(current_date, {
+                "event_type": "-",
+                "exam_type": "-",
+                "entries": {}
+            })
+
+            for menu_item in original_menu:
+                food_name = menu_item["name"]
+                saved_entry = date_data["entries"].get(food_name)
+
+                historical_records.append({
+                    "date": current_date.isoformat(),
+                    "day": current_date.strftime("%A"),
+                    "meal_type": menu_item["meal_period"],
+                    "event_type": date_data["event_type"],
+                    "exam_type": date_data["exam_type"],
+                    "food_item": food_name,
+                    "product_type": menu_item["category"],
+                    "historical_popularity": (
+                        popularity_by_food.get(food_name, "-")
+                    ),
+                    "quantity_available": (
+                        saved_entry["quantity_available"]
+                        if saved_entry
+                        and saved_entry["quantity_available"] is not None
+                        else "-"
+                    ),
+                    "measurement_unit": menu_item["unit"],
+                    "actual_preparation": (
+                        saved_entry["actual_preparation"]
+                        if saved_entry
+                        and saved_entry["actual_preparation"] is not None
+                        else "-"
+                    )
+                })
+
+            current_date += timedelta(days=1)
+
+        # Newest records appear first.
+        historical_records.sort(
+            key=lambda record: (
+                record["date"],
+                record["food_item"]
+            ),
+            reverse=True
+        )
+
+        total_records = len(historical_records)
+        total_pages = (
+            (total_records + page_size - 1) // page_size
+            if total_records else 0
+        )
+
+        start_index = (page - 1) * page_size
+        end_index = start_index + page_size
+
+        return {
+            "records": historical_records[start_index:end_index],
+            "page": page,
+            "page_size": page_size,
+            "total_records": total_records,
+            "total_pages": total_pages
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not load historical records: {exc}"
+        )
+
 
 
 # --------------------------------------------------
