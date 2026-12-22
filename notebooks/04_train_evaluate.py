@@ -1,4 +1,6 @@
 
+from re import search
+
 import pandas as pd
 import numpy as np
 import joblib
@@ -15,6 +17,8 @@ from sklearn.metrics import (
     mean_squared_error,
     r2_score
 )
+from sklearn.model_selection import RandomizedSearchCV, TimeSeriesSplit
+
 
 # ==========================================
 # 1. FILE PATHS
@@ -45,8 +49,7 @@ categorical_features = [
     "Meal_Type",
     "Event_Type",
     "Exam_Type",
-    "Food_Item",
-    "Product_Type"
+    "Food_Item"
 ]
 
 feature_columns = numeric_features + categorical_features
@@ -188,55 +191,35 @@ def create_model():
 
     numeric_transformer = Pipeline(
         steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="median")
-            )
+            ("imputer", SimpleImputer(strategy="median"))
         ]
     )
 
     categorical_transformer = Pipeline(
         steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="most_frequent")
-            ),
-            (
-                "onehot",
-                OneHotEncoder(handle_unknown="ignore")
-            )
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore"))
         ]
     )
 
     preprocessor = ColumnTransformer(
         transformers=[
-            (
-                "numeric",
-                numeric_transformer,
-                numeric_features
-            ),
-            (
-                "categorical",
-                categorical_transformer,
-                categorical_features
-            )
+            ("numeric", numeric_transformer, numeric_features),
+            ("categorical", categorical_transformer, categorical_features)
         ]
     )
 
     random_forest = RandomForestRegressor(
-        n_estimators=300,
         random_state=42,
         n_jobs=-1
     )
 
-    model = Pipeline(
+    return Pipeline(
         steps=[
             ("preprocessor", preprocessor),
             ("model", random_forest)
         ]
     )
-
-    return model
 
 # ==========================================
 # 9. TRAIN AND EVALUATE FUNCTION
@@ -278,14 +261,59 @@ def train_and_evaluate(
     # ------------------------------
     # Create and train model
     # ------------------------------
-
+    
     model = create_model()
+    print("\nPreparing chronological validation folds...")
+    unique_dates = np.sort(
+        train_data["Date"].drop_duplicates().values
+    )
+    tscv = TimeSeriesSplit(n_splits=3)
+    cv_splits = []
+    for train_date_idx, val_date_idx in tscv.split(unique_dates):
+        fold_train_dates = unique_dates[train_date_idx]
+        fold_val_dates = unique_dates[val_date_idx]
+        
+        fold_train_idx = np.flatnonzero(
+            train_data["Date"].isin(fold_train_dates).values
+        )
+        fold_val_idx = np.flatnonzero(
+            train_data["Date"].isin(fold_val_dates).values
+        )
+        cv_splits.append((fold_train_idx, fold_val_idx))
+    param_grid = {
+        "model__n_estimators": [200, 300, 400],
+        "model__max_depth": [None, 10, 20],
+        "model__min_samples_split": [2, 5, 10],
+        "model__min_samples_leaf": [1, 2, 4],
+        "model__max_features": [0.7, 1.0]
+    }
 
-    print("\nTraining Random Forest model...")
+    print("\nTuning Random Forest parameters...")
 
-    model.fit(X_train, y_train)
+    search = RandomizedSearchCV(
+        estimator=model,
+        param_distributions=param_grid,
+        n_iter=12,
+        scoring="neg_mean_absolute_error",
+        cv=cv_splits,
+        random_state=42,
+        n_jobs=1,
+        verbose=1
+    )
 
-    print("Training completed!")
+    search.fit(X_train, y_train)
+
+    model = search.best_estimator_
+
+    print("\nBest parameters:")
+    print(search.best_params_)
+
+    print(
+        "\nBest chronological validation MAE:",
+        round(-search.best_score_, 4)
+    )
+
+    print("\nBest model training completed!")
 
     # ------------------------------
     # Make predictions
