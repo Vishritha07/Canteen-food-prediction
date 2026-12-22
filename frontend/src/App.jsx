@@ -10,9 +10,6 @@ const API = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 const PAGES = [
   "Overview",
   "Predictions",
-  "Food Items",
-  "Daily Records",
-  "Historical Records",
 ];
 const PAGE_ICONS = ["⌂", "✳", "▤", "◷", "▥"];
 const ATTENDANCE_DISPLAY = [
@@ -218,6 +215,30 @@ function App() {
         Number(prediction.predicted_quantity),
       )
     : null;
+  const recommendationExplanation = (() => {
+    const explanations = [];
+    if (
+      form.event_type === "Exam" ||
+      (form.exam_type && form.exam_type !== "None")
+    ) {
+      explanations.push(
+        "Since it is an exam day, the recommended preparation quantity may be lower because fewer students are expected to visit the canteen.",
+      );
+    }
+    if (form.event_type === "Sports") {
+      explanations.push(
+        "Since it is Sports Day, the recommended preparation quantity may be higher due to increased canteen visits.",
+      );
+    }
+    if (form.event_type === "Cultural") {
+      explanations.push(
+        "Since it is a cultural event, the recommended preparation quantity may be higher due to increased canteen visits.",
+      );
+    }
+    return explanations.length
+      ? explanations.join(" ")
+      : "The recommended preparation quantity is based on previous canteen records for the selected day, meal and food item.";
+  })();
   const quantityOutcome = useMemo(() => {
     if (
       !prediction ||
@@ -684,6 +705,7 @@ function App() {
                     </Field>
                   )}
                 </div>
+                
                 <button
                   className="primary-button"
                   disabled={busy || !form.food_item || !form.planned_quantity}
@@ -697,16 +719,11 @@ function App() {
                   <h2>{form.food_item}</h2>
                   <div className="compare-grid">
                     <Metric
-                      label="Your Planned Quantity"
-                      value={fmt(form.planned_quantity)}
-                      unit={prediction.measurement_unit}
-                    />
-                    <Metric
                       label={
                         planOutcome.estimated_excess > 0
-                          ? "Estimated Excess"
+                          ? "Waste Prediction"
                           : planOutcome.unmet_demand > 0
-                            ? "Unmet Demand"
+                            ? "Demand Prediction"
                             : "No Estimated Excess or Unmet Demand"
                       }
                       value={fmt(
@@ -717,44 +734,14 @@ function App() {
                       )}
                       unit={prediction.measurement_unit}
                     />
+                    
+                    
                     <Metric
                       label="ML Suggested Preparation"
                       value={fmt(prediction.predicted_quantity)}
                       unit={prediction.measurement_unit}
                     />
                   </div>
-                  <div className="explanation">
-                    <b>Recommendation explanation</b>
-                    <p>
-                      The trained Random Forest model estimates preparation
-                      quantity using date, weekday, meal period, event type,
-                      exam type and food item, plus historical attendance
-                      estimates when selected by evaluation. A plan above the
-                      recommendation shows estimated excess; a plan below it
-                      shows unmet demand. These are planning estimates, not
-                      measured or guaranteed food waste.
-                    </p>
-                  </div>
-                  {prediction.attendance_estimates && (
-                    <section className="attendance-estimates">
-                      <h3>Historical attendance estimates</h3>
-                      <p className="footnote">
-                        Estimated from earlier records with similar weekday,
-                        event and exam conditions. These are estimates, not
-                        actual recorded attendance.
-                      </p>
-                      <div className="compare-grid">
-                        {ATTENDANCE_DISPLAY.map(({ key, label, unit }) => (
-                          <Metric
-                            key={key}
-                            label={label}
-                            value={fmt(prediction.attendance_estimates[key])}
-                            unit={unit}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  )}
                   <Field label="Final Preparation Quantity (administrator decision)">
                     <input
                       type="number"
@@ -764,6 +751,10 @@ function App() {
                       onChange={(e) => setFinalQty(e.target.value)}
                     />
                   </Field>
+                  <div className="explanation">
+                  <b>Why this much preparation?</b>
+                  <p>{recommendationExplanation}</p>
+                </div>
                   <button
                     className="primary-button"
                     disabled={
@@ -778,85 +769,7 @@ function App() {
                   >
                     Confirm & Save
                   </button>
-                  <div className="outcome-entry">
-                    <Field label={`Actual Preparation (${prediction.measurement_unit})`}>
-                      <input
-                        type="number"
-                        min="0"
-                        step={prediction.measurement_unit === "pieces" ? "1" : "0.01"}
-                        required
-                        value={actualPreparation}
-                        onChange={(e) => {
-                          setActualPreparation(e.target.value);
-                          setSavedOutcome(null);
-                        }}
-                        placeholder="Enter the physical quantity prepared"
-                      />
-                    </Field>
-                    {actualPreparation !== "" &&
-                      prediction.measurement_unit === "pieces" &&
-                      !Number.isInteger(actualPreparationNumber) && (
-                        <p className="validation-note">
-                          Piece quantities must be whole numbers.
-                        </p>
-                      )}
-                    {quantityOutcome && (
-                      <div className="compare-grid">
-                        <Metric
-                          label="Required Quantity"
-                          value={fmt(quantityOutcome.required_quantity)}
-                          unit={prediction.measurement_unit}
-                        />
-                        <Metric
-                          label="Actual Prepared"
-                          value={fmt(quantityOutcome.actual_preparation)}
-                          unit={prediction.measurement_unit}
-                        />
-                        <Metric
-                          label="Unmet Demand"
-                          value={fmt(quantityOutcome.quantity_demand)}
-                          unit={prediction.measurement_unit}
-                        />
-                        <Metric
-                          label="Calculated Excess"
-                          value={fmt(quantityOutcome.quantity_excess)}
-                          unit={prediction.measurement_unit}
-                        />
-                      </div>
-                    )}
-                    <p className="footnote">
-                      Excess is the amount above the model requirement; it is
-                      stored separately from measured physical wastage.
-                    </p>
-                    <button
-                      type="button"
-                      className="primary-button"
-                      disabled={
-                        busy || !savedPrediction || !quantityOutcome
-                      }
-                      onClick={saveActualOutcome}
-                    >
-                      {busy
-                        ? "Saving…"
-                        : savedPrediction
-                          ? "Save Actual Outcome"
-                          : "Confirm Prediction to Save Outcome"}
-                    </button>
-                    {savedOutcome && (
-                      <div className="success-panel persisted-outcome">
-                        <b>Verified saved outcome</b>
-                        <p>
-                          Actual prepared:{" "}
-                          {fmt(savedOutcome.actual_preparation)}{" "}
-                          {prediction.measurement_unit}; unmet demand:{" "}
-                          {fmt(savedOutcome.quantity_demand)}{" "}
-                          {prediction.measurement_unit}; calculated excess:{" "}
-                          {fmt(savedOutcome.quantity_excess)}{" "}
-                          {prediction.measurement_unit}.
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                 
                 </div>
               )}
               {savedPrediction && (
