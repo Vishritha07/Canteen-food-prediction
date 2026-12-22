@@ -18,7 +18,10 @@ TEST_FILE = BASE_DIR / "dataset" / "test_data.csv"
 
 df = pd.read_csv(INPUT_FILE)
 
-df["Date"] = pd.to_datetime(df["Date"])
+df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+
+if df["Date"].isna().any():
+    raise ValueError("Invalid dates found in preprocessed dataset.")
 
 print("Dataset shape:", df.shape)
 
@@ -47,6 +50,15 @@ test_dates = unique_dates[split_index:]
 
 train_df = df[df["Date"].isin(train_dates)].copy()
 test_df = df[df["Date"].isin(test_dates)].copy()
+
+if train_df.empty or test_df.empty:
+    raise ValueError("Chronological split produced an empty dataset.")
+
+if set(train_df["Date"]).intersection(test_df["Date"]):
+    raise ValueError("A date appears in both training and testing data.")
+
+if train_df["Date"].max() >= test_df["Date"].min():
+    raise ValueError("Training dates must precede all testing dates.")
 
 # ==========================================
 # 6. SAVE FILES

@@ -1,6 +1,4 @@
 
-from re import search
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -92,6 +90,15 @@ for dataset_name, dataset in [
             f"{missing_columns}"
         )
 
+train_df["Date"] = pd.to_datetime(train_df["Date"], errors="coerce")
+test_df["Date"] = pd.to_datetime(test_df["Date"], errors="coerce")
+if train_df["Date"].isna().any() or test_df["Date"].isna().any():
+    raise ValueError("Training and testing data must contain valid dates.")
+if set(train_df["Date"]).intersection(test_df["Date"]):
+    raise ValueError("A date appears in both training and testing data.")
+if train_df["Date"].max() >= test_df["Date"].min():
+    raise ValueError("Training dates must precede all testing dates.")
+
 # ==========================================
 # 5. CHECK MISSING VALUES
 # ==========================================
@@ -105,16 +112,6 @@ print(test_df[required_columns].isnull().sum())
 # ==========================================
 # 6. CLEAN DATE AND TARGET
 # ==========================================
-
-train_df["Date"] = pd.to_datetime(
-    train_df["Date"],
-    errors="coerce"
-)
-
-test_df["Date"] = pd.to_datetime(
-    test_df["Date"],
-    errors="coerce"
-)
 
 for dataset_name, dataset in [
     ("Training", train_df),
@@ -342,11 +339,29 @@ def train_and_evaluate(
         predictions
     )
 
+    food_means = train_data.groupby("Food_Item")[target_column].mean()
+    baseline_predictions = (
+        test_data["Food_Item"]
+        .map(food_means)
+        .fillna(y_train.mean())
+        .to_numpy()
+    )
+    baseline_mae = mean_absolute_error(y_test, baseline_predictions)
+    baseline_rmse = np.sqrt(
+        mean_squared_error(y_test, baseline_predictions)
+    )
+    baseline_r2 = r2_score(y_test, baseline_predictions)
+
     print("\n========== MODEL EVALUATION ==========")
     print("Measurement unit:", unit)
     print(f"MAE  : {mae:.4f}")
     print(f"RMSE : {rmse:.4f}")
     print(f"R2   : {r2:.4f}")
+    print(
+        "Training-only food-mean baseline:",
+        f"MAE={baseline_mae:.4f}, RMSE={baseline_rmse:.4f}, "
+        f"R2={baseline_r2:.4f}"
+    )
     print("======================================")
 
     # ------------------------------
@@ -359,7 +374,10 @@ def train_and_evaluate(
         "Testing_Rows": len(X_test),
         "MAE": mae,
         "RMSE": rmse,
-        "R2": r2
+        "R2": r2,
+        "Baseline_MAE": baseline_mae,
+        "Baseline_RMSE": baseline_rmse,
+        "Baseline_R2": baseline_r2
     })
 
     # ------------------------------

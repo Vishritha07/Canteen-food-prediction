@@ -29,8 +29,7 @@ def predict_food_quantity(
         "Meal_Type": request.meal_type,
         "Event_Type": request.event_type,
         "Exam_Type": request.exam_type,
-        "Food_Item": food_item,
-        "Product_Type": request.product_type
+        "Food_Item": food_item
     }
 
     # Use the exact feature order saved during training.

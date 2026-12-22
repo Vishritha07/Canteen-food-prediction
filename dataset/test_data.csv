@@ -1,1141 +1,1141 @@
 Date,DayOfMonth,Month,DayOfWeek,Meal_Type,Event_Type,Exam_Type,Food_Item,Product_Type,Measurement_Unit,Actual_Preparation
-2026-09-11,11,9,4,Breakfast,,,Ambade,Prepared Food,pieces,53
-2026-09-11,11,9,4,Breakfast,,,Bonde,Prepared Food,pieces,65
-2026-09-11,11,9,4,Breakfast,,,Buns,Prepared Food,pieces,65
-2026-09-11,11,9,4,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-09-11,11,9,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-09-11,11,9,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,36
-2026-09-11,11,9,4,Breakfast,,,Idli,Prepared Food,pieces,59
-2026-09-11,11,9,4,Lunch,,,Masala Dosa,Prepared Food,pieces,40
-2026-09-11,11,9,4,Lunch,,,Meals,Prepared Food,kg,5
-2026-09-11,11,9,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,56
-2026-09-11,11,9,4,Lunch,,,Noodles,Prepared Food,kg,4
-2026-09-11,11,9,4,Lunch,,,Plain Dosa,Prepared Food,pieces,66
-2026-09-11,11,9,4,Breakfast,,,Poori,Prepared Food,pieces,44
-2026-09-11,11,9,4,Snacks,,,Puffs,Prepared Food,pieces,43
-2026-09-11,11,9,4,Lunch,,,Pulao,Prepared Food,kg,5
-2026-09-11,11,9,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-09-11,11,9,4,Snacks,,,Samosa,Prepared Food,pieces,48
-2026-09-11,11,9,4,Snacks,,,Sandwich,Prepared Food,pieces,59
-2026-09-11,11,9,4,Lunch,,,Set Dosa,Prepared Food,pieces,35
-2026-09-12,12,9,5,Breakfast,,,Ambade,Prepared Food,pieces,44
-2026-09-12,12,9,5,Breakfast,,,Bonde,Prepared Food,pieces,55
-2026-09-12,12,9,5,Breakfast,,,Buns,Prepared Food,pieces,46
-2026-09-12,12,9,5,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-09-12,12,9,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-09-12,12,9,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,51
-2026-09-12,12,9,5,Breakfast,,,Idli,Prepared Food,pieces,45
-2026-09-12,12,9,5,Lunch,,,Masala Dosa,Prepared Food,pieces,64
-2026-09-12,12,9,5,Lunch,,,Meals,Prepared Food,kg,7
-2026-09-12,12,9,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-09-12,12,9,5,Lunch,,,Noodles,Prepared Food,kg,7
-2026-09-12,12,9,5,Lunch,,,Plain Dosa,Prepared Food,pieces,38
-2026-09-12,12,9,5,Breakfast,,,Poori,Prepared Food,pieces,33
-2026-09-12,12,9,5,Snacks,,,Puffs,Prepared Food,pieces,45
-2026-09-12,12,9,5,Lunch,,,Pulao,Prepared Food,kg,6
-2026-09-12,12,9,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-09-12,12,9,5,Snacks,,,Samosa,Prepared Food,pieces,55
-2026-09-12,12,9,5,Snacks,,,Sandwich,Prepared Food,pieces,75
-2026-09-12,12,9,5,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-14,14,9,0,Breakfast,Cultural,,Ambade,Prepared Food,pieces,30
-2026-09-14,14,9,0,Breakfast,Cultural,,Bonde,Prepared Food,pieces,32
-2026-09-14,14,9,0,Breakfast,Cultural,,Buns,Prepared Food,pieces,30
-2026-09-14,14,9,0,Lunch,Cultural,,Fried Rice,Prepared Food,kg,6
-2026-09-14,14,9,0,Lunch,Cultural,,Gobi Manchurian,Prepared Food,kg,7
-2026-09-14,14,9,0,Breakfast,Cultural,,Goli Bajje,Prepared Food,pieces,31
-2026-09-14,14,9,0,Breakfast,Cultural,,Idli,Prepared Food,pieces,32
-2026-09-14,14,9,0,Lunch,Cultural,,Masala Dosa,Prepared Food,pieces,34
-2026-09-14,14,9,0,Lunch,Cultural,,Meals,Prepared Food,kg,4
-2026-09-14,14,9,0,Breakfast,Cultural,,Neeruli Bajje,Prepared Food,pieces,31
-2026-09-14,14,9,0,Lunch,Cultural,,Noodles,Prepared Food,kg,6
-2026-09-14,14,9,0,Lunch,Cultural,,Plain Dosa,Prepared Food,pieces,34
-2026-09-14,14,9,0,Breakfast,Cultural,,Poori,Prepared Food,pieces,31
-2026-09-14,14,9,0,Snacks,Cultural,,Puffs,Prepared Food,pieces,39
-2026-09-14,14,9,0,Lunch,Cultural,,Pulao,Prepared Food,kg,7
-2026-09-14,14,9,0,Breakfast,Cultural,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-09-14,14,9,0,Snacks,Cultural,,Samosa,Prepared Food,pieces,31
-2026-09-14,14,9,0,Snacks,Cultural,,Sandwich,Prepared Food,pieces,42
-2026-09-14,14,9,0,Lunch,Cultural,,Set Dosa,Prepared Food,pieces,33
-2026-09-15,15,9,1,Breakfast,Cultural,,Ambade,Prepared Food,pieces,30
-2026-09-15,15,9,1,Breakfast,Cultural,,Bonde,Prepared Food,pieces,32
-2026-09-15,15,9,1,Breakfast,Cultural,,Buns,Prepared Food,pieces,33
-2026-09-15,15,9,1,Lunch,Cultural,,Fried Rice,Prepared Food,kg,9
-2026-09-15,15,9,1,Lunch,Cultural,,Gobi Manchurian,Prepared Food,kg,9
-2026-09-15,15,9,1,Breakfast,Cultural,,Goli Bajje,Prepared Food,pieces,30
-2026-09-15,15,9,1,Breakfast,Cultural,,Idli,Prepared Food,pieces,31
-2026-09-15,15,9,1,Lunch,Cultural,,Masala Dosa,Prepared Food,pieces,44
-2026-09-15,15,9,1,Lunch,Cultural,,Meals,Prepared Food,kg,7
-2026-09-15,15,9,1,Breakfast,Cultural,,Neeruli Bajje,Prepared Food,pieces,30
-2026-09-15,15,9,1,Lunch,Cultural,,Noodles,Prepared Food,kg,8
-2026-09-15,15,9,1,Lunch,Cultural,,Plain Dosa,Prepared Food,pieces,32
-2026-09-15,15,9,1,Breakfast,Cultural,,Poori,Prepared Food,pieces,33
-2026-09-15,15,9,1,Snacks,Cultural,,Puffs,Prepared Food,pieces,30
-2026-09-15,15,9,1,Lunch,Cultural,,Pulao,Prepared Food,kg,7
-2026-09-15,15,9,1,Breakfast,Cultural,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-09-15,15,9,1,Snacks,Cultural,,Samosa,Prepared Food,pieces,30
-2026-09-15,15,9,1,Snacks,Cultural,,Sandwich,Prepared Food,pieces,33
-2026-09-15,15,9,1,Lunch,Cultural,,Set Dosa,Prepared Food,pieces,33
-2026-09-16,16,9,2,Breakfast,Cultural,,Ambade,Prepared Food,pieces,31
-2026-09-16,16,9,2,Breakfast,Cultural,,Bonde,Prepared Food,pieces,36
-2026-09-16,16,9,2,Breakfast,Cultural,,Buns,Prepared Food,pieces,33
-2026-09-16,16,9,2,Lunch,Cultural,,Fried Rice,Prepared Food,kg,8
-2026-09-16,16,9,2,Lunch,Cultural,,Gobi Manchurian,Prepared Food,kg,8
-2026-09-16,16,9,2,Breakfast,Cultural,,Goli Bajje,Prepared Food,pieces,31
-2026-09-16,16,9,2,Breakfast,Cultural,,Idli,Prepared Food,pieces,31
-2026-09-16,16,9,2,Lunch,Cultural,,Masala Dosa,Prepared Food,pieces,56
-2026-09-16,16,9,2,Lunch,Cultural,,Meals,Prepared Food,kg,9
-2026-09-16,16,9,2,Breakfast,Cultural,,Neeruli Bajje,Prepared Food,pieces,30
-2026-09-16,16,9,2,Lunch,Cultural,,Noodles,Prepared Food,kg,9
-2026-09-16,16,9,2,Lunch,Cultural,,Plain Dosa,Prepared Food,pieces,31
-2026-09-16,16,9,2,Breakfast,Cultural,,Poori,Prepared Food,pieces,34
-2026-09-16,16,9,2,Snacks,Cultural,,Puffs,Prepared Food,pieces,36
-2026-09-16,16,9,2,Lunch,Cultural,,Pulao,Prepared Food,kg,4
-2026-09-16,16,9,2,Breakfast,Cultural,,Sajjige-Avalakki,Prepared Food,kg,4
-2026-09-16,16,9,2,Snacks,Cultural,,Samosa,Prepared Food,pieces,32
-2026-09-16,16,9,2,Snacks,Cultural,,Sandwich,Prepared Food,pieces,38
-2026-09-16,16,9,2,Lunch,Cultural,,Set Dosa,Prepared Food,pieces,32
-2026-09-17,17,9,3,Breakfast,,,Ambade,Prepared Food,pieces,49
-2026-09-17,17,9,3,Breakfast,,,Bonde,Prepared Food,pieces,34
-2026-09-17,17,9,3,Breakfast,,,Buns,Prepared Food,pieces,32
-2026-09-17,17,9,3,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-09-17,17,9,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-09-17,17,9,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,54
-2026-09-17,17,9,3,Breakfast,,,Idli,Prepared Food,pieces,37
-2026-09-17,17,9,3,Lunch,,,Masala Dosa,Prepared Food,pieces,38
-2026-09-17,17,9,3,Lunch,,,Meals,Prepared Food,kg,8
-2026-09-17,17,9,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-09-17,17,9,3,Lunch,,,Noodles,Prepared Food,kg,6
-2026-09-17,17,9,3,Lunch,,,Plain Dosa,Prepared Food,pieces,44
-2026-09-17,17,9,3,Breakfast,,,Poori,Prepared Food,pieces,53
-2026-09-17,17,9,3,Snacks,,,Puffs,Prepared Food,pieces,40
-2026-09-17,17,9,3,Lunch,,,Pulao,Prepared Food,kg,8
-2026-09-17,17,9,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-09-17,17,9,3,Snacks,,,Samosa,Prepared Food,pieces,37
-2026-09-17,17,9,3,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-09-17,17,9,3,Lunch,,,Set Dosa,Prepared Food,pieces,52
-2026-09-18,18,9,4,Breakfast,,,Ambade,Prepared Food,pieces,36
-2026-09-18,18,9,4,Breakfast,,,Bonde,Prepared Food,pieces,70
-2026-09-18,18,9,4,Breakfast,,,Buns,Prepared Food,pieces,55
-2026-09-18,18,9,4,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-09-18,18,9,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-18,18,9,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,53
-2026-09-18,18,9,4,Breakfast,,,Idli,Prepared Food,pieces,35
-2026-09-18,18,9,4,Lunch,,,Masala Dosa,Prepared Food,pieces,40
-2026-09-18,18,9,4,Lunch,,,Meals,Prepared Food,kg,7
-2026-09-18,18,9,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,45
-2026-09-18,18,9,4,Lunch,,,Noodles,Prepared Food,kg,4
-2026-09-18,18,9,4,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-09-18,18,9,4,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-09-18,18,9,4,Snacks,,,Puffs,Prepared Food,pieces,52
-2026-09-18,18,9,4,Lunch,,,Pulao,Prepared Food,kg,7
-2026-09-18,18,9,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-09-18,18,9,4,Snacks,,,Samosa,Prepared Food,pieces,64
-2026-09-18,18,9,4,Snacks,,,Sandwich,Prepared Food,pieces,35
-2026-09-18,18,9,4,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-21,21,9,0,Breakfast,,,Ambade,Prepared Food,pieces,43
-2026-09-21,21,9,0,Breakfast,,,Bonde,Prepared Food,pieces,67
-2026-09-21,21,9,0,Breakfast,,,Buns,Prepared Food,pieces,36
-2026-09-21,21,9,0,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-09-21,21,9,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-21,21,9,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,30
-2026-09-21,21,9,0,Breakfast,,,Idli,Prepared Food,pieces,66
-2026-09-21,21,9,0,Lunch,,,Masala Dosa,Prepared Food,pieces,44
-2026-09-21,21,9,0,Lunch,,,Meals,Prepared Food,kg,7
-2026-09-21,21,9,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,47
-2026-09-21,21,9,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-09-21,21,9,0,Lunch,,,Plain Dosa,Prepared Food,pieces,64
-2026-09-21,21,9,0,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-09-21,21,9,0,Snacks,,,Puffs,Prepared Food,pieces,41
-2026-09-21,21,9,0,Lunch,,,Pulao,Prepared Food,kg,4
-2026-09-21,21,9,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-09-21,21,9,0,Snacks,,,Samosa,Prepared Food,pieces,78
-2026-09-21,21,9,0,Snacks,,,Sandwich,Prepared Food,pieces,43
-2026-09-21,21,9,0,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-22,22,9,1,Breakfast,,,Ambade,Prepared Food,pieces,62
-2026-09-22,22,9,1,Breakfast,,,Bonde,Prepared Food,pieces,36
-2026-09-22,22,9,1,Breakfast,,,Buns,Prepared Food,pieces,55
-2026-09-22,22,9,1,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-09-22,22,9,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-09-22,22,9,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,39
-2026-09-22,22,9,1,Breakfast,,,Idli,Prepared Food,pieces,45
-2026-09-22,22,9,1,Lunch,,,Masala Dosa,Prepared Food,pieces,63
-2026-09-22,22,9,1,Lunch,,,Meals,Prepared Food,kg,6
-2026-09-22,22,9,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,62
-2026-09-22,22,9,1,Lunch,,,Noodles,Prepared Food,kg,9
-2026-09-22,22,9,1,Lunch,,,Plain Dosa,Prepared Food,pieces,47
-2026-09-22,22,9,1,Breakfast,,,Poori,Prepared Food,pieces,49
-2026-09-22,22,9,1,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-09-22,22,9,1,Lunch,,,Pulao,Prepared Food,kg,6
-2026-09-22,22,9,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-09-22,22,9,1,Snacks,,,Samosa,Prepared Food,pieces,39
-2026-09-22,22,9,1,Snacks,,,Sandwich,Prepared Food,pieces,50
-2026-09-22,22,9,1,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-23,23,9,2,Breakfast,,,Ambade,Prepared Food,pieces,32
-2026-09-23,23,9,2,Breakfast,,,Bonde,Prepared Food,pieces,49
-2026-09-23,23,9,2,Breakfast,,,Buns,Prepared Food,pieces,65
-2026-09-23,23,9,2,Lunch,,,Fried Rice,Prepared Food,kg,9
-2026-09-23,23,9,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-23,23,9,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,56
-2026-09-23,23,9,2,Breakfast,,,Idli,Prepared Food,pieces,45
-2026-09-23,23,9,2,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-09-23,23,9,2,Lunch,,,Meals,Prepared Food,kg,8
-2026-09-23,23,9,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,36
-2026-09-23,23,9,2,Lunch,,,Noodles,Prepared Food,kg,4
-2026-09-23,23,9,2,Lunch,,,Plain Dosa,Prepared Food,pieces,33
-2026-09-23,23,9,2,Breakfast,,,Poori,Prepared Food,pieces,31
-2026-09-23,23,9,2,Snacks,,,Puffs,Prepared Food,pieces,43
-2026-09-23,23,9,2,Lunch,,,Pulao,Prepared Food,kg,7
-2026-09-23,23,9,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-09-23,23,9,2,Snacks,,,Samosa,Prepared Food,pieces,61
-2026-09-23,23,9,2,Snacks,,,Sandwich,Prepared Food,pieces,81
-2026-09-23,23,9,2,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-24,24,9,3,Breakfast,,,Ambade,Prepared Food,pieces,41
-2026-09-24,24,9,3,Breakfast,,,Bonde,Prepared Food,pieces,49
-2026-09-24,24,9,3,Breakfast,,,Buns,Prepared Food,pieces,36
-2026-09-24,24,9,3,Lunch,,,Fried Rice,Prepared Food,kg,9
-2026-09-24,24,9,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-09-24,24,9,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,31
-2026-09-24,24,9,3,Breakfast,,,Idli,Prepared Food,pieces,64
-2026-09-24,24,9,3,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-09-24,24,9,3,Lunch,,,Meals,Prepared Food,kg,8
-2026-09-24,24,9,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,54
-2026-09-24,24,9,3,Lunch,,,Noodles,Prepared Food,kg,6
-2026-09-24,24,9,3,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-09-24,24,9,3,Breakfast,,,Poori,Prepared Food,pieces,52
-2026-09-24,24,9,3,Snacks,,,Puffs,Prepared Food,pieces,41
-2026-09-24,24,9,3,Lunch,,,Pulao,Prepared Food,kg,7
-2026-09-24,24,9,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-09-24,24,9,3,Snacks,,,Samosa,Prepared Food,pieces,34
-2026-09-24,24,9,3,Snacks,,,Sandwich,Prepared Food,pieces,48
-2026-09-24,24,9,3,Lunch,,,Set Dosa,Prepared Food,pieces,62
-2026-09-25,25,9,4,Breakfast,,,Ambade,Prepared Food,pieces,35
-2026-09-25,25,9,4,Breakfast,,,Bonde,Prepared Food,pieces,39
-2026-09-25,25,9,4,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-09-25,25,9,4,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-09-25,25,9,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-25,25,9,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,30
-2026-09-25,25,9,4,Breakfast,,,Idli,Prepared Food,pieces,30
-2026-09-25,25,9,4,Lunch,,,Masala Dosa,Prepared Food,pieces,42
-2026-09-25,25,9,4,Lunch,,,Meals,Prepared Food,kg,5
-2026-09-25,25,9,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,59
-2026-09-25,25,9,4,Lunch,,,Noodles,Prepared Food,kg,4
-2026-09-25,25,9,4,Lunch,,,Plain Dosa,Prepared Food,pieces,57
-2026-09-25,25,9,4,Breakfast,,,Poori,Prepared Food,pieces,43
-2026-09-25,25,9,4,Snacks,,,Puffs,Prepared Food,pieces,38
-2026-09-25,25,9,4,Lunch,,,Pulao,Prepared Food,kg,4
-2026-09-25,25,9,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-09-25,25,9,4,Snacks,,,Samosa,Prepared Food,pieces,59
-2026-09-25,25,9,4,Snacks,,,Sandwich,Prepared Food,pieces,75
-2026-09-25,25,9,4,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-26,26,9,5,Breakfast,,,Ambade,Prepared Food,pieces,64
-2026-09-26,26,9,5,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-09-26,26,9,5,Breakfast,,,Buns,Prepared Food,pieces,48
-2026-09-26,26,9,5,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-09-26,26,9,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-26,26,9,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,41
-2026-09-26,26,9,5,Breakfast,,,Idli,Prepared Food,pieces,69
-2026-09-26,26,9,5,Lunch,,,Masala Dosa,Prepared Food,pieces,46
-2026-09-26,26,9,5,Lunch,,,Meals,Prepared Food,kg,5
-2026-09-26,26,9,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,44
-2026-09-26,26,9,5,Lunch,,,Noodles,Prepared Food,kg,7
-2026-09-26,26,9,5,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-09-26,26,9,5,Breakfast,,,Poori,Prepared Food,pieces,59
-2026-09-26,26,9,5,Snacks,,,Puffs,Prepared Food,pieces,63
-2026-09-26,26,9,5,Lunch,,,Pulao,Prepared Food,kg,7
-2026-09-26,26,9,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,4
-2026-09-26,26,9,5,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-09-26,26,9,5,Snacks,,,Sandwich,Prepared Food,pieces,44
-2026-09-26,26,9,5,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-28,28,9,0,Breakfast,,,Ambade,Prepared Food,pieces,64
-2026-09-28,28,9,0,Breakfast,,,Bonde,Prepared Food,pieces,72
-2026-09-28,28,9,0,Breakfast,,,Buns,Prepared Food,pieces,33
-2026-09-28,28,9,0,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-09-28,28,9,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-09-28,28,9,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,56
-2026-09-28,28,9,0,Breakfast,,,Idli,Prepared Food,pieces,58
-2026-09-28,28,9,0,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-09-28,28,9,0,Lunch,,,Meals,Prepared Food,kg,5
-2026-09-28,28,9,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-09-28,28,9,0,Lunch,,,Noodles,Prepared Food,kg,5
-2026-09-28,28,9,0,Lunch,,,Plain Dosa,Prepared Food,pieces,67
-2026-09-28,28,9,0,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-09-28,28,9,0,Snacks,,,Puffs,Prepared Food,pieces,36
-2026-09-28,28,9,0,Lunch,,,Pulao,Prepared Food,kg,5
-2026-09-28,28,9,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-09-28,28,9,0,Snacks,,,Samosa,Prepared Food,pieces,36
-2026-09-28,28,9,0,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-09-28,28,9,0,Lunch,,,Set Dosa,Prepared Food,pieces,64
-2026-09-29,29,9,1,Breakfast,,,Ambade,Prepared Food,pieces,32
-2026-09-29,29,9,1,Breakfast,,,Bonde,Prepared Food,pieces,41
-2026-09-29,29,9,1,Breakfast,,,Buns,Prepared Food,pieces,66
-2026-09-29,29,9,1,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-09-29,29,9,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-09-29,29,9,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,30
-2026-09-29,29,9,1,Breakfast,,,Idli,Prepared Food,pieces,39
-2026-09-29,29,9,1,Lunch,,,Masala Dosa,Prepared Food,pieces,60
-2026-09-29,29,9,1,Lunch,,,Meals,Prepared Food,kg,8
-2026-09-29,29,9,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,50
-2026-09-29,29,9,1,Lunch,,,Noodles,Prepared Food,kg,6
-2026-09-29,29,9,1,Lunch,,,Plain Dosa,Prepared Food,pieces,44
-2026-09-29,29,9,1,Breakfast,,,Poori,Prepared Food,pieces,63
-2026-09-29,29,9,1,Snacks,,,Puffs,Prepared Food,pieces,41
-2026-09-29,29,9,1,Lunch,,,Pulao,Prepared Food,kg,6
-2026-09-29,29,9,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-09-29,29,9,1,Snacks,,,Samosa,Prepared Food,pieces,37
-2026-09-29,29,9,1,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-09-29,29,9,1,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-09-30,30,9,2,Breakfast,,,Ambade,Prepared Food,pieces,64
-2026-09-30,30,9,2,Breakfast,,,Bonde,Prepared Food,pieces,46
-2026-09-30,30,9,2,Breakfast,,,Buns,Prepared Food,pieces,68
-2026-09-30,30,9,2,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-09-30,30,9,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-09-30,30,9,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,39
-2026-09-30,30,9,2,Breakfast,,,Idli,Prepared Food,pieces,36
-2026-09-30,30,9,2,Lunch,,,Masala Dosa,Prepared Food,pieces,43
-2026-09-30,30,9,2,Lunch,,,Meals,Prepared Food,kg,8
-2026-09-30,30,9,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,31
-2026-09-30,30,9,2,Lunch,,,Noodles,Prepared Food,kg,9
-2026-09-30,30,9,2,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-09-30,30,9,2,Breakfast,,,Poori,Prepared Food,pieces,57
-2026-09-30,30,9,2,Snacks,,,Puffs,Prepared Food,pieces,48
-2026-09-30,30,9,2,Lunch,,,Pulao,Prepared Food,kg,6
-2026-09-30,30,9,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-09-30,30,9,2,Snacks,,,Samosa,Prepared Food,pieces,46
-2026-09-30,30,9,2,Snacks,,,Sandwich,Prepared Food,pieces,73
-2026-09-30,30,9,2,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-10-01,1,10,3,Breakfast,,,Ambade,Prepared Food,pieces,36
-2026-10-01,1,10,3,Breakfast,,,Bonde,Prepared Food,pieces,69
-2026-10-01,1,10,3,Breakfast,,,Buns,Prepared Food,pieces,52
-2026-10-01,1,10,3,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-10-01,1,10,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-10-01,1,10,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,34
-2026-10-01,1,10,3,Breakfast,,,Idli,Prepared Food,pieces,45
-2026-10-01,1,10,3,Lunch,,,Masala Dosa,Prepared Food,pieces,33
-2026-10-01,1,10,3,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-01,1,10,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,59
-2026-10-01,1,10,3,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-01,1,10,3,Lunch,,,Plain Dosa,Prepared Food,pieces,32
-2026-10-01,1,10,3,Breakfast,,,Poori,Prepared Food,pieces,36
-2026-10-01,1,10,3,Snacks,,,Puffs,Prepared Food,pieces,47
-2026-10-01,1,10,3,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-01,1,10,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-01,1,10,3,Snacks,,,Samosa,Prepared Food,pieces,43
-2026-10-01,1,10,3,Snacks,,,Sandwich,Prepared Food,pieces,58
-2026-10-01,1,10,3,Lunch,,,Set Dosa,Prepared Food,pieces,68
-2026-10-05,5,10,0,Breakfast,,,Ambade,Prepared Food,pieces,39
-2026-10-05,5,10,0,Breakfast,,,Bonde,Prepared Food,pieces,41
-2026-10-05,5,10,0,Breakfast,,,Buns,Prepared Food,pieces,44
-2026-10-05,5,10,0,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-10-05,5,10,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-10-05,5,10,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,36
-2026-10-05,5,10,0,Breakfast,,,Idli,Prepared Food,pieces,30
-2026-10-05,5,10,0,Lunch,,,Masala Dosa,Prepared Food,pieces,64
-2026-10-05,5,10,0,Lunch,,,Meals,Prepared Food,kg,5
-2026-10-05,5,10,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,61
-2026-10-05,5,10,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-10-05,5,10,0,Lunch,,,Plain Dosa,Prepared Food,pieces,46
-2026-10-05,5,10,0,Breakfast,,,Poori,Prepared Food,pieces,54
-2026-10-05,5,10,0,Snacks,,,Puffs,Prepared Food,pieces,55
-2026-10-05,5,10,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-05,5,10,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-05,5,10,0,Snacks,,,Samosa,Prepared Food,pieces,53
-2026-10-05,5,10,0,Snacks,,,Sandwich,Prepared Food,pieces,45
-2026-10-05,5,10,0,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-10-06,6,10,1,Breakfast,,,Ambade,Prepared Food,pieces,48
-2026-10-06,6,10,1,Breakfast,,,Bonde,Prepared Food,pieces,67
-2026-10-06,6,10,1,Breakfast,,,Buns,Prepared Food,pieces,43
-2026-10-06,6,10,1,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-10-06,6,10,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-10-06,6,10,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,40
-2026-10-06,6,10,1,Breakfast,,,Idli,Prepared Food,pieces,46
-2026-10-06,6,10,1,Lunch,,,Masala Dosa,Prepared Food,pieces,38
-2026-10-06,6,10,1,Lunch,,,Meals,Prepared Food,kg,8
-2026-10-06,6,10,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,39
-2026-10-06,6,10,1,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-06,6,10,1,Lunch,,,Plain Dosa,Prepared Food,pieces,46
-2026-10-06,6,10,1,Breakfast,,,Poori,Prepared Food,pieces,50
-2026-10-06,6,10,1,Snacks,,,Puffs,Prepared Food,pieces,47
-2026-10-06,6,10,1,Lunch,,,Pulao,Prepared Food,kg,8
-2026-10-06,6,10,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-06,6,10,1,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-10-06,6,10,1,Snacks,,,Sandwich,Prepared Food,pieces,39
-2026-10-06,6,10,1,Lunch,,,Set Dosa,Prepared Food,pieces,32
-2026-10-07,7,10,2,Breakfast,,,Ambade,Prepared Food,pieces,51
-2026-10-07,7,10,2,Breakfast,,,Bonde,Prepared Food,pieces,72
-2026-10-07,7,10,2,Breakfast,,,Buns,Prepared Food,pieces,42
-2026-10-07,7,10,2,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-10-07,7,10,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-10-07,7,10,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,51
-2026-10-07,7,10,2,Breakfast,,,Idli,Prepared Food,pieces,39
-2026-10-07,7,10,2,Lunch,,,Masala Dosa,Prepared Food,pieces,86
-2026-10-07,7,10,2,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-07,7,10,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-10-07,7,10,2,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-07,7,10,2,Lunch,,,Plain Dosa,Prepared Food,pieces,49
-2026-10-07,7,10,2,Breakfast,,,Poori,Prepared Food,pieces,35
-2026-10-07,7,10,2,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-10-07,7,10,2,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-07,7,10,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-07,7,10,2,Snacks,,,Samosa,Prepared Food,pieces,40
-2026-10-07,7,10,2,Snacks,,,Sandwich,Prepared Food,pieces,57
-2026-10-07,7,10,2,Lunch,,,Set Dosa,Prepared Food,pieces,55
-2026-10-08,8,10,3,Breakfast,,,Ambade,Prepared Food,pieces,43
-2026-10-08,8,10,3,Breakfast,,,Bonde,Prepared Food,pieces,37
-2026-10-08,8,10,3,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-10-08,8,10,3,Lunch,,,Fried Rice,Prepared Food,kg,9
-2026-10-08,8,10,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-10-08,8,10,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,36
-2026-10-08,8,10,3,Breakfast,,,Idli,Prepared Food,pieces,65
-2026-10-08,8,10,3,Lunch,,,Masala Dosa,Prepared Food,pieces,52
-2026-10-08,8,10,3,Lunch,,,Meals,Prepared Food,kg,8
-2026-10-08,8,10,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,51
-2026-10-08,8,10,3,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-08,8,10,3,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-10-08,8,10,3,Breakfast,,,Poori,Prepared Food,pieces,69
-2026-10-08,8,10,3,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-10-08,8,10,3,Lunch,,,Pulao,Prepared Food,kg,7
-2026-10-08,8,10,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,9
-2026-10-08,8,10,3,Snacks,,,Samosa,Prepared Food,pieces,48
-2026-10-08,8,10,3,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-10-08,8,10,3,Lunch,,,Set Dosa,Prepared Food,pieces,36
-2026-10-09,9,10,4,Breakfast,,,Ambade,Prepared Food,pieces,57
-2026-10-09,9,10,4,Breakfast,,,Bonde,Prepared Food,pieces,62
-2026-10-09,9,10,4,Breakfast,,,Buns,Prepared Food,pieces,41
-2026-10-09,9,10,4,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-10-09,9,10,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-10-09,9,10,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,68
-2026-10-09,9,10,4,Breakfast,,,Idli,Prepared Food,pieces,53
-2026-10-09,9,10,4,Lunch,,,Masala Dosa,Prepared Food,pieces,45
-2026-10-09,9,10,4,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-09,9,10,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,43
-2026-10-09,9,10,4,Lunch,,,Noodles,Prepared Food,kg,6
-2026-10-09,9,10,4,Lunch,,,Plain Dosa,Prepared Food,pieces,64
-2026-10-09,9,10,4,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-09,9,10,4,Snacks,,,Puffs,Prepared Food,pieces,39
-2026-10-09,9,10,4,Lunch,,,Pulao,Prepared Food,kg,7
-2026-10-09,9,10,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-10-09,9,10,4,Snacks,,,Samosa,Prepared Food,pieces,54
-2026-10-09,9,10,4,Snacks,,,Sandwich,Prepared Food,pieces,38
-2026-10-09,9,10,4,Lunch,,,Set Dosa,Prepared Food,pieces,55
-2026-10-10,10,10,5,Breakfast,,,Ambade,Prepared Food,pieces,45
-2026-10-10,10,10,5,Breakfast,,,Bonde,Prepared Food,pieces,62
-2026-10-10,10,10,5,Breakfast,,,Buns,Prepared Food,pieces,41
-2026-10-10,10,10,5,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-10-10,10,10,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,4
-2026-10-10,10,10,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,53
-2026-10-10,10,10,5,Breakfast,,,Idli,Prepared Food,pieces,46
-2026-10-10,10,10,5,Lunch,,,Masala Dosa,Prepared Food,pieces,66
-2026-10-10,10,10,5,Lunch,,,Meals,Prepared Food,kg,7
-2026-10-10,10,10,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,38
-2026-10-10,10,10,5,Lunch,,,Noodles,Prepared Food,kg,4
-2026-10-10,10,10,5,Lunch,,,Plain Dosa,Prepared Food,pieces,41
-2026-10-10,10,10,5,Breakfast,,,Poori,Prepared Food,pieces,55
-2026-10-10,10,10,5,Snacks,,,Puffs,Prepared Food,pieces,44
-2026-10-10,10,10,5,Lunch,,,Pulao,Prepared Food,kg,5
-2026-10-10,10,10,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-10,10,10,5,Snacks,,,Samosa,Prepared Food,pieces,49
-2026-10-10,10,10,5,Snacks,,,Sandwich,Prepared Food,pieces,60
-2026-10-10,10,10,5,Lunch,,,Set Dosa,Prepared Food,pieces,56
-2026-10-12,12,10,0,Breakfast,,,Ambade,Prepared Food,pieces,69
-2026-10-12,12,10,0,Breakfast,,,Bonde,Prepared Food,pieces,62
-2026-10-12,12,10,0,Breakfast,,,Buns,Prepared Food,pieces,41
-2026-10-12,12,10,0,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-10-12,12,10,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-10-12,12,10,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,53
-2026-10-12,12,10,0,Breakfast,,,Idli,Prepared Food,pieces,53
-2026-10-12,12,10,0,Lunch,,,Masala Dosa,Prepared Food,pieces,48
-2026-10-12,12,10,0,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-12,12,10,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,37
-2026-10-12,12,10,0,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-12,12,10,0,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-10-12,12,10,0,Breakfast,,,Poori,Prepared Food,pieces,54
-2026-10-12,12,10,0,Snacks,,,Puffs,Prepared Food,pieces,60
-2026-10-12,12,10,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-12,12,10,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-10-12,12,10,0,Snacks,,,Samosa,Prepared Food,pieces,71
-2026-10-12,12,10,0,Snacks,,,Sandwich,Prepared Food,pieces,45
-2026-10-12,12,10,0,Lunch,,,Set Dosa,Prepared Food,pieces,38
-2026-10-13,13,10,1,Breakfast,,,Ambade,Prepared Food,pieces,41
-2026-10-13,13,10,1,Breakfast,,,Bonde,Prepared Food,pieces,60
-2026-10-13,13,10,1,Breakfast,,,Buns,Prepared Food,pieces,61
-2026-10-13,13,10,1,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-10-13,13,10,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-10-13,13,10,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,39
-2026-10-13,13,10,1,Breakfast,,,Idli,Prepared Food,pieces,56
-2026-10-13,13,10,1,Lunch,,,Masala Dosa,Prepared Food,pieces,40
-2026-10-13,13,10,1,Lunch,,,Meals,Prepared Food,kg,7
-2026-10-13,13,10,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,32
-2026-10-13,13,10,1,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-13,13,10,1,Lunch,,,Plain Dosa,Prepared Food,pieces,58
-2026-10-13,13,10,1,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-13,13,10,1,Snacks,,,Puffs,Prepared Food,pieces,40
-2026-10-13,13,10,1,Lunch,,,Pulao,Prepared Food,kg,9
-2026-10-13,13,10,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,9
-2026-10-13,13,10,1,Snacks,,,Samosa,Prepared Food,pieces,49
-2026-10-13,13,10,1,Snacks,,,Sandwich,Prepared Food,pieces,50
-2026-10-13,13,10,1,Lunch,,,Set Dosa,Prepared Food,pieces,37
-2026-10-14,14,10,2,Breakfast,,,Ambade,Prepared Food,pieces,54
-2026-10-14,14,10,2,Breakfast,,,Bonde,Prepared Food,pieces,42
-2026-10-14,14,10,2,Breakfast,,,Buns,Prepared Food,pieces,51
-2026-10-14,14,10,2,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-10-14,14,10,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-10-14,14,10,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,43
-2026-10-14,14,10,2,Breakfast,,,Idli,Prepared Food,pieces,48
-2026-10-14,14,10,2,Lunch,,,Masala Dosa,Prepared Food,pieces,64
-2026-10-14,14,10,2,Lunch,,,Meals,Prepared Food,kg,7
-2026-10-14,14,10,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,51
-2026-10-14,14,10,2,Lunch,,,Noodles,Prepared Food,kg,7
-2026-10-14,14,10,2,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-10-14,14,10,2,Breakfast,,,Poori,Prepared Food,pieces,65
-2026-10-14,14,10,2,Snacks,,,Puffs,Prepared Food,pieces,56
-2026-10-14,14,10,2,Lunch,,,Pulao,Prepared Food,kg,9
-2026-10-14,14,10,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-14,14,10,2,Snacks,,,Samosa,Prepared Food,pieces,37
-2026-10-14,14,10,2,Snacks,,,Sandwich,Prepared Food,pieces,38
-2026-10-14,14,10,2,Lunch,,,Set Dosa,Prepared Food,pieces,56
-2026-10-15,15,10,3,Breakfast,,,Ambade,Prepared Food,pieces,53
-2026-10-15,15,10,3,Breakfast,,,Bonde,Prepared Food,pieces,60
-2026-10-15,15,10,3,Breakfast,,,Buns,Prepared Food,pieces,56
-2026-10-15,15,10,3,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-10-15,15,10,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-10-15,15,10,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,36
-2026-10-15,15,10,3,Breakfast,,,Idli,Prepared Food,pieces,43
-2026-10-15,15,10,3,Lunch,,,Masala Dosa,Prepared Food,pieces,39
-2026-10-15,15,10,3,Lunch,,,Meals,Prepared Food,kg,9
-2026-10-15,15,10,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,36
-2026-10-15,15,10,3,Lunch,,,Noodles,Prepared Food,kg,8
-2026-10-15,15,10,3,Lunch,,,Plain Dosa,Prepared Food,pieces,41
-2026-10-15,15,10,3,Breakfast,,,Poori,Prepared Food,pieces,31
-2026-10-15,15,10,3,Snacks,,,Puffs,Prepared Food,pieces,56
-2026-10-15,15,10,3,Lunch,,,Pulao,Prepared Food,kg,9
-2026-10-15,15,10,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-15,15,10,3,Snacks,,,Samosa,Prepared Food,pieces,57
-2026-10-15,15,10,3,Snacks,,,Sandwich,Prepared Food,pieces,52
-2026-10-15,15,10,3,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-10-16,16,10,4,Breakfast,,,Ambade,Prepared Food,pieces,63
-2026-10-16,16,10,4,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-10-16,16,10,4,Breakfast,,,Buns,Prepared Food,pieces,33
-2026-10-16,16,10,4,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-10-16,16,10,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-10-16,16,10,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,51
-2026-10-16,16,10,4,Breakfast,,,Idli,Prepared Food,pieces,39
-2026-10-16,16,10,4,Lunch,,,Masala Dosa,Prepared Food,pieces,51
-2026-10-16,16,10,4,Lunch,,,Meals,Prepared Food,kg,5
-2026-10-16,16,10,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-10-16,16,10,4,Lunch,,,Noodles,Prepared Food,kg,7
-2026-10-16,16,10,4,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-10-16,16,10,4,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-16,16,10,4,Snacks,,,Puffs,Prepared Food,pieces,59
-2026-10-16,16,10,4,Lunch,,,Pulao,Prepared Food,kg,5
-2026-10-16,16,10,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-10-16,16,10,4,Snacks,,,Samosa,Prepared Food,pieces,64
-2026-10-16,16,10,4,Snacks,,,Sandwich,Prepared Food,pieces,55
-2026-10-16,16,10,4,Lunch,,,Set Dosa,Prepared Food,pieces,33
-2026-10-19,19,10,0,Breakfast,,,Ambade,Prepared Food,pieces,35
-2026-10-19,19,10,0,Breakfast,,,Bonde,Prepared Food,pieces,35
-2026-10-19,19,10,0,Breakfast,,,Buns,Prepared Food,pieces,31
-2026-10-19,19,10,0,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-10-19,19,10,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,4
-2026-10-19,19,10,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,44
-2026-10-19,19,10,0,Breakfast,,,Idli,Prepared Food,pieces,30
-2026-10-19,19,10,0,Lunch,,,Masala Dosa,Prepared Food,pieces,69
-2026-10-19,19,10,0,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-19,19,10,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-10-19,19,10,0,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-19,19,10,0,Lunch,,,Plain Dosa,Prepared Food,pieces,72
-2026-10-19,19,10,0,Breakfast,,,Poori,Prepared Food,pieces,39
-2026-10-19,19,10,0,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-10-19,19,10,0,Lunch,,,Pulao,Prepared Food,kg,4
-2026-10-19,19,10,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-19,19,10,0,Snacks,,,Samosa,Prepared Food,pieces,43
-2026-10-19,19,10,0,Snacks,,,Sandwich,Prepared Food,pieces,52
-2026-10-19,19,10,0,Lunch,,,Set Dosa,Prepared Food,pieces,42
-2026-10-22,22,10,3,Breakfast,,,Ambade,Prepared Food,pieces,46
-2026-10-22,22,10,3,Breakfast,,,Bonde,Prepared Food,pieces,37
-2026-10-22,22,10,3,Breakfast,,,Buns,Prepared Food,pieces,44
-2026-10-22,22,10,3,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-10-22,22,10,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-10-22,22,10,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,33
-2026-10-22,22,10,3,Breakfast,,,Idli,Prepared Food,pieces,49
-2026-10-22,22,10,3,Lunch,,,Masala Dosa,Prepared Food,pieces,58
-2026-10-22,22,10,3,Lunch,,,Meals,Prepared Food,kg,7
-2026-10-22,22,10,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,55
-2026-10-22,22,10,3,Lunch,,,Noodles,Prepared Food,kg,9
-2026-10-22,22,10,3,Lunch,,,Plain Dosa,Prepared Food,pieces,52
-2026-10-22,22,10,3,Breakfast,,,Poori,Prepared Food,pieces,31
-2026-10-22,22,10,3,Snacks,,,Puffs,Prepared Food,pieces,32
-2026-10-22,22,10,3,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-22,22,10,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-10-22,22,10,3,Snacks,,,Samosa,Prepared Food,pieces,43
-2026-10-22,22,10,3,Snacks,,,Sandwich,Prepared Food,pieces,36
-2026-10-22,22,10,3,Lunch,,,Set Dosa,Prepared Food,pieces,43
-2026-10-23,23,10,4,Breakfast,,,Ambade,Prepared Food,pieces,52
-2026-10-23,23,10,4,Breakfast,,,Bonde,Prepared Food,pieces,69
-2026-10-23,23,10,4,Breakfast,,,Buns,Prepared Food,pieces,53
-2026-10-23,23,10,4,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-10-23,23,10,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-10-23,23,10,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,48
-2026-10-23,23,10,4,Breakfast,,,Idli,Prepared Food,pieces,30
-2026-10-23,23,10,4,Lunch,,,Masala Dosa,Prepared Food,pieces,70
-2026-10-23,23,10,4,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-23,23,10,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,49
-2026-10-23,23,10,4,Lunch,,,Noodles,Prepared Food,kg,6
-2026-10-23,23,10,4,Lunch,,,Plain Dosa,Prepared Food,pieces,63
-2026-10-23,23,10,4,Breakfast,,,Poori,Prepared Food,pieces,48
-2026-10-23,23,10,4,Snacks,,,Puffs,Prepared Food,pieces,43
-2026-10-23,23,10,4,Lunch,,,Pulao,Prepared Food,kg,5
-2026-10-23,23,10,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-10-23,23,10,4,Snacks,,,Samosa,Prepared Food,pieces,48
-2026-10-23,23,10,4,Snacks,,,Sandwich,Prepared Food,pieces,41
-2026-10-23,23,10,4,Lunch,,,Set Dosa,Prepared Food,pieces,41
-2026-10-24,24,10,5,Breakfast,,,Ambade,Prepared Food,pieces,65
-2026-10-24,24,10,5,Breakfast,,,Bonde,Prepared Food,pieces,42
-2026-10-24,24,10,5,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-10-24,24,10,5,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-10-24,24,10,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-10-24,24,10,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,30
-2026-10-24,24,10,5,Breakfast,,,Idli,Prepared Food,pieces,54
-2026-10-24,24,10,5,Lunch,,,Masala Dosa,Prepared Food,pieces,73
-2026-10-24,24,10,5,Lunch,,,Meals,Prepared Food,kg,4
-2026-10-24,24,10,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,61
-2026-10-24,24,10,5,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-24,24,10,5,Lunch,,,Plain Dosa,Prepared Food,pieces,36
-2026-10-24,24,10,5,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-24,24,10,5,Snacks,,,Puffs,Prepared Food,pieces,52
-2026-10-24,24,10,5,Lunch,,,Pulao,Prepared Food,kg,4
-2026-10-24,24,10,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-24,24,10,5,Snacks,,,Samosa,Prepared Food,pieces,49
-2026-10-24,24,10,5,Snacks,,,Sandwich,Prepared Food,pieces,64
-2026-10-24,24,10,5,Lunch,,,Set Dosa,Prepared Food,pieces,37
-2026-10-26,26,10,0,Breakfast,,,Ambade,Prepared Food,pieces,31
-2026-10-26,26,10,0,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-10-26,26,10,0,Breakfast,,,Buns,Prepared Food,pieces,67
-2026-10-26,26,10,0,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-10-26,26,10,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-10-26,26,10,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,39
-2026-10-26,26,10,0,Breakfast,,,Idli,Prepared Food,pieces,59
-2026-10-26,26,10,0,Lunch,,,Masala Dosa,Prepared Food,pieces,36
-2026-10-26,26,10,0,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-26,26,10,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,37
-2026-10-26,26,10,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-10-26,26,10,0,Lunch,,,Plain Dosa,Prepared Food,pieces,35
-2026-10-26,26,10,0,Breakfast,,,Poori,Prepared Food,pieces,33
-2026-10-26,26,10,0,Snacks,,,Puffs,Prepared Food,pieces,68
-2026-10-26,26,10,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-26,26,10,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,4
-2026-10-26,26,10,0,Snacks,,,Samosa,Prepared Food,pieces,65
-2026-10-26,26,10,0,Snacks,,,Sandwich,Prepared Food,pieces,58
-2026-10-26,26,10,0,Lunch,,,Set Dosa,Prepared Food,pieces,32
-2026-10-27,27,10,1,Breakfast,,,Ambade,Prepared Food,pieces,55
-2026-10-27,27,10,1,Breakfast,,,Bonde,Prepared Food,pieces,61
-2026-10-27,27,10,1,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-10-27,27,10,1,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-10-27,27,10,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-10-27,27,10,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,32
-2026-10-27,27,10,1,Breakfast,,,Idli,Prepared Food,pieces,30
-2026-10-27,27,10,1,Lunch,,,Masala Dosa,Prepared Food,pieces,70
-2026-10-27,27,10,1,Lunch,,,Meals,Prepared Food,kg,9
-2026-10-27,27,10,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,56
-2026-10-27,27,10,1,Lunch,,,Noodles,Prepared Food,kg,7
-2026-10-27,27,10,1,Lunch,,,Plain Dosa,Prepared Food,pieces,49
-2026-10-27,27,10,1,Breakfast,,,Poori,Prepared Food,pieces,50
-2026-10-27,27,10,1,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-10-27,27,10,1,Lunch,,,Pulao,Prepared Food,kg,8
-2026-10-27,27,10,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-10-27,27,10,1,Snacks,,,Samosa,Prepared Food,pieces,37
-2026-10-27,27,10,1,Snacks,,,Sandwich,Prepared Food,pieces,41
-2026-10-27,27,10,1,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-10-28,28,10,2,Breakfast,Cultural,,Ambade,Prepared Food,pieces,39
-2026-10-28,28,10,2,Breakfast,Cultural,,Bonde,Prepared Food,pieces,33
-2026-10-28,28,10,2,Breakfast,Cultural,,Buns,Prepared Food,pieces,48
-2026-10-28,28,10,2,Lunch,Cultural,,Fried Rice,Prepared Food,kg,7
-2026-10-28,28,10,2,Lunch,Cultural,,Gobi Manchurian,Prepared Food,kg,8
-2026-10-28,28,10,2,Breakfast,Cultural,,Goli Bajje,Prepared Food,pieces,38
-2026-10-28,28,10,2,Breakfast,Cultural,,Idli,Prepared Food,pieces,37
-2026-10-28,28,10,2,Lunch,Cultural,,Masala Dosa,Prepared Food,pieces,44
-2026-10-28,28,10,2,Lunch,Cultural,,Meals,Prepared Food,kg,8
-2026-10-28,28,10,2,Breakfast,Cultural,,Neeruli Bajje,Prepared Food,pieces,39
-2026-10-28,28,10,2,Lunch,Cultural,,Noodles,Prepared Food,kg,9
-2026-10-28,28,10,2,Lunch,Cultural,,Plain Dosa,Prepared Food,pieces,47
-2026-10-28,28,10,2,Breakfast,Cultural,,Poori,Prepared Food,pieces,49
-2026-10-28,28,10,2,Snacks,Cultural,,Puffs,Prepared Food,pieces,52
-2026-10-28,28,10,2,Lunch,Cultural,,Pulao,Prepared Food,kg,7
-2026-10-28,28,10,2,Breakfast,Cultural,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-28,28,10,2,Snacks,Cultural,,Samosa,Prepared Food,pieces,45
-2026-10-28,28,10,2,Snacks,Cultural,,Sandwich,Prepared Food,pieces,55
-2026-10-28,28,10,2,Lunch,Cultural,,Set Dosa,Prepared Food,pieces,33
-2026-10-29,29,10,3,Breakfast,,,Ambade,Prepared Food,pieces,53
-2026-10-29,29,10,3,Breakfast,,,Bonde,Prepared Food,pieces,40
-2026-10-29,29,10,3,Breakfast,,,Buns,Prepared Food,pieces,36
-2026-10-29,29,10,3,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-10-29,29,10,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-10-29,29,10,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,56
-2026-10-29,29,10,3,Breakfast,,,Idli,Prepared Food,pieces,42
-2026-10-29,29,10,3,Lunch,,,Masala Dosa,Prepared Food,pieces,35
-2026-10-29,29,10,3,Lunch,,,Meals,Prepared Food,kg,7
-2026-10-29,29,10,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,69
-2026-10-29,29,10,3,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-29,29,10,3,Lunch,,,Plain Dosa,Prepared Food,pieces,48
-2026-10-29,29,10,3,Breakfast,,,Poori,Prepared Food,pieces,45
-2026-10-29,29,10,3,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-10-29,29,10,3,Lunch,,,Pulao,Prepared Food,kg,9
-2026-10-29,29,10,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,9
-2026-10-29,29,10,3,Snacks,,,Samosa,Prepared Food,pieces,45
-2026-10-29,29,10,3,Snacks,,,Sandwich,Prepared Food,pieces,41
-2026-10-29,29,10,3,Lunch,,,Set Dosa,Prepared Food,pieces,44
-2026-10-30,30,10,4,Breakfast,,,Ambade,Prepared Food,pieces,35
-2026-10-30,30,10,4,Breakfast,,,Bonde,Prepared Food,pieces,42
-2026-10-30,30,10,4,Breakfast,,,Buns,Prepared Food,pieces,36
-2026-10-30,30,10,4,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-10-30,30,10,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,4
-2026-10-30,30,10,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,40
-2026-10-30,30,10,4,Breakfast,,,Idli,Prepared Food,pieces,46
-2026-10-30,30,10,4,Lunch,,,Masala Dosa,Prepared Food,pieces,68
-2026-10-30,30,10,4,Lunch,,,Meals,Prepared Food,kg,6
-2026-10-30,30,10,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-10-30,30,10,4,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-30,30,10,4,Lunch,,,Plain Dosa,Prepared Food,pieces,41
-2026-10-30,30,10,4,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-30,30,10,4,Snacks,,,Puffs,Prepared Food,pieces,47
-2026-10-30,30,10,4,Lunch,,,Pulao,Prepared Food,kg,6
-2026-10-30,30,10,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-10-30,30,10,4,Snacks,,,Samosa,Prepared Food,pieces,71
-2026-10-30,30,10,4,Snacks,,,Sandwich,Prepared Food,pieces,50
-2026-10-30,30,10,4,Lunch,,,Set Dosa,Prepared Food,pieces,51
-2026-10-31,31,10,5,Breakfast,,,Ambade,Prepared Food,pieces,31
-2026-10-31,31,10,5,Breakfast,,,Bonde,Prepared Food,pieces,50
-2026-10-31,31,10,5,Breakfast,,,Buns,Prepared Food,pieces,62
-2026-10-31,31,10,5,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-10-31,31,10,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,4
-2026-10-31,31,10,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,39
-2026-10-31,31,10,5,Breakfast,,,Idli,Prepared Food,pieces,44
-2026-10-31,31,10,5,Lunch,,,Masala Dosa,Prepared Food,pieces,69
-2026-10-31,31,10,5,Lunch,,,Meals,Prepared Food,kg,5
-2026-10-31,31,10,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,63
-2026-10-31,31,10,5,Lunch,,,Noodles,Prepared Food,kg,5
-2026-10-31,31,10,5,Lunch,,,Plain Dosa,Prepared Food,pieces,71
-2026-10-31,31,10,5,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-10-31,31,10,5,Snacks,,,Puffs,Prepared Food,pieces,44
-2026-10-31,31,10,5,Lunch,,,Pulao,Prepared Food,kg,4
-2026-10-31,31,10,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-10-31,31,10,5,Snacks,,,Samosa,Prepared Food,pieces,53
-2026-10-31,31,10,5,Snacks,,,Sandwich,Prepared Food,pieces,55
-2026-10-31,31,10,5,Lunch,,,Set Dosa,Prepared Food,pieces,69
-2026-11-02,2,11,0,Breakfast,,,Ambade,Prepared Food,pieces,38
-2026-11-02,2,11,0,Breakfast,,,Bonde,Prepared Food,pieces,64
-2026-11-02,2,11,0,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-11-02,2,11,0,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-11-02,2,11,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-02,2,11,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,45
-2026-11-02,2,11,0,Breakfast,,,Idli,Prepared Food,pieces,44
-2026-11-02,2,11,0,Lunch,,,Masala Dosa,Prepared Food,pieces,48
-2026-11-02,2,11,0,Lunch,,,Meals,Prepared Food,kg,6
-2026-11-02,2,11,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,62
-2026-11-02,2,11,0,Lunch,,,Noodles,Prepared Food,kg,5
-2026-11-02,2,11,0,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-02,2,11,0,Breakfast,,,Poori,Prepared Food,pieces,53
-2026-11-02,2,11,0,Snacks,,,Puffs,Prepared Food,pieces,70
-2026-11-02,2,11,0,Lunch,,,Pulao,Prepared Food,kg,5
-2026-11-02,2,11,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-11-02,2,11,0,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-11-02,2,11,0,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-11-02,2,11,0,Lunch,,,Set Dosa,Prepared Food,pieces,39
-2026-11-03,3,11,1,Breakfast,,,Ambade,Prepared Food,pieces,55
-2026-11-03,3,11,1,Breakfast,,,Bonde,Prepared Food,pieces,44
-2026-11-03,3,11,1,Breakfast,,,Buns,Prepared Food,pieces,34
-2026-11-03,3,11,1,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-11-03,3,11,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-11-03,3,11,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,33
-2026-11-03,3,11,1,Breakfast,,,Idli,Prepared Food,pieces,36
-2026-11-03,3,11,1,Lunch,,,Masala Dosa,Prepared Food,pieces,72
-2026-11-03,3,11,1,Lunch,,,Meals,Prepared Food,kg,7
-2026-11-03,3,11,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,62
-2026-11-03,3,11,1,Lunch,,,Noodles,Prepared Food,kg,9
-2026-11-03,3,11,1,Lunch,,,Plain Dosa,Prepared Food,pieces,66
-2026-11-03,3,11,1,Breakfast,,,Poori,Prepared Food,pieces,67
-2026-11-03,3,11,1,Snacks,,,Puffs,Prepared Food,pieces,41
-2026-11-03,3,11,1,Lunch,,,Pulao,Prepared Food,kg,9
-2026-11-03,3,11,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-11-03,3,11,1,Snacks,,,Samosa,Prepared Food,pieces,59
-2026-11-03,3,11,1,Snacks,,,Sandwich,Prepared Food,pieces,68
-2026-11-03,3,11,1,Lunch,,,Set Dosa,Prepared Food,pieces,79
-2026-11-04,4,11,2,Breakfast,Exam,IA,Ambade,Prepared Food,pieces,30
-2026-11-04,4,11,2,Breakfast,Exam,IA,Bonde,Prepared Food,pieces,30
-2026-11-04,4,11,2,Breakfast,Exam,IA,Buns,Prepared Food,pieces,30
-2026-11-04,4,11,2,Lunch,Exam,IA,Fried Rice,Prepared Food,kg,5
-2026-11-04,4,11,2,Lunch,Exam,IA,Gobi Manchurian,Prepared Food,kg,5
-2026-11-04,4,11,2,Breakfast,Exam,IA,Goli Bajje,Prepared Food,pieces,30
-2026-11-04,4,11,2,Breakfast,Exam,IA,Idli,Prepared Food,pieces,30
-2026-11-04,4,11,2,Lunch,Exam,IA,Masala Dosa,Prepared Food,pieces,38
-2026-11-04,4,11,2,Lunch,Exam,IA,Meals,Prepared Food,kg,5
-2026-11-04,4,11,2,Breakfast,Exam,IA,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-04,4,11,2,Lunch,Exam,IA,Noodles,Prepared Food,kg,5
-2026-11-04,4,11,2,Lunch,Exam,IA,Plain Dosa,Prepared Food,pieces,30
-2026-11-04,4,11,2,Breakfast,Exam,IA,Poori,Prepared Food,pieces,30
-2026-11-04,4,11,2,Snacks,Exam,IA,Puffs,Prepared Food,pieces,37
-2026-11-04,4,11,2,Lunch,Exam,IA,Pulao,Prepared Food,kg,4
-2026-11-04,4,11,2,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-04,4,11,2,Snacks,Exam,IA,Samosa,Prepared Food,pieces,30
-2026-11-04,4,11,2,Snacks,Exam,IA,Sandwich,Prepared Food,pieces,30
-2026-11-04,4,11,2,Lunch,Exam,IA,Set Dosa,Prepared Food,pieces,33
-2026-11-05,5,11,3,Breakfast,Exam,IA,Ambade,Prepared Food,pieces,30
-2026-11-05,5,11,3,Breakfast,Exam,IA,Bonde,Prepared Food,pieces,30
-2026-11-05,5,11,3,Breakfast,Exam,IA,Buns,Prepared Food,pieces,30
-2026-11-05,5,11,3,Lunch,Exam,IA,Fried Rice,Prepared Food,kg,5
-2026-11-05,5,11,3,Lunch,Exam,IA,Gobi Manchurian,Prepared Food,kg,4
-2026-11-05,5,11,3,Breakfast,Exam,IA,Goli Bajje,Prepared Food,pieces,31
-2026-11-05,5,11,3,Breakfast,Exam,IA,Idli,Prepared Food,pieces,32
-2026-11-05,5,11,3,Lunch,Exam,IA,Masala Dosa,Prepared Food,pieces,35
-2026-11-05,5,11,3,Lunch,Exam,IA,Meals,Prepared Food,kg,5
-2026-11-05,5,11,3,Breakfast,Exam,IA,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-05,5,11,3,Lunch,Exam,IA,Noodles,Prepared Food,kg,6
-2026-11-05,5,11,3,Lunch,Exam,IA,Plain Dosa,Prepared Food,pieces,30
-2026-11-05,5,11,3,Breakfast,Exam,IA,Poori,Prepared Food,pieces,31
-2026-11-05,5,11,3,Snacks,Exam,IA,Puffs,Prepared Food,pieces,33
-2026-11-05,5,11,3,Lunch,Exam,IA,Pulao,Prepared Food,kg,4
-2026-11-05,5,11,3,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-05,5,11,3,Snacks,Exam,IA,Samosa,Prepared Food,pieces,30
-2026-11-05,5,11,3,Snacks,Exam,IA,Sandwich,Prepared Food,pieces,30
-2026-11-05,5,11,3,Lunch,Exam,IA,Set Dosa,Prepared Food,pieces,30
-2026-11-06,6,11,4,Breakfast,Exam,IA,Ambade,Prepared Food,pieces,30
-2026-11-06,6,11,4,Breakfast,Exam,IA,Bonde,Prepared Food,pieces,32
-2026-11-06,6,11,4,Breakfast,Exam,IA,Buns,Prepared Food,pieces,30
-2026-11-06,6,11,4,Lunch,Exam,IA,Fried Rice,Prepared Food,kg,6
-2026-11-06,6,11,4,Lunch,Exam,IA,Gobi Manchurian,Prepared Food,kg,4
-2026-11-06,6,11,4,Breakfast,Exam,IA,Goli Bajje,Prepared Food,pieces,30
-2026-11-06,6,11,4,Breakfast,Exam,IA,Idli,Prepared Food,pieces,31
-2026-11-06,6,11,4,Lunch,Exam,IA,Masala Dosa,Prepared Food,pieces,51
-2026-11-06,6,11,4,Lunch,Exam,IA,Meals,Prepared Food,kg,4
-2026-11-06,6,11,4,Breakfast,Exam,IA,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-06,6,11,4,Lunch,Exam,IA,Noodles,Prepared Food,kg,4
-2026-11-06,6,11,4,Lunch,Exam,IA,Plain Dosa,Prepared Food,pieces,30
-2026-11-06,6,11,4,Breakfast,Exam,IA,Poori,Prepared Food,pieces,30
-2026-11-06,6,11,4,Snacks,Exam,IA,Puffs,Prepared Food,pieces,30
-2026-11-06,6,11,4,Lunch,Exam,IA,Pulao,Prepared Food,kg,4
-2026-11-06,6,11,4,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared Food,kg,4
-2026-11-06,6,11,4,Snacks,Exam,IA,Samosa,Prepared Food,pieces,31
-2026-11-06,6,11,4,Snacks,Exam,IA,Sandwich,Prepared Food,pieces,35
-2026-11-06,6,11,4,Lunch,Exam,IA,Set Dosa,Prepared Food,pieces,30
-2026-11-07,7,11,5,Breakfast,Sports,,Ambade,Prepared Food,pieces,38
-2026-11-07,7,11,5,Breakfast,Sports,,Bonde,Prepared Food,pieces,51
-2026-11-07,7,11,5,Breakfast,Sports,,Buns,Prepared Food,pieces,48
-2026-11-07,7,11,5,Lunch,Sports,,Fried Rice,Prepared Food,kg,8
-2026-11-07,7,11,5,Lunch,Sports,,Gobi Manchurian,Prepared Food,kg,7
-2026-11-07,7,11,5,Breakfast,Sports,,Goli Bajje,Prepared Food,pieces,50
-2026-11-07,7,11,5,Breakfast,Sports,,Idli,Prepared Food,pieces,51
-2026-11-07,7,11,5,Lunch,Sports,,Masala Dosa,Prepared Food,pieces,58
-2026-11-07,7,11,5,Lunch,Sports,,Meals,Prepared Food,kg,8
-2026-11-07,7,11,5,Breakfast,Sports,,Neeruli Bajje,Prepared Food,pieces,52
-2026-11-07,7,11,5,Lunch,Sports,,Noodles,Prepared Food,kg,7
-2026-11-07,7,11,5,Lunch,Sports,,Plain Dosa,Prepared Food,pieces,55
-2026-11-07,7,11,5,Breakfast,Sports,,Poori,Prepared Food,pieces,38
-2026-11-07,7,11,5,Snacks,Sports,,Puffs,Prepared Food,pieces,42
-2026-11-07,7,11,5,Lunch,Sports,,Pulao,Prepared Food,kg,8
-2026-11-07,7,11,5,Breakfast,Sports,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-11-07,7,11,5,Snacks,Sports,,Samosa,Prepared Food,pieces,51
-2026-11-07,7,11,5,Snacks,Sports,,Sandwich,Prepared Food,pieces,44
-2026-11-07,7,11,5,Lunch,Sports,,Set Dosa,Prepared Food,pieces,44
-2026-11-09,9,11,0,Breakfast,,,Ambade,Prepared Food,pieces,36
-2026-11-09,9,11,0,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-11-09,9,11,0,Breakfast,,,Buns,Prepared Food,pieces,53
-2026-11-09,9,11,0,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-11-09,9,11,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-11-09,9,11,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,41
-2026-11-09,9,11,0,Breakfast,,,Idli,Prepared Food,pieces,66
-2026-11-09,9,11,0,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-11-09,9,11,0,Lunch,,,Meals,Prepared Food,kg,7
-2026-11-09,9,11,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-09,9,11,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-11-09,9,11,0,Lunch,,,Plain Dosa,Prepared Food,pieces,63
-2026-11-09,9,11,0,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-11-09,9,11,0,Snacks,,,Puffs,Prepared Food,pieces,52
-2026-11-09,9,11,0,Lunch,,,Pulao,Prepared Food,kg,7
-2026-11-09,9,11,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-09,9,11,0,Snacks,,,Samosa,Prepared Food,pieces,51
-2026-11-09,9,11,0,Snacks,,,Sandwich,Prepared Food,pieces,48
-2026-11-09,9,11,0,Lunch,,,Set Dosa,Prepared Food,pieces,63
-2026-11-11,11,11,2,Breakfast,,,Ambade,Prepared Food,pieces,39
-2026-11-11,11,11,2,Breakfast,,,Bonde,Prepared Food,pieces,56
-2026-11-11,11,11,2,Breakfast,,,Buns,Prepared Food,pieces,40
-2026-11-11,11,11,2,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-11-11,11,11,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-11-11,11,11,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,34
-2026-11-11,11,11,2,Breakfast,,,Idli,Prepared Food,pieces,67
-2026-11-11,11,11,2,Lunch,,,Masala Dosa,Prepared Food,pieces,63
-2026-11-11,11,11,2,Lunch,,,Meals,Prepared Food,kg,7
-2026-11-11,11,11,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,36
-2026-11-11,11,11,2,Lunch,,,Noodles,Prepared Food,kg,9
-2026-11-11,11,11,2,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-11,11,11,2,Breakfast,,,Poori,Prepared Food,pieces,33
-2026-11-11,11,11,2,Snacks,,,Puffs,Prepared Food,pieces,52
-2026-11-11,11,11,2,Lunch,,,Pulao,Prepared Food,kg,8
-2026-11-11,11,11,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-11,11,11,2,Snacks,,,Samosa,Prepared Food,pieces,60
-2026-11-11,11,11,2,Snacks,,,Sandwich,Prepared Food,pieces,63
-2026-11-11,11,11,2,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-11-12,12,11,3,Breakfast,Sports,,Ambade,Prepared Food,pieces,55
-2026-11-12,12,11,3,Breakfast,Sports,,Bonde,Prepared Food,pieces,49
-2026-11-12,12,11,3,Breakfast,Sports,,Buns,Prepared Food,pieces,37
-2026-11-12,12,11,3,Lunch,Sports,,Fried Rice,Prepared Food,kg,9
-2026-11-12,12,11,3,Lunch,Sports,,Gobi Manchurian,Prepared Food,kg,9
-2026-11-12,12,11,3,Breakfast,Sports,,Goli Bajje,Prepared Food,pieces,35
-2026-11-12,12,11,3,Breakfast,Sports,,Idli,Prepared Food,pieces,52
-2026-11-12,12,11,3,Lunch,Sports,,Masala Dosa,Prepared Food,pieces,47
-2026-11-12,12,11,3,Lunch,Sports,,Meals,Prepared Food,kg,8
-2026-11-12,12,11,3,Breakfast,Sports,,Neeruli Bajje,Prepared Food,pieces,36
-2026-11-12,12,11,3,Lunch,Sports,,Noodles,Prepared Food,kg,9
-2026-11-12,12,11,3,Lunch,Sports,,Plain Dosa,Prepared Food,pieces,45
-2026-11-12,12,11,3,Breakfast,Sports,,Poori,Prepared Food,pieces,40
-2026-11-12,12,11,3,Snacks,Sports,,Puffs,Prepared Food,pieces,36
-2026-11-12,12,11,3,Lunch,Sports,,Pulao,Prepared Food,kg,7
-2026-11-12,12,11,3,Breakfast,Sports,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-11-12,12,11,3,Snacks,Sports,,Samosa,Prepared Food,pieces,49
-2026-11-12,12,11,3,Snacks,Sports,,Sandwich,Prepared Food,pieces,53
-2026-11-12,12,11,3,Lunch,Sports,,Set Dosa,Prepared Food,pieces,43
-2026-11-13,13,11,4,Breakfast,,,Ambade,Prepared Food,pieces,67
-2026-11-13,13,11,4,Breakfast,,,Bonde,Prepared Food,pieces,57
-2026-11-13,13,11,4,Breakfast,,,Buns,Prepared Food,pieces,52
-2026-11-13,13,11,4,Lunch,,,Fried Rice,Prepared Food,kg,5
-2026-11-13,13,11,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,4
-2026-11-13,13,11,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,37
-2026-11-13,13,11,4,Breakfast,,,Idli,Prepared Food,pieces,39
-2026-11-13,13,11,4,Lunch,,,Masala Dosa,Prepared Food,pieces,32
-2026-11-13,13,11,4,Lunch,,,Meals,Prepared Food,kg,4
-2026-11-13,13,11,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-13,13,11,4,Lunch,,,Noodles,Prepared Food,kg,7
-2026-11-13,13,11,4,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-13,13,11,4,Breakfast,,,Poori,Prepared Food,pieces,32
-2026-11-13,13,11,4,Snacks,,,Puffs,Prepared Food,pieces,43
-2026-11-13,13,11,4,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-13,13,11,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-13,13,11,4,Snacks,,,Samosa,Prepared Food,pieces,42
-2026-11-13,13,11,4,Snacks,,,Sandwich,Prepared Food,pieces,74
-2026-11-13,13,11,4,Lunch,,,Set Dosa,Prepared Food,pieces,41
-2026-11-14,14,11,5,Breakfast,,,Ambade,Prepared Food,pieces,53
-2026-11-14,14,11,5,Breakfast,,,Bonde,Prepared Food,pieces,53
-2026-11-14,14,11,5,Breakfast,,,Buns,Prepared Food,pieces,49
-2026-11-14,14,11,5,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-11-14,14,11,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,5
-2026-11-14,14,11,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,42
-2026-11-14,14,11,5,Breakfast,,,Idli,Prepared Food,pieces,46
-2026-11-14,14,11,5,Lunch,,,Masala Dosa,Prepared Food,pieces,43
-2026-11-14,14,11,5,Lunch,,,Meals,Prepared Food,kg,6
-2026-11-14,14,11,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,58
-2026-11-14,14,11,5,Lunch,,,Noodles,Prepared Food,kg,5
-2026-11-14,14,11,5,Lunch,,,Plain Dosa,Prepared Food,pieces,31
-2026-11-14,14,11,5,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-11-14,14,11,5,Snacks,,,Puffs,Prepared Food,pieces,46
-2026-11-14,14,11,5,Lunch,,,Pulao,Prepared Food,kg,4
-2026-11-14,14,11,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-14,14,11,5,Snacks,,,Samosa,Prepared Food,pieces,49
-2026-11-14,14,11,5,Snacks,,,Sandwich,Prepared Food,pieces,58
-2026-11-14,14,11,5,Lunch,,,Set Dosa,Prepared Food,pieces,31
-2026-11-16,16,11,0,Breakfast,,,Ambade,Prepared Food,pieces,37
-2026-11-16,16,11,0,Breakfast,,,Bonde,Prepared Food,pieces,49
-2026-11-16,16,11,0,Breakfast,,,Buns,Prepared Food,pieces,45
-2026-11-16,16,11,0,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-11-16,16,11,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-16,16,11,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,30
-2026-11-16,16,11,0,Breakfast,,,Idli,Prepared Food,pieces,34
-2026-11-16,16,11,0,Lunch,,,Masala Dosa,Prepared Food,pieces,51
-2026-11-16,16,11,0,Lunch,,,Meals,Prepared Food,kg,4
-2026-11-16,16,11,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,49
-2026-11-16,16,11,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-11-16,16,11,0,Lunch,,,Plain Dosa,Prepared Food,pieces,39
-2026-11-16,16,11,0,Breakfast,,,Poori,Prepared Food,pieces,41
-2026-11-16,16,11,0,Snacks,,,Puffs,Prepared Food,pieces,61
-2026-11-16,16,11,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-16,16,11,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-16,16,11,0,Snacks,,,Samosa,Prepared Food,pieces,31
-2026-11-16,16,11,0,Snacks,,,Sandwich,Prepared Food,pieces,59
-2026-11-16,16,11,0,Lunch,,,Set Dosa,Prepared Food,pieces,38
-2026-11-17,17,11,1,Breakfast,,,Ambade,Prepared Food,pieces,40
-2026-11-17,17,11,1,Breakfast,,,Bonde,Prepared Food,pieces,51
-2026-11-17,17,11,1,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-11-17,17,11,1,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-11-17,17,11,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-11-17,17,11,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,35
-2026-11-17,17,11,1,Breakfast,,,Idli,Prepared Food,pieces,50
-2026-11-17,17,11,1,Lunch,,,Masala Dosa,Prepared Food,pieces,31
-2026-11-17,17,11,1,Lunch,,,Meals,Prepared Food,kg,6
-2026-11-17,17,11,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,34
-2026-11-17,17,11,1,Lunch,,,Noodles,Prepared Food,kg,9
-2026-11-17,17,11,1,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-17,17,11,1,Breakfast,,,Poori,Prepared Food,pieces,58
-2026-11-17,17,11,1,Snacks,,,Puffs,Prepared Food,pieces,53
-2026-11-17,17,11,1,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-17,17,11,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-17,17,11,1,Snacks,,,Samosa,Prepared Food,pieces,51
-2026-11-17,17,11,1,Snacks,,,Sandwich,Prepared Food,pieces,42
-2026-11-17,17,11,1,Lunch,,,Set Dosa,Prepared Food,pieces,60
-2026-11-18,18,11,2,Breakfast,,,Ambade,Prepared Food,pieces,34
-2026-11-18,18,11,2,Breakfast,,,Bonde,Prepared Food,pieces,56
-2026-11-18,18,11,2,Breakfast,,,Buns,Prepared Food,pieces,39
-2026-11-18,18,11,2,Lunch,,,Fried Rice,Prepared Food,kg,9
-2026-11-18,18,11,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,9
-2026-11-18,18,11,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,63
-2026-11-18,18,11,2,Breakfast,,,Idli,Prepared Food,pieces,42
-2026-11-18,18,11,2,Lunch,,,Masala Dosa,Prepared Food,pieces,58
-2026-11-18,18,11,2,Lunch,,,Meals,Prepared Food,kg,7
-2026-11-18,18,11,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,34
-2026-11-18,18,11,2,Lunch,,,Noodles,Prepared Food,kg,8
-2026-11-18,18,11,2,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-18,18,11,2,Breakfast,,,Poori,Prepared Food,pieces,43
-2026-11-18,18,11,2,Snacks,,,Puffs,Prepared Food,pieces,64
-2026-11-18,18,11,2,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-18,18,11,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,8
-2026-11-18,18,11,2,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-11-18,18,11,2,Snacks,,,Sandwich,Prepared Food,pieces,43
-2026-11-18,18,11,2,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-11-19,19,11,3,Breakfast,,,Ambade,Prepared Food,pieces,60
-2026-11-19,19,11,3,Breakfast,,,Bonde,Prepared Food,pieces,38
-2026-11-19,19,11,3,Breakfast,,,Buns,Prepared Food,pieces,55
-2026-11-19,19,11,3,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-11-19,19,11,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-19,19,11,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,68
-2026-11-19,19,11,3,Breakfast,,,Idli,Prepared Food,pieces,59
-2026-11-19,19,11,3,Lunch,,,Masala Dosa,Prepared Food,pieces,92
-2026-11-19,19,11,3,Lunch,,,Meals,Prepared Food,kg,8
-2026-11-19,19,11,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,47
-2026-11-19,19,11,3,Lunch,,,Noodles,Prepared Food,kg,8
-2026-11-19,19,11,3,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-19,19,11,3,Breakfast,,,Poori,Prepared Food,pieces,40
-2026-11-19,19,11,3,Snacks,,,Puffs,Prepared Food,pieces,40
-2026-11-19,19,11,3,Lunch,,,Pulao,Prepared Food,kg,7
-2026-11-19,19,11,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,9
-2026-11-19,19,11,3,Snacks,,,Samosa,Prepared Food,pieces,67
-2026-11-19,19,11,3,Snacks,,,Sandwich,Prepared Food,pieces,40
-2026-11-19,19,11,3,Lunch,,,Set Dosa,Prepared Food,pieces,64
-2026-11-20,20,11,4,Breakfast,,,Ambade,Prepared Food,pieces,31
-2026-11-20,20,11,4,Breakfast,,,Bonde,Prepared Food,pieces,50
-2026-11-20,20,11,4,Breakfast,,,Buns,Prepared Food,pieces,38
-2026-11-20,20,11,4,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-11-20,20,11,4,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-20,20,11,4,Breakfast,,,Goli Bajje,Prepared Food,pieces,44
-2026-11-20,20,11,4,Breakfast,,,Idli,Prepared Food,pieces,56
-2026-11-20,20,11,4,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-11-20,20,11,4,Lunch,,,Meals,Prepared Food,kg,5
-2026-11-20,20,11,4,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,46
-2026-11-20,20,11,4,Lunch,,,Noodles,Prepared Food,kg,5
-2026-11-20,20,11,4,Lunch,,,Plain Dosa,Prepared Food,pieces,64
-2026-11-20,20,11,4,Breakfast,,,Poori,Prepared Food,pieces,45
-2026-11-20,20,11,4,Snacks,,,Puffs,Prepared Food,pieces,34
-2026-11-20,20,11,4,Lunch,,,Pulao,Prepared Food,kg,5
-2026-11-20,20,11,4,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-20,20,11,4,Snacks,,,Samosa,Prepared Food,pieces,48
-2026-11-20,20,11,4,Snacks,,,Sandwich,Prepared Food,pieces,51
-2026-11-20,20,11,4,Lunch,,,Set Dosa,Prepared Food,pieces,75
-2026-11-23,23,11,0,Breakfast,,,Ambade,Prepared Food,pieces,63
-2026-11-23,23,11,0,Breakfast,,,Bonde,Prepared Food,pieces,59
-2026-11-23,23,11,0,Breakfast,,,Buns,Prepared Food,pieces,41
-2026-11-23,23,11,0,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-11-23,23,11,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-23,23,11,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,35
-2026-11-23,23,11,0,Breakfast,,,Idli,Prepared Food,pieces,59
-2026-11-23,23,11,0,Lunch,,,Masala Dosa,Prepared Food,pieces,30
-2026-11-23,23,11,0,Lunch,,,Meals,Prepared Food,kg,6
-2026-11-23,23,11,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,43
-2026-11-23,23,11,0,Lunch,,,Noodles,Prepared Food,kg,7
-2026-11-23,23,11,0,Lunch,,,Plain Dosa,Prepared Food,pieces,67
-2026-11-23,23,11,0,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-11-23,23,11,0,Snacks,,,Puffs,Prepared Food,pieces,45
-2026-11-23,23,11,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-23,23,11,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-23,23,11,0,Snacks,,,Samosa,Prepared Food,pieces,72
-2026-11-23,23,11,0,Snacks,,,Sandwich,Prepared Food,pieces,50
-2026-11-23,23,11,0,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-11-24,24,11,1,Breakfast,,,Ambade,Prepared Food,pieces,41
-2026-11-24,24,11,1,Breakfast,,,Bonde,Prepared Food,pieces,64
-2026-11-24,24,11,1,Breakfast,,,Buns,Prepared Food,pieces,43
-2026-11-24,24,11,1,Lunch,,,Fried Rice,Prepared Food,kg,8
-2026-11-24,24,11,1,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-24,24,11,1,Breakfast,,,Goli Bajje,Prepared Food,pieces,31
-2026-11-24,24,11,1,Breakfast,,,Idli,Prepared Food,pieces,57
-2026-11-24,24,11,1,Lunch,,,Masala Dosa,Prepared Food,pieces,45
-2026-11-24,24,11,1,Lunch,,,Meals,Prepared Food,kg,8
-2026-11-24,24,11,1,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,39
-2026-11-24,24,11,1,Lunch,,,Noodles,Prepared Food,kg,6
-2026-11-24,24,11,1,Lunch,,,Plain Dosa,Prepared Food,pieces,35
-2026-11-24,24,11,1,Breakfast,,,Poori,Prepared Food,pieces,42
-2026-11-24,24,11,1,Snacks,,,Puffs,Prepared Food,pieces,40
-2026-11-24,24,11,1,Lunch,,,Pulao,Prepared Food,kg,5
-2026-11-24,24,11,1,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,9
-2026-11-24,24,11,1,Snacks,,,Samosa,Prepared Food,pieces,37
-2026-11-24,24,11,1,Snacks,,,Sandwich,Prepared Food,pieces,65
-2026-11-24,24,11,1,Lunch,,,Set Dosa,Prepared Food,pieces,30
-2026-11-25,25,11,2,Breakfast,,,Ambade,Prepared Food,pieces,33
-2026-11-25,25,11,2,Breakfast,,,Bonde,Prepared Food,pieces,31
-2026-11-25,25,11,2,Breakfast,,,Buns,Prepared Food,pieces,30
-2026-11-25,25,11,2,Lunch,,,Fried Rice,Prepared Food,kg,4
-2026-11-25,25,11,2,Lunch,,,Gobi Manchurian,Prepared Food,kg,8
-2026-11-25,25,11,2,Breakfast,,,Goli Bajje,Prepared Food,pieces,40
-2026-11-25,25,11,2,Breakfast,,,Idli,Prepared Food,pieces,50
-2026-11-25,25,11,2,Lunch,,,Masala Dosa,Prepared Food,pieces,36
-2026-11-25,25,11,2,Lunch,,,Meals,Prepared Food,kg,9
-2026-11-25,25,11,2,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,53
-2026-11-25,25,11,2,Lunch,,,Noodles,Prepared Food,kg,4
-2026-11-25,25,11,2,Lunch,,,Plain Dosa,Prepared Food,pieces,30
-2026-11-25,25,11,2,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-11-25,25,11,2,Snacks,,,Puffs,Prepared Food,pieces,34
-2026-11-25,25,11,2,Lunch,,,Pulao,Prepared Food,kg,8
-2026-11-25,25,11,2,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,7
-2026-11-25,25,11,2,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-11-25,25,11,2,Snacks,,,Sandwich,Prepared Food,pieces,47
-2026-11-25,25,11,2,Lunch,,,Set Dosa,Prepared Food,pieces,35
-2026-11-26,26,11,3,Breakfast,,,Ambade,Prepared Food,pieces,75
-2026-11-26,26,11,3,Breakfast,,,Bonde,Prepared Food,pieces,71
-2026-11-26,26,11,3,Breakfast,,,Buns,Prepared Food,pieces,68
-2026-11-26,26,11,3,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-11-26,26,11,3,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-11-26,26,11,3,Breakfast,,,Goli Bajje,Prepared Food,pieces,59
-2026-11-26,26,11,3,Breakfast,,,Idli,Prepared Food,pieces,44
-2026-11-26,26,11,3,Lunch,,,Masala Dosa,Prepared Food,pieces,50
-2026-11-26,26,11,3,Lunch,,,Meals,Prepared Food,kg,8
-2026-11-26,26,11,3,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,67
-2026-11-26,26,11,3,Lunch,,,Noodles,Prepared Food,kg,5
-2026-11-26,26,11,3,Lunch,,,Plain Dosa,Prepared Food,pieces,68
-2026-11-26,26,11,3,Breakfast,,,Poori,Prepared Food,pieces,30
-2026-11-26,26,11,3,Snacks,,,Puffs,Prepared Food,pieces,30
-2026-11-26,26,11,3,Lunch,,,Pulao,Prepared Food,kg,8
-2026-11-26,26,11,3,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-26,26,11,3,Snacks,,,Samosa,Prepared Food,pieces,30
-2026-11-26,26,11,3,Snacks,,,Sandwich,Prepared Food,pieces,30
-2026-11-26,26,11,3,Lunch,,,Set Dosa,Prepared Food,pieces,50
-2026-11-28,28,11,5,Breakfast,,,Ambade,Prepared Food,pieces,46
-2026-11-28,28,11,5,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-11-28,28,11,5,Breakfast,,,Buns,Prepared Food,pieces,65
-2026-11-28,28,11,5,Lunch,,,Fried Rice,Prepared Food,kg,7
-2026-11-28,28,11,5,Lunch,,,Gobi Manchurian,Prepared Food,kg,6
-2026-11-28,28,11,5,Breakfast,,,Goli Bajje,Prepared Food,pieces,58
-2026-11-28,28,11,5,Breakfast,,,Idli,Prepared Food,pieces,62
-2026-11-28,28,11,5,Lunch,,,Masala Dosa,Prepared Food,pieces,52
-2026-11-28,28,11,5,Lunch,,,Meals,Prepared Food,kg,6
-2026-11-28,28,11,5,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,30
-2026-11-28,28,11,5,Lunch,,,Noodles,Prepared Food,kg,6
-2026-11-28,28,11,5,Lunch,,,Plain Dosa,Prepared Food,pieces,34
-2026-11-28,28,11,5,Breakfast,,,Poori,Prepared Food,pieces,43
-2026-11-28,28,11,5,Snacks,,,Puffs,Prepared Food,pieces,66
-2026-11-28,28,11,5,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-28,28,11,5,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,6
-2026-11-28,28,11,5,Snacks,,,Samosa,Prepared Food,pieces,64
-2026-11-28,28,11,5,Snacks,,,Sandwich,Prepared Food,pieces,59
-2026-11-28,28,11,5,Lunch,,,Set Dosa,Prepared Food,pieces,55
-2026-11-30,30,11,0,Breakfast,,,Ambade,Prepared Food,pieces,46
-2026-11-30,30,11,0,Breakfast,,,Bonde,Prepared Food,pieces,54
-2026-11-30,30,11,0,Breakfast,,,Buns,Prepared Food,pieces,43
-2026-11-30,30,11,0,Lunch,,,Fried Rice,Prepared Food,kg,6
-2026-11-30,30,11,0,Lunch,,,Gobi Manchurian,Prepared Food,kg,7
-2026-11-30,30,11,0,Breakfast,,,Goli Bajje,Prepared Food,pieces,41
-2026-11-30,30,11,0,Breakfast,,,Idli,Prepared Food,pieces,73
-2026-11-30,30,11,0,Lunch,,,Masala Dosa,Prepared Food,pieces,42
-2026-11-30,30,11,0,Lunch,,,Meals,Prepared Food,kg,5
-2026-11-30,30,11,0,Breakfast,,,Neeruli Bajje,Prepared Food,pieces,45
-2026-11-30,30,11,0,Lunch,,,Noodles,Prepared Food,kg,6
-2026-11-30,30,11,0,Lunch,,,Plain Dosa,Prepared Food,pieces,35
-2026-11-30,30,11,0,Breakfast,,,Poori,Prepared Food,pieces,46
-2026-11-30,30,11,0,Snacks,,,Puffs,Prepared Food,pieces,39
-2026-11-30,30,11,0,Lunch,,,Pulao,Prepared Food,kg,6
-2026-11-30,30,11,0,Breakfast,,,Sajjige-Avalakki,Prepared Food,kg,5
-2026-11-30,30,11,0,Snacks,,,Samosa,Prepared Food,pieces,57
-2026-11-30,30,11,0,Snacks,,,Sandwich,Prepared Food,pieces,37
-2026-11-30,30,11,0,Lunch,,,Set Dosa,Prepared Food,pieces,58
+2025-10-11,11,10,5,Breakfast,Normal,,Ambade,Prepared,pieces,63.0
+2025-10-11,11,10,5,Snacks,Normal,,Bonde,Prepared,pieces,79.0
+2025-10-11,11,10,5,Breakfast,Normal,,Buns,Prepared,pieces,95.0
+2025-10-11,11,10,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.71
+2025-10-11,11,10,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.2899999999999996
+2025-10-11,11,10,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,80.0
+2025-10-11,11,10,5,Breakfast,Normal,,Idli,Prepared,pieces,146.0
+2025-10-11,11,10,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,86.0
+2025-10-11,11,10,5,Lunch,Normal,,Meals,Prepared,kg,3.66
+2025-10-11,11,10,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,50.0
+2025-10-11,11,10,5,Lunch,Normal,,Noodles,Prepared,kg,3.25
+2025-10-11,11,10,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,69.0
+2025-10-11,11,10,5,Breakfast,Normal,,Poori,Prepared,pieces,80.0
+2025-10-11,11,10,5,Snacks,Normal,,Puffs,Prepared,pieces,102.0
+2025-10-11,11,10,5,Lunch,Normal,,Pulao,Prepared,kg,3.3499999999999996
+2025-10-11,11,10,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,2.97
+2025-10-11,11,10,5,Snacks,Normal,,Samosa,Prepared,pieces,113.0
+2025-10-11,11,10,5,Snacks,Normal,,Sandwich,Prepared,pieces,32.0
+2025-10-11,11,10,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,62.0
+2025-10-13,13,10,0,Breakfast,Normal,,Ambade,Prepared,pieces,81.0
+2025-10-13,13,10,0,Snacks,Normal,,Bonde,Prepared,pieces,86.0
+2025-10-13,13,10,0,Breakfast,Normal,,Buns,Prepared,pieces,135.0
+2025-10-13,13,10,0,Lunch,Normal,,Fried Rice,Prepared,kg,4.3100000000000005
+2025-10-13,13,10,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.039999999999999
+2025-10-13,13,10,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,112.0
+2025-10-13,13,10,0,Breakfast,Normal,,Idli,Prepared,pieces,196.0
+2025-10-13,13,10,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,112.0
+2025-10-13,13,10,0,Lunch,Normal,,Meals,Prepared,kg,4.9399999999999995
+2025-10-13,13,10,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-10-13,13,10,0,Lunch,Normal,,Noodles,Prepared,kg,4.39
+2025-10-13,13,10,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,86.0
+2025-10-13,13,10,0,Breakfast,Normal,,Poori,Prepared,pieces,106.0
+2025-10-13,13,10,0,Snacks,Normal,,Puffs,Prepared,pieces,127.0
+2025-10-13,13,10,0,Lunch,Normal,,Pulao,Prepared,kg,4.46
+2025-10-13,13,10,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.0200000000000005
+2025-10-13,13,10,0,Snacks,Normal,,Samosa,Prepared,pieces,149.0
+2025-10-13,13,10,0,Snacks,Normal,,Sandwich,Prepared,pieces,44.0
+2025-10-13,13,10,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,75.0
+2025-10-14,14,10,1,Breakfast,Normal,,Ambade,Prepared,pieces,79.0
+2025-10-14,14,10,1,Snacks,Normal,,Bonde,Prepared,pieces,80.0
+2025-10-14,14,10,1,Breakfast,Normal,,Buns,Prepared,pieces,114.0
+2025-10-14,14,10,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.66
+2025-10-14,14,10,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.7600000000000002
+2025-10-14,14,10,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,100.0
+2025-10-14,14,10,1,Breakfast,Normal,,Idli,Prepared,pieces,189.0
+2025-10-14,14,10,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,108.0
+2025-10-14,14,10,1,Lunch,Normal,,Meals,Prepared,kg,5.03
+2025-10-14,14,10,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-10-14,14,10,1,Lunch,Normal,,Noodles,Prepared,kg,3.6
+2025-10-14,14,10,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,80.0
+2025-10-14,14,10,1,Breakfast,Normal,,Poori,Prepared,pieces,98.0
+2025-10-14,14,10,1,Snacks,Normal,,Puffs,Prepared,pieces,151.0
+2025-10-14,14,10,1,Lunch,Normal,,Pulao,Prepared,kg,4.25
+2025-10-14,14,10,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.6399999999999997
+2025-10-14,14,10,1,Snacks,Normal,,Samosa,Prepared,pieces,148.0
+2025-10-14,14,10,1,Snacks,Normal,,Sandwich,Prepared,pieces,43.0
+2025-10-14,14,10,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,76.0
+2025-10-15,15,10,2,Breakfast,Normal,,Ambade,Prepared,pieces,77.0
+2025-10-15,15,10,2,Snacks,Normal,,Bonde,Prepared,pieces,91.0
+2025-10-15,15,10,2,Breakfast,Normal,,Buns,Prepared,pieces,136.0
+2025-10-15,15,10,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.819999999999999
+2025-10-15,15,10,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.8899999999999997
+2025-10-15,15,10,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-10-15,15,10,2,Breakfast,Normal,,Idli,Prepared,pieces,152.0
+2025-10-15,15,10,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,108.0
+2025-10-15,15,10,2,Lunch,Normal,,Meals,Prepared,kg,4.59
+2025-10-15,15,10,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,58.0
+2025-10-15,15,10,2,Lunch,Normal,,Noodles,Prepared,kg,3.9499999999999997
+2025-10-15,15,10,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,78.0
+2025-10-15,15,10,2,Breakfast,Normal,,Poori,Prepared,pieces,96.0
+2025-10-15,15,10,2,Snacks,Normal,,Puffs,Prepared,pieces,123.0
+2025-10-15,15,10,2,Lunch,Normal,,Pulao,Prepared,kg,4.51
+2025-10-15,15,10,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.9200000000000004
+2025-10-15,15,10,2,Snacks,Normal,,Samosa,Prepared,pieces,137.0
+2025-10-15,15,10,2,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-10-15,15,10,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,81.0
+2025-10-16,16,10,3,Breakfast,Normal,,Ambade,Prepared,pieces,80.0
+2025-10-16,16,10,3,Snacks,Normal,,Bonde,Prepared,pieces,97.0
+2025-10-16,16,10,3,Breakfast,Normal,,Buns,Prepared,pieces,121.0
+2025-10-16,16,10,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.5600000000000005
+2025-10-16,16,10,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.9299999999999997
+2025-10-16,16,10,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,92.0
+2025-10-16,16,10,3,Breakfast,Normal,,Idli,Prepared,pieces,179.0
+2025-10-16,16,10,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,105.0
+2025-10-16,16,10,3,Lunch,Normal,,Meals,Prepared,kg,4.67
+2025-10-16,16,10,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,64.0
+2025-10-16,16,10,3,Lunch,Normal,,Noodles,Prepared,kg,3.7399999999999998
+2025-10-16,16,10,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,80.0
+2025-10-16,16,10,3,Breakfast,Normal,,Poori,Prepared,pieces,104.0
+2025-10-16,16,10,3,Snacks,Normal,,Puffs,Prepared,pieces,148.0
+2025-10-16,16,10,3,Lunch,Normal,,Pulao,Prepared,kg,4.359999999999999
+2025-10-16,16,10,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.7799999999999994
+2025-10-16,16,10,3,Snacks,Normal,,Samosa,Prepared,pieces,135.0
+2025-10-16,16,10,3,Snacks,Normal,,Sandwich,Prepared,pieces,40.0
+2025-10-16,16,10,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,74.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Ambade,Prepared,pieces,34.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Bonde,Prepared,pieces,44.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Buns,Prepared,pieces,57.0
+2025-10-17,17,10,4,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,52.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Idli,Prepared,pieces,82.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,54.0
+2025-10-17,17,10,4,Lunch,Exam,IA,Meals,Prepared,kg,2.2600000000000002
+2025-10-17,17,10,4,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,28.0
+2025-10-17,17,10,4,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,37.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Poori,Prepared,pieces,50.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Puffs,Prepared,pieces,69.0
+2025-10-17,17,10,4,Lunch,Exam,IA,Pulao,Prepared,kg,2.0799999999999996
+2025-10-17,17,10,4,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Samosa,Prepared,pieces,65.0
+2025-10-17,17,10,4,Snacks,Exam,IA,Sandwich,Prepared,pieces,19.0
+2025-10-17,17,10,4,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,36.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Ambade,Prepared,pieces,26.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Bonde,Prepared,pieces,32.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Buns,Prepared,pieces,42.0
+2025-10-18,18,10,5,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,35.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Idli,Prepared,pieces,69.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,46.0
+2025-10-18,18,10,5,Lunch,Exam,IA,Meals,Prepared,kg,2.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,21.0
+2025-10-18,18,10,5,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,28.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Poori,Prepared,pieces,36.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Puffs,Prepared,pieces,47.0
+2025-10-18,18,10,5,Lunch,Exam,IA,Pulao,Prepared,kg,2.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Samosa,Prepared,pieces,55.0
+2025-10-18,18,10,5,Snacks,Exam,IA,Sandwich,Prepared,pieces,14.0
+2025-10-18,18,10,5,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,28.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Ambade,Prepared,pieces,41.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Bonde,Prepared,pieces,47.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Buns,Prepared,pieces,56.0
+2025-10-20,20,10,0,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,43.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Idli,Prepared,pieces,85.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,54.0
+2025-10-20,20,10,0,Lunch,Exam,IA,Meals,Prepared,kg,2.22
+2025-10-20,20,10,0,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,32.0
+2025-10-20,20,10,0,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,32.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Poori,Prepared,pieces,48.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Puffs,Prepared,pieces,61.0
+2025-10-20,20,10,0,Lunch,Exam,IA,Pulao,Prepared,kg,1.9999999999999998
+2025-10-20,20,10,0,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Samosa,Prepared,pieces,65.0
+2025-10-20,20,10,0,Snacks,Exam,IA,Sandwich,Prepared,pieces,18.0
+2025-10-20,20,10,0,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,37.0
+2025-10-21,21,10,1,Breakfast,Normal,,Ambade,Prepared,pieces,77.0
+2025-10-21,21,10,1,Snacks,Normal,,Bonde,Prepared,pieces,92.0
+2025-10-21,21,10,1,Breakfast,Normal,,Buns,Prepared,pieces,112.0
+2025-10-21,21,10,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.44
+2025-10-21,21,10,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.83
+2025-10-21,21,10,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,105.0
+2025-10-21,21,10,1,Breakfast,Normal,,Idli,Prepared,pieces,177.0
+2025-10-21,21,10,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,112.0
+2025-10-21,21,10,1,Lunch,Normal,,Meals,Prepared,kg,4.670000000000001
+2025-10-21,21,10,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,59.0
+2025-10-21,21,10,1,Lunch,Normal,,Noodles,Prepared,kg,4.2700000000000005
+2025-10-21,21,10,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,75.0
+2025-10-21,21,10,1,Breakfast,Normal,,Poori,Prepared,pieces,102.0
+2025-10-21,21,10,1,Snacks,Normal,,Puffs,Prepared,pieces,120.0
+2025-10-21,21,10,1,Lunch,Normal,,Pulao,Prepared,kg,4.29
+2025-10-21,21,10,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.6399999999999997
+2025-10-21,21,10,1,Snacks,Normal,,Samosa,Prepared,pieces,128.0
+2025-10-21,21,10,1,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-10-21,21,10,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,76.0
+2025-10-22,22,10,2,Breakfast,Normal,,Ambade,Prepared,pieces,81.0
+2025-10-22,22,10,2,Snacks,Normal,,Bonde,Prepared,pieces,83.0
+2025-10-22,22,10,2,Breakfast,Normal,,Buns,Prepared,pieces,118.0
+2025-10-22,22,10,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.6
+2025-10-22,22,10,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.91
+2025-10-22,22,10,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,80.0
+2025-10-22,22,10,2,Breakfast,Normal,,Idli,Prepared,pieces,180.0
+2025-10-22,22,10,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,112.0
+2025-10-22,22,10,2,Lunch,Normal,,Meals,Prepared,kg,4.73
+2025-10-22,22,10,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,68.0
+2025-10-22,22,10,2,Lunch,Normal,,Noodles,Prepared,kg,3.95
+2025-10-22,22,10,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,91.0
+2025-10-22,22,10,2,Breakfast,Normal,,Poori,Prepared,pieces,100.0
+2025-10-22,22,10,2,Snacks,Normal,,Puffs,Prepared,pieces,130.0
+2025-10-22,22,10,2,Lunch,Normal,,Pulao,Prepared,kg,4.59
+2025-10-22,22,10,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.95
+2025-10-22,22,10,2,Snacks,Normal,,Samosa,Prepared,pieces,138.0
+2025-10-22,22,10,2,Snacks,Normal,,Sandwich,Prepared,pieces,41.0
+2025-10-22,22,10,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-10-23,23,10,3,Breakfast,Normal,,Ambade,Prepared,pieces,80.0
+2025-10-23,23,10,3,Snacks,Normal,,Bonde,Prepared,pieces,86.0
+2025-10-23,23,10,3,Breakfast,Normal,,Buns,Prepared,pieces,110.0
+2025-10-23,23,10,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.76
+2025-10-23,23,10,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.42
+2025-10-23,23,10,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,110.0
+2025-10-23,23,10,3,Breakfast,Normal,,Idli,Prepared,pieces,166.0
+2025-10-23,23,10,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,110.0
+2025-10-23,23,10,3,Lunch,Normal,,Meals,Prepared,kg,3.93
+2025-10-23,23,10,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,64.0
+2025-10-23,23,10,3,Lunch,Normal,,Noodles,Prepared,kg,4.05
+2025-10-23,23,10,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,89.0
+2025-10-23,23,10,3,Breakfast,Normal,,Poori,Prepared,pieces,100.0
+2025-10-23,23,10,3,Snacks,Normal,,Puffs,Prepared,pieces,123.0
+2025-10-23,23,10,3,Lunch,Normal,,Pulao,Prepared,kg,4.39
+2025-10-23,23,10,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.84
+2025-10-23,23,10,3,Snacks,Normal,,Samosa,Prepared,pieces,151.0
+2025-10-23,23,10,3,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-10-23,23,10,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,77.0
+2025-10-24,24,10,4,Breakfast,Normal,,Ambade,Prepared,pieces,85.0
+2025-10-24,24,10,4,Snacks,Normal,,Bonde,Prepared,pieces,94.0
+2025-10-24,24,10,4,Breakfast,Normal,,Buns,Prepared,pieces,128.0
+2025-10-24,24,10,4,Lunch,Normal,,Fried Rice,Prepared,kg,5.1
+2025-10-24,24,10,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.49
+2025-10-24,24,10,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,104.0
+2025-10-24,24,10,4,Breakfast,Normal,,Idli,Prepared,pieces,162.0
+2025-10-24,24,10,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,119.0
+2025-10-24,24,10,4,Lunch,Normal,,Meals,Prepared,kg,5.109999999999999
+2025-10-24,24,10,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,62.0
+2025-10-24,24,10,4,Lunch,Normal,,Noodles,Prepared,kg,3.75
+2025-10-24,24,10,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,92.0
+2025-10-24,24,10,4,Breakfast,Normal,,Poori,Prepared,pieces,112.0
+2025-10-24,24,10,4,Snacks,Normal,,Puffs,Prepared,pieces,141.0
+2025-10-24,24,10,4,Lunch,Normal,,Pulao,Prepared,kg,4.65
+2025-10-24,24,10,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.9
+2025-10-24,24,10,4,Snacks,Normal,,Samosa,Prepared,pieces,134.0
+2025-10-24,24,10,4,Snacks,Normal,,Sandwich,Prepared,pieces,44.0
+2025-10-24,24,10,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,88.0
+2025-10-25,25,10,5,Breakfast,Normal,,Ambade,Prepared,pieces,66.0
+2025-10-25,25,10,5,Snacks,Normal,,Bonde,Prepared,pieces,71.0
+2025-10-25,25,10,5,Breakfast,Normal,,Buns,Prepared,pieces,104.0
+2025-10-25,25,10,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.37
+2025-10-25,25,10,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,2.82
+2025-10-25,25,10,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,80.0
+2025-10-25,25,10,5,Breakfast,Normal,,Idli,Prepared,pieces,153.0
+2025-10-25,25,10,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,90.0
+2025-10-25,25,10,5,Lunch,Normal,,Meals,Prepared,kg,3.73
+2025-10-25,25,10,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,49.0
+2025-10-25,25,10,5,Lunch,Normal,,Noodles,Prepared,kg,3.3000000000000003
+2025-10-25,25,10,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,66.0
+2025-10-25,25,10,5,Breakfast,Normal,,Poori,Prepared,pieces,79.0
+2025-10-25,25,10,5,Snacks,Normal,,Puffs,Prepared,pieces,111.0
+2025-10-25,25,10,5,Lunch,Normal,,Pulao,Prepared,kg,3.87
+2025-10-25,25,10,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,2.71
+2025-10-25,25,10,5,Snacks,Normal,,Samosa,Prepared,pieces,101.0
+2025-10-25,25,10,5,Snacks,Normal,,Sandwich,Prepared,pieces,32.0
+2025-10-25,25,10,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,60.0
+2025-10-27,27,10,0,Breakfast,Normal,,Ambade,Prepared,pieces,84.0
+2025-10-27,27,10,0,Snacks,Normal,,Bonde,Prepared,pieces,102.0
+2025-10-27,27,10,0,Breakfast,Normal,,Buns,Prepared,pieces,141.0
+2025-10-27,27,10,0,Lunch,Normal,,Fried Rice,Prepared,kg,5.17
+2025-10-27,27,10,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.86
+2025-10-27,27,10,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,111.0
+2025-10-27,27,10,0,Breakfast,Normal,,Idli,Prepared,pieces,194.0
+2025-10-27,27,10,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,119.0
+2025-10-27,27,10,0,Lunch,Normal,,Meals,Prepared,kg,5.279999999999999
+2025-10-27,27,10,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-10-27,27,10,0,Lunch,Normal,,Noodles,Prepared,kg,4.2299999999999995
+2025-10-27,27,10,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,81.0
+2025-10-27,27,10,0,Breakfast,Normal,,Poori,Prepared,pieces,103.0
+2025-10-27,27,10,0,Snacks,Normal,,Puffs,Prepared,pieces,125.0
+2025-10-27,27,10,0,Lunch,Normal,,Pulao,Prepared,kg,4.13
+2025-10-27,27,10,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.0
+2025-10-27,27,10,0,Snacks,Normal,,Samosa,Prepared,pieces,153.0
+2025-10-27,27,10,0,Snacks,Normal,,Sandwich,Prepared,pieces,40.0
+2025-10-27,27,10,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,79.0
+2025-10-28,28,10,1,Breakfast,Normal,,Ambade,Prepared,pieces,72.0
+2025-10-28,28,10,1,Snacks,Normal,,Bonde,Prepared,pieces,87.0
+2025-10-28,28,10,1,Breakfast,Normal,,Buns,Prepared,pieces,127.0
+2025-10-28,28,10,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.45
+2025-10-28,28,10,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.09
+2025-10-28,28,10,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,110.0
+2025-10-28,28,10,1,Breakfast,Normal,,Idli,Prepared,pieces,191.0
+2025-10-28,28,10,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,115.0
+2025-10-28,28,10,1,Lunch,Normal,,Meals,Prepared,kg,4.720000000000001
+2025-10-28,28,10,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,65.0
+2025-10-28,28,10,1,Lunch,Normal,,Noodles,Prepared,kg,3.69
+2025-10-28,28,10,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-10-28,28,10,1,Breakfast,Normal,,Poori,Prepared,pieces,97.0
+2025-10-28,28,10,1,Snacks,Normal,,Puffs,Prepared,pieces,129.0
+2025-10-28,28,10,1,Lunch,Normal,,Pulao,Prepared,kg,4.75
+2025-10-28,28,10,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.66
+2025-10-28,28,10,1,Snacks,Normal,,Samosa,Prepared,pieces,142.0
+2025-10-28,28,10,1,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-10-28,28,10,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,75.0
+2025-10-29,29,10,2,Breakfast,Normal,,Ambade,Prepared,pieces,82.0
+2025-10-29,29,10,2,Snacks,Normal,,Bonde,Prepared,pieces,75.0
+2025-10-29,29,10,2,Breakfast,Normal,,Buns,Prepared,pieces,137.0
+2025-10-29,29,10,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.58
+2025-10-29,29,10,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.9099999999999997
+2025-10-29,29,10,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,97.0
+2025-10-29,29,10,2,Breakfast,Normal,,Idli,Prepared,pieces,172.0
+2025-10-29,29,10,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,117.0
+2025-10-29,29,10,2,Lunch,Normal,,Meals,Prepared,kg,4.2
+2025-10-29,29,10,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,57.0
+2025-10-29,29,10,2,Lunch,Normal,,Noodles,Prepared,kg,3.75
+2025-10-29,29,10,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,85.0
+2025-10-29,29,10,2,Breakfast,Normal,,Poori,Prepared,pieces,107.0
+2025-10-29,29,10,2,Snacks,Normal,,Puffs,Prepared,pieces,126.0
+2025-10-29,29,10,2,Lunch,Normal,,Pulao,Prepared,kg,4.19
+2025-10-29,29,10,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.9199999999999995
+2025-10-29,29,10,2,Snacks,Normal,,Samosa,Prepared,pieces,132.0
+2025-10-29,29,10,2,Snacks,Normal,,Sandwich,Prepared,pieces,40.0
+2025-10-29,29,10,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,82.0
+2025-10-30,30,10,3,Breakfast,Normal,,Ambade,Prepared,pieces,81.0
+2025-10-30,30,10,3,Snacks,Normal,,Bonde,Prepared,pieces,90.0
+2025-10-30,30,10,3,Breakfast,Normal,,Buns,Prepared,pieces,119.0
+2025-10-30,30,10,3,Lunch,Normal,,Fried Rice,Prepared,kg,5.08
+2025-10-30,30,10,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.159999999999999
+2025-10-30,30,10,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,92.0
+2025-10-30,30,10,3,Breakfast,Normal,,Idli,Prepared,pieces,178.0
+2025-10-30,30,10,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,109.0
+2025-10-30,30,10,3,Lunch,Normal,,Meals,Prepared,kg,4.7700000000000005
+2025-10-30,30,10,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,51.0
+2025-10-30,30,10,3,Lunch,Normal,,Noodles,Prepared,kg,3.79
+2025-10-30,30,10,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-10-30,30,10,3,Breakfast,Normal,,Poori,Prepared,pieces,107.0
+2025-10-30,30,10,3,Snacks,Normal,,Puffs,Prepared,pieces,135.0
+2025-10-30,30,10,3,Lunch,Normal,,Pulao,Prepared,kg,4.0600000000000005
+2025-10-30,30,10,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.3
+2025-10-30,30,10,3,Snacks,Normal,,Samosa,Prepared,pieces,128.0
+2025-10-30,30,10,3,Snacks,Normal,,Sandwich,Prepared,pieces,40.0
+2025-10-30,30,10,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,75.0
+2025-10-31,31,10,4,Breakfast,Normal,,Ambade,Prepared,pieces,86.0
+2025-10-31,31,10,4,Snacks,Normal,,Bonde,Prepared,pieces,83.0
+2025-10-31,31,10,4,Breakfast,Normal,,Buns,Prepared,pieces,134.0
+2025-10-31,31,10,4,Lunch,Normal,,Fried Rice,Prepared,kg,5.21
+2025-10-31,31,10,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.12
+2025-10-31,31,10,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,107.0
+2025-10-31,31,10,4,Breakfast,Normal,,Idli,Prepared,pieces,196.0
+2025-10-31,31,10,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,110.0
+2025-10-31,31,10,4,Lunch,Normal,,Meals,Prepared,kg,4.74
+2025-10-31,31,10,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,55.0
+2025-10-31,31,10,4,Lunch,Normal,,Noodles,Prepared,kg,4.04
+2025-10-31,31,10,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,77.0
+2025-10-31,31,10,4,Breakfast,Normal,,Poori,Prepared,pieces,111.0
+2025-10-31,31,10,4,Snacks,Normal,,Puffs,Prepared,pieces,130.0
+2025-10-31,31,10,4,Lunch,Normal,,Pulao,Prepared,kg,4.359999999999999
+2025-10-31,31,10,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.140000000000001
+2025-10-31,31,10,4,Snacks,Normal,,Samosa,Prepared,pieces,145.0
+2025-10-31,31,10,4,Snacks,Normal,,Sandwich,Prepared,pieces,38.0
+2025-10-31,31,10,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,74.0
+2025-11-01,1,11,5,Breakfast,Normal,,Ambade,Prepared,pieces,64.0
+2025-11-01,1,11,5,Snacks,Normal,,Bonde,Prepared,pieces,77.0
+2025-11-01,1,11,5,Breakfast,Normal,,Buns,Prepared,pieces,104.0
+2025-11-01,1,11,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.7600000000000002
+2025-11-01,1,11,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.0
+2025-11-01,1,11,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,77.0
+2025-11-01,1,11,5,Breakfast,Normal,,Idli,Prepared,pieces,164.0
+2025-11-01,1,11,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,81.0
+2025-11-01,1,11,5,Lunch,Normal,,Meals,Prepared,kg,3.76
+2025-11-01,1,11,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,41.0
+2025-11-01,1,11,5,Lunch,Normal,,Noodles,Prepared,kg,3.46
+2025-11-01,1,11,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,66.0
+2025-11-01,1,11,5,Breakfast,Normal,,Poori,Prepared,pieces,95.0
+2025-11-01,1,11,5,Snacks,Normal,,Puffs,Prepared,pieces,103.0
+2025-11-01,1,11,5,Lunch,Normal,,Pulao,Prepared,kg,3.6399999999999997
+2025-11-01,1,11,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,2.98
+2025-11-01,1,11,5,Snacks,Normal,,Samosa,Prepared,pieces,111.0
+2025-11-01,1,11,5,Snacks,Normal,,Sandwich,Prepared,pieces,33.0
+2025-11-01,1,11,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,61.0
+2025-11-03,3,11,0,Breakfast,Normal,,Ambade,Prepared,pieces,84.0
+2025-11-03,3,11,0,Snacks,Normal,,Bonde,Prepared,pieces,98.0
+2025-11-03,3,11,0,Breakfast,Normal,,Buns,Prepared,pieces,125.0
+2025-11-03,3,11,0,Lunch,Normal,,Fried Rice,Prepared,kg,4.8999999999999995
+2025-11-03,3,11,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.6700000000000004
+2025-11-03,3,11,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,110.0
+2025-11-03,3,11,0,Breakfast,Normal,,Idli,Prepared,pieces,167.0
+2025-11-03,3,11,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,114.0
+2025-11-03,3,11,0,Lunch,Normal,,Meals,Prepared,kg,5.09
+2025-11-03,3,11,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,61.0
+2025-11-03,3,11,0,Lunch,Normal,,Noodles,Prepared,kg,3.9
+2025-11-03,3,11,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,87.0
+2025-11-03,3,11,0,Breakfast,Normal,,Poori,Prepared,pieces,100.0
+2025-11-03,3,11,0,Snacks,Normal,,Puffs,Prepared,pieces,126.0
+2025-11-03,3,11,0,Lunch,Normal,,Pulao,Prepared,kg,4.14
+2025-11-03,3,11,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.26
+2025-11-03,3,11,0,Snacks,Normal,,Samosa,Prepared,pieces,131.0
+2025-11-03,3,11,0,Snacks,Normal,,Sandwich,Prepared,pieces,47.0
+2025-11-03,3,11,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,81.0
+2025-11-04,4,11,1,Breakfast,Normal,,Ambade,Prepared,pieces,78.0
+2025-11-04,4,11,1,Snacks,Normal,,Bonde,Prepared,pieces,87.0
+2025-11-04,4,11,1,Breakfast,Normal,,Buns,Prepared,pieces,119.0
+2025-11-04,4,11,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.8
+2025-11-04,4,11,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.1
+2025-11-04,4,11,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,99.0
+2025-11-04,4,11,1,Breakfast,Normal,,Idli,Prepared,pieces,182.0
+2025-11-04,4,11,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,112.0
+2025-11-04,4,11,1,Lunch,Normal,,Meals,Prepared,kg,4.2700000000000005
+2025-11-04,4,11,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,67.0
+2025-11-04,4,11,1,Lunch,Normal,,Noodles,Prepared,kg,4.18
+2025-11-04,4,11,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,77.0
+2025-11-04,4,11,1,Breakfast,Normal,,Poori,Prepared,pieces,96.0
+2025-11-04,4,11,1,Snacks,Normal,,Puffs,Prepared,pieces,128.0
+2025-11-04,4,11,1,Lunch,Normal,,Pulao,Prepared,kg,4.859999999999999
+2025-11-04,4,11,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.63
+2025-11-04,4,11,1,Snacks,Normal,,Samosa,Prepared,pieces,140.0
+2025-11-04,4,11,1,Snacks,Normal,,Sandwich,Prepared,pieces,37.0
+2025-11-04,4,11,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Ambade,Prepared,pieces,35.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Bonde,Prepared,pieces,44.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Buns,Prepared,pieces,55.0
+2025-11-05,5,11,2,Lunch,Exam,SSE,Fried Rice,Prepared,kg,2.0300000000000002
+2025-11-05,5,11,2,Snacks,Exam,SSE,Gobi Manchurian,Prepared,kg,2.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Goli Bajje,Prepared,pieces,49.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Idli,Prepared,pieces,76.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Masala Dosa,Prepared,pieces,49.0
+2025-11-05,5,11,2,Lunch,Exam,SSE,Meals,Prepared,kg,2.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Neeruli Bajje,Prepared,pieces,25.0
+2025-11-05,5,11,2,Lunch,Exam,SSE,Noodles,Prepared,kg,2.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Plain Dosa,Prepared,pieces,41.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Poori,Prepared,pieces,49.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Puffs,Prepared,pieces,60.0
+2025-11-05,5,11,2,Lunch,Exam,SSE,Pulao,Prepared,kg,2.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Samosa,Prepared,pieces,66.0
+2025-11-05,5,11,2,Snacks,Exam,SSE,Sandwich,Prepared,pieces,19.0
+2025-11-05,5,11,2,Breakfast,Exam,SSE,Set Dosa,Prepared,pieces,32.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Ambade,Prepared,pieces,37.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Bonde,Prepared,pieces,38.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Buns,Prepared,pieces,54.0
+2025-11-06,6,11,3,Lunch,Exam,SSE,Fried Rice,Prepared,kg,2.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Gobi Manchurian,Prepared,kg,2.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Goli Bajje,Prepared,pieces,51.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Idli,Prepared,pieces,84.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Masala Dosa,Prepared,pieces,52.0
+2025-11-06,6,11,3,Lunch,Exam,SSE,Meals,Prepared,kg,2.19
+2025-11-06,6,11,3,Snacks,Exam,SSE,Neeruli Bajje,Prepared,pieces,30.0
+2025-11-06,6,11,3,Lunch,Exam,SSE,Noodles,Prepared,kg,2.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Plain Dosa,Prepared,pieces,41.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Poori,Prepared,pieces,44.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Puffs,Prepared,pieces,63.0
+2025-11-06,6,11,3,Lunch,Exam,SSE,Pulao,Prepared,kg,2.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Samosa,Prepared,pieces,58.0
+2025-11-06,6,11,3,Snacks,Exam,SSE,Sandwich,Prepared,pieces,18.0
+2025-11-06,6,11,3,Breakfast,Exam,SSE,Set Dosa,Prepared,pieces,34.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Ambade,Prepared,pieces,39.0
+2025-11-07,7,11,4,Snacks,Exam,SSE,Bonde,Prepared,pieces,37.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Buns,Prepared,pieces,60.0
+2025-11-07,7,11,4,Lunch,Exam,SSE,Fried Rice,Prepared,kg,1.9999999999999998
+2025-11-07,7,11,4,Snacks,Exam,SSE,Gobi Manchurian,Prepared,kg,2.0
+2025-11-07,7,11,4,Snacks,Exam,SSE,Goli Bajje,Prepared,pieces,49.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Idli,Prepared,pieces,78.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Masala Dosa,Prepared,pieces,57.0
+2025-11-07,7,11,4,Lunch,Exam,SSE,Meals,Prepared,kg,2.04
+2025-11-07,7,11,4,Snacks,Exam,SSE,Neeruli Bajje,Prepared,pieces,26.0
+2025-11-07,7,11,4,Lunch,Exam,SSE,Noodles,Prepared,kg,2.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Plain Dosa,Prepared,pieces,38.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Poori,Prepared,pieces,49.0
+2025-11-07,7,11,4,Snacks,Exam,SSE,Puffs,Prepared,pieces,63.0
+2025-11-07,7,11,4,Lunch,Exam,SSE,Pulao,Prepared,kg,2.19
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-07,7,11,4,Snacks,Exam,SSE,Samosa,Prepared,pieces,66.0
+2025-11-07,7,11,4,Snacks,Exam,SSE,Sandwich,Prepared,pieces,18.0
+2025-11-07,7,11,4,Breakfast,Exam,SSE,Set Dosa,Prepared,pieces,36.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Ambade,Prepared,pieces,29.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Bonde,Prepared,pieces,35.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Buns,Prepared,pieces,47.0
+2025-11-08,8,11,5,Lunch,Exam,SSE,Fried Rice,Prepared,kg,2.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Gobi Manchurian,Prepared,kg,2.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Goli Bajje,Prepared,pieces,36.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Idli,Prepared,pieces,66.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Masala Dosa,Prepared,pieces,39.0
+2025-11-08,8,11,5,Lunch,Exam,SSE,Meals,Prepared,kg,2.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Neeruli Bajje,Prepared,pieces,21.0
+2025-11-08,8,11,5,Lunch,Exam,SSE,Noodles,Prepared,kg,2.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Plain Dosa,Prepared,pieces,27.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Poori,Prepared,pieces,34.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Puffs,Prepared,pieces,47.0
+2025-11-08,8,11,5,Lunch,Exam,SSE,Pulao,Prepared,kg,2.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Samosa,Prepared,pieces,55.0
+2025-11-08,8,11,5,Snacks,Exam,SSE,Sandwich,Prepared,pieces,15.0
+2025-11-08,8,11,5,Breakfast,Exam,SSE,Set Dosa,Prepared,pieces,29.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Ambade,Prepared,pieces,40.0
+2025-11-10,10,11,0,Snacks,Exam,SSE,Bonde,Prepared,pieces,43.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Buns,Prepared,pieces,59.0
+2025-11-10,10,11,0,Lunch,Exam,SSE,Fried Rice,Prepared,kg,2.1599999999999997
+2025-11-10,10,11,0,Snacks,Exam,SSE,Gobi Manchurian,Prepared,kg,2.0
+2025-11-10,10,11,0,Snacks,Exam,SSE,Goli Bajje,Prepared,pieces,44.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Idli,Prepared,pieces,83.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Masala Dosa,Prepared,pieces,56.0
+2025-11-10,10,11,0,Lunch,Exam,SSE,Meals,Prepared,kg,2.1199999999999997
+2025-11-10,10,11,0,Snacks,Exam,SSE,Neeruli Bajje,Prepared,pieces,26.0
+2025-11-10,10,11,0,Lunch,Exam,SSE,Noodles,Prepared,kg,1.9999999999999998
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Plain Dosa,Prepared,pieces,38.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Poori,Prepared,pieces,47.0
+2025-11-10,10,11,0,Snacks,Exam,SSE,Puffs,Prepared,pieces,58.0
+2025-11-10,10,11,0,Lunch,Exam,SSE,Pulao,Prepared,kg,2.0500000000000003
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-10,10,11,0,Snacks,Exam,SSE,Samosa,Prepared,pieces,67.0
+2025-11-10,10,11,0,Snacks,Exam,SSE,Sandwich,Prepared,pieces,19.0
+2025-11-10,10,11,0,Breakfast,Exam,SSE,Set Dosa,Prepared,pieces,34.0
+2025-11-11,11,11,1,Breakfast,Normal,,Ambade,Prepared,pieces,77.0
+2025-11-11,11,11,1,Snacks,Normal,,Bonde,Prepared,pieces,79.0
+2025-11-11,11,11,1,Breakfast,Normal,,Buns,Prepared,pieces,119.0
+2025-11-11,11,11,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.3500000000000005
+2025-11-11,11,11,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.19
+2025-11-11,11,11,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,101.0
+2025-11-11,11,11,1,Breakfast,Normal,,Idli,Prepared,pieces,192.0
+2025-11-11,11,11,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,106.0
+2025-11-11,11,11,1,Lunch,Normal,,Meals,Prepared,kg,4.36
+2025-11-11,11,11,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,59.0
+2025-11-11,11,11,1,Lunch,Normal,,Noodles,Prepared,kg,4.24
+2025-11-11,11,11,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,80.0
+2025-11-11,11,11,1,Breakfast,Normal,,Poori,Prepared,pieces,110.0
+2025-11-11,11,11,1,Snacks,Normal,,Puffs,Prepared,pieces,121.0
+2025-11-11,11,11,1,Lunch,Normal,,Pulao,Prepared,kg,4.43
+2025-11-11,11,11,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.31
+2025-11-11,11,11,1,Snacks,Normal,,Samosa,Prepared,pieces,151.0
+2025-11-11,11,11,1,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-11-11,11,11,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,71.0
+2025-11-12,12,11,2,Breakfast,Normal,,Ambade,Prepared,pieces,79.0
+2025-11-12,12,11,2,Snacks,Normal,,Bonde,Prepared,pieces,91.0
+2025-11-12,12,11,2,Breakfast,Normal,,Buns,Prepared,pieces,133.0
+2025-11-12,12,11,2,Lunch,Normal,,Fried Rice,Prepared,kg,3.9899999999999998
+2025-11-12,12,11,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.12
+2025-11-12,12,11,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-11-12,12,11,2,Breakfast,Normal,,Idli,Prepared,pieces,197.0
+2025-11-12,12,11,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,110.0
+2025-11-12,12,11,2,Lunch,Normal,,Meals,Prepared,kg,4.79
+2025-11-12,12,11,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,56.0
+2025-11-12,12,11,2,Lunch,Normal,,Noodles,Prepared,kg,3.78
+2025-11-12,12,11,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-11-12,12,11,2,Breakfast,Normal,,Poori,Prepared,pieces,105.0
+2025-11-12,12,11,2,Snacks,Normal,,Puffs,Prepared,pieces,133.0
+2025-11-12,12,11,2,Lunch,Normal,,Pulao,Prepared,kg,3.7199999999999998
+2025-11-12,12,11,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.09
+2025-11-12,12,11,2,Snacks,Normal,,Samosa,Prepared,pieces,146.0
+2025-11-12,12,11,2,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-11-12,12,11,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,82.0
+2025-11-13,13,11,3,Breakfast,Normal,,Ambade,Prepared,pieces,76.0
+2025-11-13,13,11,3,Snacks,Normal,,Bonde,Prepared,pieces,92.0
+2025-11-13,13,11,3,Breakfast,Normal,,Buns,Prepared,pieces,123.0
+2025-11-13,13,11,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.7299999999999995
+2025-11-13,13,11,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.4
+2025-11-13,13,11,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,99.0
+2025-11-13,13,11,3,Breakfast,Normal,,Idli,Prepared,pieces,200.0
+2025-11-13,13,11,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,123.0
+2025-11-13,13,11,3,Lunch,Normal,,Meals,Prepared,kg,5.25
+2025-11-13,13,11,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-11-13,13,11,3,Lunch,Normal,,Noodles,Prepared,kg,4.08
+2025-11-13,13,11,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,79.0
+2025-11-13,13,11,3,Breakfast,Normal,,Poori,Prepared,pieces,107.0
+2025-11-13,13,11,3,Snacks,Normal,,Puffs,Prepared,pieces,139.0
+2025-11-13,13,11,3,Lunch,Normal,,Pulao,Prepared,kg,4.28
+2025-11-13,13,11,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.41
+2025-11-13,13,11,3,Snacks,Normal,,Samosa,Prepared,pieces,147.0
+2025-11-13,13,11,3,Snacks,Normal,,Sandwich,Prepared,pieces,37.0
+2025-11-13,13,11,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,73.0
+2025-11-14,14,11,4,Breakfast,Normal,,Ambade,Prepared,pieces,87.0
+2025-11-14,14,11,4,Snacks,Normal,,Bonde,Prepared,pieces,94.0
+2025-11-14,14,11,4,Breakfast,Normal,,Buns,Prepared,pieces,127.0
+2025-11-14,14,11,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.84
+2025-11-14,14,11,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.16
+2025-11-14,14,11,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,96.0
+2025-11-14,14,11,4,Breakfast,Normal,,Idli,Prepared,pieces,201.0
+2025-11-14,14,11,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,115.0
+2025-11-14,14,11,4,Lunch,Normal,,Meals,Prepared,kg,5.04
+2025-11-14,14,11,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-11-14,14,11,4,Lunch,Normal,,Noodles,Prepared,kg,4.0
+2025-11-14,14,11,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,86.0
+2025-11-14,14,11,4,Breakfast,Normal,,Poori,Prepared,pieces,104.0
+2025-11-14,14,11,4,Snacks,Normal,,Puffs,Prepared,pieces,138.0
+2025-11-14,14,11,4,Lunch,Normal,,Pulao,Prepared,kg,4.95
+2025-11-14,14,11,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.79
+2025-11-14,14,11,4,Snacks,Normal,,Samosa,Prepared,pieces,160.0
+2025-11-14,14,11,4,Snacks,Normal,,Sandwich,Prepared,pieces,37.0
+2025-11-14,14,11,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,75.0
+2025-11-15,15,11,5,Breakfast,Normal,,Ambade,Prepared,pieces,65.0
+2025-11-15,15,11,5,Snacks,Normal,,Bonde,Prepared,pieces,65.0
+2025-11-15,15,11,5,Breakfast,Normal,,Buns,Prepared,pieces,98.0
+2025-11-15,15,11,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.7499999999999996
+2025-11-15,15,11,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.6500000000000004
+2025-11-15,15,11,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,78.0
+2025-11-15,15,11,5,Breakfast,Normal,,Idli,Prepared,pieces,157.0
+2025-11-15,15,11,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,96.0
+2025-11-15,15,11,5,Lunch,Normal,,Meals,Prepared,kg,3.63
+2025-11-15,15,11,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,50.0
+2025-11-15,15,11,5,Lunch,Normal,,Noodles,Prepared,kg,3.29
+2025-11-15,15,11,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,70.0
+2025-11-15,15,11,5,Breakfast,Normal,,Poori,Prepared,pieces,80.0
+2025-11-15,15,11,5,Snacks,Normal,,Puffs,Prepared,pieces,113.0
+2025-11-15,15,11,5,Lunch,Normal,,Pulao,Prepared,kg,3.42
+2025-11-15,15,11,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.25
+2025-11-15,15,11,5,Snacks,Normal,,Samosa,Prepared,pieces,113.0
+2025-11-15,15,11,5,Snacks,Normal,,Sandwich,Prepared,pieces,30.0
+2025-11-15,15,11,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,68.0
+2025-11-17,17,11,0,Breakfast,Normal,,Ambade,Prepared,pieces,79.0
+2025-11-17,17,11,0,Snacks,Normal,,Bonde,Prepared,pieces,95.0
+2025-11-17,17,11,0,Breakfast,Normal,,Buns,Prepared,pieces,120.0
+2025-11-17,17,11,0,Lunch,Normal,,Fried Rice,Prepared,kg,4.88
+2025-11-17,17,11,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.38
+2025-11-17,17,11,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,103.0
+2025-11-17,17,11,0,Breakfast,Normal,,Idli,Prepared,pieces,192.0
+2025-11-17,17,11,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,109.0
+2025-11-17,17,11,0,Lunch,Normal,,Meals,Prepared,kg,4.7299999999999995
+2025-11-17,17,11,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,63.0
+2025-11-17,17,11,0,Lunch,Normal,,Noodles,Prepared,kg,4.17
+2025-11-17,17,11,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-11-17,17,11,0,Breakfast,Normal,,Poori,Prepared,pieces,103.0
+2025-11-17,17,11,0,Snacks,Normal,,Puffs,Prepared,pieces,131.0
+2025-11-17,17,11,0,Lunch,Normal,,Pulao,Prepared,kg,4.16
+2025-11-17,17,11,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.55
+2025-11-17,17,11,0,Snacks,Normal,,Samosa,Prepared,pieces,147.0
+2025-11-17,17,11,0,Snacks,Normal,,Sandwich,Prepared,pieces,43.0
+2025-11-17,17,11,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,83.0
+2025-11-18,18,11,1,Breakfast,Normal,,Ambade,Prepared,pieces,78.0
+2025-11-18,18,11,1,Snacks,Normal,,Bonde,Prepared,pieces,94.0
+2025-11-18,18,11,1,Breakfast,Normal,,Buns,Prepared,pieces,114.0
+2025-11-18,18,11,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.5
+2025-11-18,18,11,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.79
+2025-11-18,18,11,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-11-18,18,11,1,Breakfast,Normal,,Idli,Prepared,pieces,178.0
+2025-11-18,18,11,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,111.0
+2025-11-18,18,11,1,Lunch,Normal,,Meals,Prepared,kg,4.67
+2025-11-18,18,11,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,61.0
+2025-11-18,18,11,1,Lunch,Normal,,Noodles,Prepared,kg,3.5
+2025-11-18,18,11,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,74.0
+2025-11-18,18,11,1,Breakfast,Normal,,Poori,Prepared,pieces,93.0
+2025-11-18,18,11,1,Snacks,Normal,,Puffs,Prepared,pieces,134.0
+2025-11-18,18,11,1,Lunch,Normal,,Pulao,Prepared,kg,4.22
+2025-11-18,18,11,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.6
+2025-11-18,18,11,1,Snacks,Normal,,Samosa,Prepared,pieces,142.0
+2025-11-18,18,11,1,Snacks,Normal,,Sandwich,Prepared,pieces,41.0
+2025-11-18,18,11,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,72.0
+2025-11-19,19,11,2,Breakfast,Normal,,Ambade,Prepared,pieces,80.0
+2025-11-19,19,11,2,Snacks,Normal,,Bonde,Prepared,pieces,95.0
+2025-11-19,19,11,2,Breakfast,Normal,,Buns,Prepared,pieces,126.0
+2025-11-19,19,11,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.24
+2025-11-19,19,11,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.33
+2025-11-19,19,11,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,95.0
+2025-11-19,19,11,2,Breakfast,Normal,,Idli,Prepared,pieces,191.0
+2025-11-19,19,11,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,107.0
+2025-11-19,19,11,2,Lunch,Normal,,Meals,Prepared,kg,4.13
+2025-11-19,19,11,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,58.0
+2025-11-19,19,11,2,Lunch,Normal,,Noodles,Prepared,kg,3.52
+2025-11-19,19,11,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,78.0
+2025-11-19,19,11,2,Breakfast,Normal,,Poori,Prepared,pieces,94.0
+2025-11-19,19,11,2,Snacks,Normal,,Puffs,Prepared,pieces,137.0
+2025-11-19,19,11,2,Lunch,Normal,,Pulao,Prepared,kg,4.489999999999999
+2025-11-19,19,11,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.9499999999999997
+2025-11-19,19,11,2,Snacks,Normal,,Samosa,Prepared,pieces,131.0
+2025-11-19,19,11,2,Snacks,Normal,,Sandwich,Prepared,pieces,43.0
+2025-11-19,19,11,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,72.0
+2025-11-20,20,11,3,Breakfast,Normal,,Ambade,Prepared,pieces,83.0
+2025-11-20,20,11,3,Snacks,Normal,,Bonde,Prepared,pieces,90.0
+2025-11-20,20,11,3,Breakfast,Normal,,Buns,Prepared,pieces,126.0
+2025-11-20,20,11,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.2700000000000005
+2025-11-20,20,11,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.14
+2025-11-20,20,11,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-11-20,20,11,3,Breakfast,Normal,,Idli,Prepared,pieces,171.0
+2025-11-20,20,11,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,109.0
+2025-11-20,20,11,3,Lunch,Normal,,Meals,Prepared,kg,4.38
+2025-11-20,20,11,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,57.0
+2025-11-20,20,11,3,Lunch,Normal,,Noodles,Prepared,kg,3.92
+2025-11-20,20,11,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,78.0
+2025-11-20,20,11,3,Breakfast,Normal,,Poori,Prepared,pieces,97.0
+2025-11-20,20,11,3,Snacks,Normal,,Puffs,Prepared,pieces,125.0
+2025-11-20,20,11,3,Lunch,Normal,,Pulao,Prepared,kg,4.41
+2025-11-20,20,11,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.36
+2025-11-20,20,11,3,Snacks,Normal,,Samosa,Prepared,pieces,138.0
+2025-11-20,20,11,3,Snacks,Normal,,Sandwich,Prepared,pieces,39.0
+2025-11-20,20,11,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-11-21,21,11,4,Breakfast,Normal,,Ambade,Prepared,pieces,83.0
+2025-11-21,21,11,4,Snacks,Normal,,Bonde,Prepared,pieces,99.0
+2025-11-21,21,11,4,Breakfast,Normal,,Buns,Prepared,pieces,119.0
+2025-11-21,21,11,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.97
+2025-11-21,21,11,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.31
+2025-11-21,21,11,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,95.0
+2025-11-21,21,11,4,Breakfast,Normal,,Idli,Prepared,pieces,198.0
+2025-11-21,21,11,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,111.0
+2025-11-21,21,11,4,Lunch,Normal,,Meals,Prepared,kg,5.0600000000000005
+2025-11-21,21,11,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-11-21,21,11,4,Lunch,Normal,,Noodles,Prepared,kg,3.9
+2025-11-21,21,11,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,91.0
+2025-11-21,21,11,4,Breakfast,Normal,,Poori,Prepared,pieces,110.0
+2025-11-21,21,11,4,Snacks,Normal,,Puffs,Prepared,pieces,130.0
+2025-11-21,21,11,4,Lunch,Normal,,Pulao,Prepared,kg,4.42
+2025-11-21,21,11,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.85
+2025-11-21,21,11,4,Snacks,Normal,,Samosa,Prepared,pieces,140.0
+2025-11-21,21,11,4,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-11-21,21,11,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,84.0
+2025-11-22,22,11,5,Breakfast,Normal,,Ambade,Prepared,pieces,59.0
+2025-11-22,22,11,5,Snacks,Normal,,Bonde,Prepared,pieces,76.0
+2025-11-22,22,11,5,Breakfast,Normal,,Buns,Prepared,pieces,100.0
+2025-11-22,22,11,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.12
+2025-11-22,22,11,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,2.71
+2025-11-22,22,11,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,83.0
+2025-11-22,22,11,5,Breakfast,Normal,,Idli,Prepared,pieces,150.0
+2025-11-22,22,11,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,93.0
+2025-11-22,22,11,5,Lunch,Normal,,Meals,Prepared,kg,3.6500000000000004
+2025-11-22,22,11,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,46.0
+2025-11-22,22,11,5,Lunch,Normal,,Noodles,Prepared,kg,3.15
+2025-11-22,22,11,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,61.0
+2025-11-22,22,11,5,Breakfast,Normal,,Poori,Prepared,pieces,77.0
+2025-11-22,22,11,5,Snacks,Normal,,Puffs,Prepared,pieces,107.0
+2025-11-22,22,11,5,Lunch,Normal,,Pulao,Prepared,kg,3.63
+2025-11-22,22,11,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,2.89
+2025-11-22,22,11,5,Snacks,Normal,,Samosa,Prepared,pieces,99.0
+2025-11-22,22,11,5,Snacks,Normal,,Sandwich,Prepared,pieces,30.0
+2025-11-22,22,11,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,58.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Ambade,Prepared,pieces,38.0
+2025-11-24,24,11,0,Snacks,Exam,IA,Bonde,Prepared,pieces,44.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Buns,Prepared,pieces,59.0
+2025-11-24,24,11,0,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.0900000000000003
+2025-11-24,24,11,0,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-11-24,24,11,0,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,46.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Idli,Prepared,pieces,84.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,47.0
+2025-11-24,24,11,0,Lunch,Exam,IA,Meals,Prepared,kg,2.39
+2025-11-24,24,11,0,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,28.0
+2025-11-24,24,11,0,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,38.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Poori,Prepared,pieces,50.0
+2025-11-24,24,11,0,Snacks,Exam,IA,Puffs,Prepared,pieces,62.0
+2025-11-24,24,11,0,Lunch,Exam,IA,Pulao,Prepared,kg,2.1700000000000004
+2025-11-24,24,11,0,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-24,24,11,0,Snacks,Exam,IA,Samosa,Prepared,pieces,68.0
+2025-11-24,24,11,0,Snacks,Exam,IA,Sandwich,Prepared,pieces,18.0
+2025-11-24,24,11,0,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,37.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Ambade,Prepared,pieces,38.0
+2025-11-25,25,11,1,Snacks,Exam,IA,Bonde,Prepared,pieces,38.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Buns,Prepared,pieces,58.0
+2025-11-25,25,11,1,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.04
+2025-11-25,25,11,1,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-11-25,25,11,1,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,49.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Idli,Prepared,pieces,86.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,54.0
+2025-11-25,25,11,1,Lunch,Exam,IA,Meals,Prepared,kg,2.14
+2025-11-25,25,11,1,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,26.0
+2025-11-25,25,11,1,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,36.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Poori,Prepared,pieces,39.0
+2025-11-25,25,11,1,Snacks,Exam,IA,Puffs,Prepared,pieces,57.0
+2025-11-25,25,11,1,Lunch,Exam,IA,Pulao,Prepared,kg,2.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-25,25,11,1,Snacks,Exam,IA,Samosa,Prepared,pieces,55.0
+2025-11-25,25,11,1,Snacks,Exam,IA,Sandwich,Prepared,pieces,18.0
+2025-11-25,25,11,1,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,32.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Ambade,Prepared,pieces,34.0
+2025-11-26,26,11,2,Snacks,Exam,IA,Bonde,Prepared,pieces,41.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Buns,Prepared,pieces,55.0
+2025-11-26,26,11,2,Lunch,Exam,IA,Fried Rice,Prepared,kg,2.09
+2025-11-26,26,11,2,Snacks,Exam,IA,Gobi Manchurian,Prepared,kg,2.0
+2025-11-26,26,11,2,Snacks,Exam,IA,Goli Bajje,Prepared,pieces,45.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Idli,Prepared,pieces,83.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Masala Dosa,Prepared,pieces,52.0
+2025-11-26,26,11,2,Lunch,Exam,IA,Meals,Prepared,kg,2.03
+2025-11-26,26,11,2,Snacks,Exam,IA,Neeruli Bajje,Prepared,pieces,25.0
+2025-11-26,26,11,2,Lunch,Exam,IA,Noodles,Prepared,kg,2.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Plain Dosa,Prepared,pieces,36.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Poori,Prepared,pieces,46.0
+2025-11-26,26,11,2,Snacks,Exam,IA,Puffs,Prepared,pieces,56.0
+2025-11-26,26,11,2,Lunch,Exam,IA,Pulao,Prepared,kg,2.0999999999999996
+2025-11-26,26,11,2,Breakfast,Exam,IA,Sajjige-Avalakki,Prepared,kg,2.0
+2025-11-26,26,11,2,Snacks,Exam,IA,Samosa,Prepared,pieces,58.0
+2025-11-26,26,11,2,Snacks,Exam,IA,Sandwich,Prepared,pieces,19.0
+2025-11-26,26,11,2,Breakfast,Exam,IA,Set Dosa,Prepared,pieces,29.0
+2025-11-27,27,11,3,Breakfast,Normal,,Ambade,Prepared,pieces,84.0
+2025-11-27,27,11,3,Snacks,Normal,,Bonde,Prepared,pieces,90.0
+2025-11-27,27,11,3,Breakfast,Normal,,Buns,Prepared,pieces,107.0
+2025-11-27,27,11,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.53
+2025-11-27,27,11,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.39
+2025-11-27,27,11,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,97.0
+2025-11-27,27,11,3,Breakfast,Normal,,Idli,Prepared,pieces,172.0
+2025-11-27,27,11,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,114.0
+2025-11-27,27,11,3,Lunch,Normal,,Meals,Prepared,kg,4.86
+2025-11-27,27,11,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,58.0
+2025-11-27,27,11,3,Lunch,Normal,,Noodles,Prepared,kg,3.87
+2025-11-27,27,11,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,76.0
+2025-11-27,27,11,3,Breakfast,Normal,,Poori,Prepared,pieces,111.0
+2025-11-27,27,11,3,Snacks,Normal,,Puffs,Prepared,pieces,122.0
+2025-11-27,27,11,3,Lunch,Normal,,Pulao,Prepared,kg,4.43
+2025-11-27,27,11,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.22
+2025-11-27,27,11,3,Snacks,Normal,,Samosa,Prepared,pieces,136.0
+2025-11-27,27,11,3,Snacks,Normal,,Sandwich,Prepared,pieces,37.0
+2025-11-27,27,11,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,75.0
+2025-11-28,28,11,4,Breakfast,Normal,,Ambade,Prepared,pieces,86.0
+2025-11-28,28,11,4,Snacks,Normal,,Bonde,Prepared,pieces,101.0
+2025-11-28,28,11,4,Breakfast,Normal,,Buns,Prepared,pieces,121.0
+2025-11-28,28,11,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.97
+2025-11-28,28,11,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.0600000000000005
+2025-11-28,28,11,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,105.0
+2025-11-28,28,11,4,Breakfast,Normal,,Idli,Prepared,pieces,183.0
+2025-11-28,28,11,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,118.0
+2025-11-28,28,11,4,Lunch,Normal,,Meals,Prepared,kg,4.1899999999999995
+2025-11-28,28,11,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,64.0
+2025-11-28,28,11,4,Lunch,Normal,,Noodles,Prepared,kg,4.14
+2025-11-28,28,11,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,93.0
+2025-11-28,28,11,4,Breakfast,Normal,,Poori,Prepared,pieces,110.0
+2025-11-28,28,11,4,Snacks,Normal,,Puffs,Prepared,pieces,137.0
+2025-11-28,28,11,4,Lunch,Normal,,Pulao,Prepared,kg,4.9399999999999995
+2025-11-28,28,11,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.75
+2025-11-28,28,11,4,Snacks,Normal,,Samosa,Prepared,pieces,152.0
+2025-11-28,28,11,4,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-11-28,28,11,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,86.0
+2025-11-29,29,11,5,Breakfast,Normal,,Ambade,Prepared,pieces,73.0
+2025-11-29,29,11,5,Snacks,Normal,,Bonde,Prepared,pieces,74.0
+2025-11-29,29,11,5,Breakfast,Normal,,Buns,Prepared,pieces,95.0
+2025-11-29,29,11,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.53
+2025-11-29,29,11,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.37
+2025-11-29,29,11,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,85.0
+2025-11-29,29,11,5,Breakfast,Normal,,Idli,Prepared,pieces,148.0
+2025-11-29,29,11,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,87.0
+2025-11-29,29,11,5,Lunch,Normal,,Meals,Prepared,kg,3.8100000000000005
+2025-11-29,29,11,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,43.0
+2025-11-29,29,11,5,Lunch,Normal,,Noodles,Prepared,kg,3.67
+2025-11-29,29,11,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,61.0
+2025-11-29,29,11,5,Breakfast,Normal,,Poori,Prepared,pieces,77.0
+2025-11-29,29,11,5,Snacks,Normal,,Puffs,Prepared,pieces,120.0
+2025-11-29,29,11,5,Lunch,Normal,,Pulao,Prepared,kg,3.5
+2025-11-29,29,11,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.06
+2025-11-29,29,11,5,Snacks,Normal,,Samosa,Prepared,pieces,120.0
+2025-11-29,29,11,5,Snacks,Normal,,Sandwich,Prepared,pieces,30.0
+2025-11-29,29,11,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,59.0
+2025-12-01,1,12,0,Breakfast,Normal,,Ambade,Prepared,pieces,85.0
+2025-12-01,1,12,0,Snacks,Normal,,Bonde,Prepared,pieces,101.0
+2025-12-01,1,12,0,Breakfast,Normal,,Buns,Prepared,pieces,128.0
+2025-12-01,1,12,0,Lunch,Normal,,Fried Rice,Prepared,kg,4.739999999999999
+2025-12-01,1,12,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.9400000000000004
+2025-12-01,1,12,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,93.0
+2025-12-01,1,12,0,Breakfast,Normal,,Idli,Prepared,pieces,194.0
+2025-12-01,1,12,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,126.0
+2025-12-01,1,12,0,Lunch,Normal,,Meals,Prepared,kg,4.8100000000000005
+2025-12-01,1,12,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,66.0
+2025-12-01,1,12,0,Lunch,Normal,,Noodles,Prepared,kg,4.18
+2025-12-01,1,12,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-12-01,1,12,0,Breakfast,Normal,,Poori,Prepared,pieces,100.0
+2025-12-01,1,12,0,Snacks,Normal,,Puffs,Prepared,pieces,136.0
+2025-12-01,1,12,0,Lunch,Normal,,Pulao,Prepared,kg,4.5600000000000005
+2025-12-01,1,12,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.1
+2025-12-01,1,12,0,Snacks,Normal,,Samosa,Prepared,pieces,140.0
+2025-12-01,1,12,0,Snacks,Normal,,Sandwich,Prepared,pieces,40.0
+2025-12-01,1,12,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,76.0
+2025-12-02,2,12,1,Breakfast,Normal,,Ambade,Prepared,pieces,70.0
+2025-12-02,2,12,1,Snacks,Normal,,Bonde,Prepared,pieces,99.0
+2025-12-02,2,12,1,Breakfast,Normal,,Buns,Prepared,pieces,131.0
+2025-12-02,2,12,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.2299999999999995
+2025-12-02,2,12,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.65
+2025-12-02,2,12,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,108.0
+2025-12-02,2,12,1,Breakfast,Normal,,Idli,Prepared,pieces,177.0
+2025-12-02,2,12,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,104.0
+2025-12-02,2,12,1,Lunch,Normal,,Meals,Prepared,kg,5.04
+2025-12-02,2,12,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-12-02,2,12,1,Lunch,Normal,,Noodles,Prepared,kg,3.62
+2025-12-02,2,12,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,93.0
+2025-12-02,2,12,1,Breakfast,Normal,,Poori,Prepared,pieces,102.0
+2025-12-02,2,12,1,Snacks,Normal,,Puffs,Prepared,pieces,122.0
+2025-12-02,2,12,1,Lunch,Normal,,Pulao,Prepared,kg,3.95
+2025-12-02,2,12,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.6999999999999997
+2025-12-02,2,12,1,Snacks,Normal,,Samosa,Prepared,pieces,143.0
+2025-12-02,2,12,1,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-12-02,2,12,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-12-03,3,12,2,Breakfast,Normal,,Ambade,Prepared,pieces,76.0
+2025-12-03,3,12,2,Snacks,Normal,,Bonde,Prepared,pieces,95.0
+2025-12-03,3,12,2,Breakfast,Normal,,Buns,Prepared,pieces,117.0
+2025-12-03,3,12,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.16
+2025-12-03,3,12,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.37
+2025-12-03,3,12,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,96.0
+2025-12-03,3,12,2,Breakfast,Normal,,Idli,Prepared,pieces,178.0
+2025-12-03,3,12,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,105.0
+2025-12-03,3,12,2,Lunch,Normal,,Meals,Prepared,kg,4.569999999999999
+2025-12-03,3,12,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,57.0
+2025-12-03,3,12,2,Lunch,Normal,,Noodles,Prepared,kg,4.36
+2025-12-03,3,12,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-12-03,3,12,2,Breakfast,Normal,,Poori,Prepared,pieces,103.0
+2025-12-03,3,12,2,Snacks,Normal,,Puffs,Prepared,pieces,121.0
+2025-12-03,3,12,2,Lunch,Normal,,Pulao,Prepared,kg,4.48
+2025-12-03,3,12,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.62
+2025-12-03,3,12,2,Snacks,Normal,,Samosa,Prepared,pieces,141.0
+2025-12-03,3,12,2,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-12-03,3,12,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,74.0
+2025-12-04,4,12,3,Breakfast,Normal,,Ambade,Prepared,pieces,74.0
+2025-12-04,4,12,3,Snacks,Normal,,Bonde,Prepared,pieces,96.0
+2025-12-04,4,12,3,Breakfast,Normal,,Buns,Prepared,pieces,111.0
+2025-12-04,4,12,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.66
+2025-12-04,4,12,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.24
+2025-12-04,4,12,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,89.0
+2025-12-04,4,12,3,Breakfast,Normal,,Idli,Prepared,pieces,179.0
+2025-12-04,4,12,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,112.0
+2025-12-04,4,12,3,Lunch,Normal,,Meals,Prepared,kg,5.25
+2025-12-04,4,12,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,62.0
+2025-12-04,4,12,3,Lunch,Normal,,Noodles,Prepared,kg,4.18
+2025-12-04,4,12,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,77.0
+2025-12-04,4,12,3,Breakfast,Normal,,Poori,Prepared,pieces,97.0
+2025-12-04,4,12,3,Snacks,Normal,,Puffs,Prepared,pieces,130.0
+2025-12-04,4,12,3,Lunch,Normal,,Pulao,Prepared,kg,4.180000000000001
+2025-12-04,4,12,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.71
+2025-12-04,4,12,3,Snacks,Normal,,Samosa,Prepared,pieces,131.0
+2025-12-04,4,12,3,Snacks,Normal,,Sandwich,Prepared,pieces,43.0
+2025-12-04,4,12,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-12-05,5,12,4,Breakfast,Normal,,Ambade,Prepared,pieces,76.0
+2025-12-05,5,12,4,Snacks,Normal,,Bonde,Prepared,pieces,91.0
+2025-12-05,5,12,4,Breakfast,Normal,,Buns,Prepared,pieces,123.0
+2025-12-05,5,12,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.42
+2025-12-05,5,12,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.1
+2025-12-05,5,12,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-12-05,5,12,4,Breakfast,Normal,,Idli,Prepared,pieces,192.0
+2025-12-05,5,12,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,116.0
+2025-12-05,5,12,4,Lunch,Normal,,Meals,Prepared,kg,4.39
+2025-12-05,5,12,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,66.0
+2025-12-05,5,12,4,Lunch,Normal,,Noodles,Prepared,kg,3.9499999999999997
+2025-12-05,5,12,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,85.0
+2025-12-05,5,12,4,Breakfast,Normal,,Poori,Prepared,pieces,107.0
+2025-12-05,5,12,4,Snacks,Normal,,Puffs,Prepared,pieces,140.0
+2025-12-05,5,12,4,Lunch,Normal,,Pulao,Prepared,kg,4.38
+2025-12-05,5,12,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.87
+2025-12-05,5,12,4,Snacks,Normal,,Samosa,Prepared,pieces,167.0
+2025-12-05,5,12,4,Snacks,Normal,,Sandwich,Prepared,pieces,44.0
+2025-12-05,5,12,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,71.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Ambade,Prepared,pieces,112.0
+2025-12-06,6,12,5,Snacks,Cultural,,Bonde,Prepared,pieces,142.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Buns,Prepared,pieces,152.0
+2025-12-06,6,12,5,Lunch,Cultural,,Fried Rice,Prepared,kg,5.31
+2025-12-06,6,12,5,Snacks,Cultural,,Gobi Manchurian,Prepared,kg,5.97
+2025-12-06,6,12,5,Snacks,Cultural,,Goli Bajje,Prepared,pieces,143.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Idli,Prepared,pieces,259.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Masala Dosa,Prepared,pieces,133.0
+2025-12-06,6,12,5,Lunch,Cultural,,Meals,Prepared,kg,6.17
+2025-12-06,6,12,5,Snacks,Cultural,,Neeruli Bajje,Prepared,pieces,84.0
+2025-12-06,6,12,5,Lunch,Cultural,,Noodles,Prepared,kg,5.08
+2025-12-06,6,12,5,Breakfast,Cultural,,Plain Dosa,Prepared,pieces,118.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Poori,Prepared,pieces,126.0
+2025-12-06,6,12,5,Snacks,Cultural,,Puffs,Prepared,pieces,185.0
+2025-12-06,6,12,5,Lunch,Cultural,,Pulao,Prepared,kg,6.38
+2025-12-06,6,12,5,Breakfast,Cultural,,Sajjige-Avalakki,Prepared,kg,5.24
+2025-12-06,6,12,5,Snacks,Cultural,,Samosa,Prepared,pieces,200.0
+2025-12-06,6,12,5,Snacks,Cultural,,Sandwich,Prepared,pieces,51.0
+2025-12-06,6,12,5,Breakfast,Cultural,,Set Dosa,Prepared,pieces,114.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Ambade,Prepared,pieces,151.0
+2025-12-08,8,12,0,Snacks,Cultural,,Bonde,Prepared,pieces,175.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Buns,Prepared,pieces,259.0
+2025-12-08,8,12,0,Lunch,Cultural,,Fried Rice,Prepared,kg,8.0
+2025-12-08,8,12,0,Snacks,Cultural,,Gobi Manchurian,Prepared,kg,6.92
+2025-12-08,8,12,0,Snacks,Cultural,,Goli Bajje,Prepared,pieces,193.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Idli,Prepared,pieces,318.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Masala Dosa,Prepared,pieces,201.0
+2025-12-08,8,12,0,Lunch,Cultural,,Meals,Prepared,kg,8.0
+2025-12-08,8,12,0,Snacks,Cultural,,Neeruli Bajje,Prepared,pieces,107.0
+2025-12-08,8,12,0,Lunch,Cultural,,Noodles,Prepared,kg,8.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Plain Dosa,Prepared,pieces,165.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Poori,Prepared,pieces,211.0
+2025-12-08,8,12,0,Snacks,Cultural,,Puffs,Prepared,pieces,258.0
+2025-12-08,8,12,0,Lunch,Cultural,,Pulao,Prepared,kg,7.9
+2025-12-08,8,12,0,Breakfast,Cultural,,Sajjige-Avalakki,Prepared,kg,6.75
+2025-12-08,8,12,0,Snacks,Cultural,,Samosa,Prepared,pieces,256.0
+2025-12-08,8,12,0,Snacks,Cultural,,Sandwich,Prepared,pieces,81.0
+2025-12-08,8,12,0,Breakfast,Cultural,,Set Dosa,Prepared,pieces,157.0
+2025-12-09,9,12,1,Breakfast,Normal,,Ambade,Prepared,pieces,78.0
+2025-12-09,9,12,1,Snacks,Normal,,Bonde,Prepared,pieces,89.0
+2025-12-09,9,12,1,Breakfast,Normal,,Buns,Prepared,pieces,114.0
+2025-12-09,9,12,1,Lunch,Normal,,Fried Rice,Prepared,kg,4.63
+2025-12-09,9,12,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.4799999999999995
+2025-12-09,9,12,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,103.0
+2025-12-09,9,12,1,Breakfast,Normal,,Idli,Prepared,pieces,193.0
+2025-12-09,9,12,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,102.0
+2025-12-09,9,12,1,Lunch,Normal,,Meals,Prepared,kg,5.1
+2025-12-09,9,12,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,59.0
+2025-12-09,9,12,1,Lunch,Normal,,Noodles,Prepared,kg,3.27
+2025-12-09,9,12,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,82.0
+2025-12-09,9,12,1,Breakfast,Normal,,Poori,Prepared,pieces,91.0
+2025-12-09,9,12,1,Snacks,Normal,,Puffs,Prepared,pieces,142.0
+2025-12-09,9,12,1,Lunch,Normal,,Pulao,Prepared,kg,4.2299999999999995
+2025-12-09,9,12,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.4000000000000004
+2025-12-09,9,12,1,Snacks,Normal,,Samosa,Prepared,pieces,139.0
+2025-12-09,9,12,1,Snacks,Normal,,Sandwich,Prepared,pieces,34.0
+2025-12-09,9,12,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0
+2025-12-10,10,12,2,Breakfast,Normal,,Ambade,Prepared,pieces,78.0
+2025-12-10,10,12,2,Snacks,Normal,,Bonde,Prepared,pieces,94.0
+2025-12-10,10,12,2,Breakfast,Normal,,Buns,Prepared,pieces,114.0
+2025-12-10,10,12,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.72
+2025-12-10,10,12,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.220000000000001
+2025-12-10,10,12,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,108.0
+2025-12-10,10,12,2,Breakfast,Normal,,Idli,Prepared,pieces,179.0
+2025-12-10,10,12,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,102.0
+2025-12-10,10,12,2,Lunch,Normal,,Meals,Prepared,kg,4.62
+2025-12-10,10,12,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,58.0
+2025-12-10,10,12,2,Lunch,Normal,,Noodles,Prepared,kg,4.12
+2025-12-10,10,12,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-12-10,10,12,2,Breakfast,Normal,,Poori,Prepared,pieces,102.0
+2025-12-10,10,12,2,Snacks,Normal,,Puffs,Prepared,pieces,133.0
+2025-12-10,10,12,2,Lunch,Normal,,Pulao,Prepared,kg,4.4799999999999995
+2025-12-10,10,12,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.9
+2025-12-10,10,12,2,Snacks,Normal,,Samosa,Prepared,pieces,136.0
+2025-12-10,10,12,2,Snacks,Normal,,Sandwich,Prepared,pieces,37.0
+2025-12-10,10,12,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,76.0
+2025-12-11,11,12,3,Breakfast,Normal,,Ambade,Prepared,pieces,86.0
+2025-12-11,11,12,3,Snacks,Normal,,Bonde,Prepared,pieces,90.0
+2025-12-11,11,12,3,Breakfast,Normal,,Buns,Prepared,pieces,98.0
+2025-12-11,11,12,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.390000000000001
+2025-12-11,11,12,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.9099999999999997
+2025-12-11,11,12,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,100.0
+2025-12-11,11,12,3,Breakfast,Normal,,Idli,Prepared,pieces,164.0
+2025-12-11,11,12,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,104.0
+2025-12-11,11,12,3,Lunch,Normal,,Meals,Prepared,kg,4.24
+2025-12-11,11,12,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,62.0
+2025-12-11,11,12,3,Lunch,Normal,,Noodles,Prepared,kg,3.9699999999999998
+2025-12-11,11,12,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,75.0
+2025-12-11,11,12,3,Breakfast,Normal,,Poori,Prepared,pieces,105.0
+2025-12-11,11,12,3,Snacks,Normal,,Puffs,Prepared,pieces,133.0
+2025-12-11,11,12,3,Lunch,Normal,,Pulao,Prepared,kg,4.9
+2025-12-11,11,12,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.8899999999999997
+2025-12-11,11,12,3,Snacks,Normal,,Samosa,Prepared,pieces,136.0
+2025-12-11,11,12,3,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-12-11,11,12,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,77.0
+2025-12-12,12,12,4,Breakfast,Normal,,Ambade,Prepared,pieces,84.0
+2025-12-12,12,12,4,Snacks,Normal,,Bonde,Prepared,pieces,87.0
+2025-12-12,12,12,4,Breakfast,Normal,,Buns,Prepared,pieces,131.0
+2025-12-12,12,12,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.63
+2025-12-12,12,12,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.35
+2025-12-12,12,12,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,111.0
+2025-12-12,12,12,4,Breakfast,Normal,,Idli,Prepared,pieces,196.0
+2025-12-12,12,12,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,111.0
+2025-12-12,12,12,4,Lunch,Normal,,Meals,Prepared,kg,4.380000000000001
+2025-12-12,12,12,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,63.0
+2025-12-12,12,12,4,Lunch,Normal,,Noodles,Prepared,kg,3.87
+2025-12-12,12,12,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,84.0
+2025-12-12,12,12,4,Breakfast,Normal,,Poori,Prepared,pieces,113.0
+2025-12-12,12,12,4,Snacks,Normal,,Puffs,Prepared,pieces,139.0
+2025-12-12,12,12,4,Lunch,Normal,,Pulao,Prepared,kg,4.930000000000001
+2025-12-12,12,12,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.2
+2025-12-12,12,12,4,Snacks,Normal,,Samosa,Prepared,pieces,131.0
+2025-12-12,12,12,4,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-12-12,12,12,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,84.0
+2025-12-13,13,12,5,Breakfast,Normal,,Ambade,Prepared,pieces,68.0
+2025-12-13,13,12,5,Snacks,Normal,,Bonde,Prepared,pieces,73.0
+2025-12-13,13,12,5,Breakfast,Normal,,Buns,Prepared,pieces,108.0
+2025-12-13,13,12,5,Lunch,Normal,,Fried Rice,Prepared,kg,3.65
+2025-12-13,13,12,5,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.41
+2025-12-13,13,12,5,Snacks,Normal,,Goli Bajje,Prepared,pieces,79.0
+2025-12-13,13,12,5,Breakfast,Normal,,Idli,Prepared,pieces,138.0
+2025-12-13,13,12,5,Breakfast,Normal,,Masala Dosa,Prepared,pieces,90.0
+2025-12-13,13,12,5,Lunch,Normal,,Meals,Prepared,kg,3.93
+2025-12-13,13,12,5,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,50.0
+2025-12-13,13,12,5,Lunch,Normal,,Noodles,Prepared,kg,3.3800000000000003
+2025-12-13,13,12,5,Breakfast,Normal,,Plain Dosa,Prepared,pieces,56.0
+2025-12-13,13,12,5,Breakfast,Normal,,Poori,Prepared,pieces,71.0
+2025-12-13,13,12,5,Snacks,Normal,,Puffs,Prepared,pieces,111.0
+2025-12-13,13,12,5,Lunch,Normal,,Pulao,Prepared,kg,3.25
+2025-12-13,13,12,5,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,2.92
+2025-12-13,13,12,5,Snacks,Normal,,Samosa,Prepared,pieces,121.0
+2025-12-13,13,12,5,Snacks,Normal,,Sandwich,Prepared,pieces,31.0
+2025-12-13,13,12,5,Breakfast,Normal,,Set Dosa,Prepared,pieces,56.0
+2025-12-15,15,12,0,Breakfast,Normal,,Ambade,Prepared,pieces,91.0
+2025-12-15,15,12,0,Snacks,Normal,,Bonde,Prepared,pieces,97.0
+2025-12-15,15,12,0,Breakfast,Normal,,Buns,Prepared,pieces,125.0
+2025-12-15,15,12,0,Lunch,Normal,,Fried Rice,Prepared,kg,4.279999999999999
+2025-12-15,15,12,0,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.529999999999999
+2025-12-15,15,12,0,Snacks,Normal,,Goli Bajje,Prepared,pieces,111.0
+2025-12-15,15,12,0,Breakfast,Normal,,Idli,Prepared,pieces,185.0
+2025-12-15,15,12,0,Breakfast,Normal,,Masala Dosa,Prepared,pieces,125.0
+2025-12-15,15,12,0,Lunch,Normal,,Meals,Prepared,kg,5.04
+2025-12-15,15,12,0,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,68.0
+2025-12-15,15,12,0,Lunch,Normal,,Noodles,Prepared,kg,4.07
+2025-12-15,15,12,0,Breakfast,Normal,,Plain Dosa,Prepared,pieces,79.0
+2025-12-15,15,12,0,Breakfast,Normal,,Poori,Prepared,pieces,103.0
+2025-12-15,15,12,0,Snacks,Normal,,Puffs,Prepared,pieces,140.0
+2025-12-15,15,12,0,Lunch,Normal,,Pulao,Prepared,kg,4.630000000000001
+2025-12-15,15,12,0,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.6199999999999997
+2025-12-15,15,12,0,Snacks,Normal,,Samosa,Prepared,pieces,147.0
+2025-12-15,15,12,0,Snacks,Normal,,Sandwich,Prepared,pieces,42.0
+2025-12-15,15,12,0,Breakfast,Normal,,Set Dosa,Prepared,pieces,77.0
+2025-12-16,16,12,1,Breakfast,Normal,,Ambade,Prepared,pieces,86.0
+2025-12-16,16,12,1,Snacks,Normal,,Bonde,Prepared,pieces,94.0
+2025-12-16,16,12,1,Breakfast,Normal,,Buns,Prepared,pieces,125.0
+2025-12-16,16,12,1,Lunch,Normal,,Fried Rice,Prepared,kg,5.0200000000000005
+2025-12-16,16,12,1,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.119999999999999
+2025-12-16,16,12,1,Snacks,Normal,,Goli Bajje,Prepared,pieces,107.0
+2025-12-16,16,12,1,Breakfast,Normal,,Idli,Prepared,pieces,178.0
+2025-12-16,16,12,1,Breakfast,Normal,,Masala Dosa,Prepared,pieces,110.0
+2025-12-16,16,12,1,Lunch,Normal,,Meals,Prepared,kg,5.14
+2025-12-16,16,12,1,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,54.0
+2025-12-16,16,12,1,Lunch,Normal,,Noodles,Prepared,kg,4.08
+2025-12-16,16,12,1,Breakfast,Normal,,Plain Dosa,Prepared,pieces,84.0
+2025-12-16,16,12,1,Breakfast,Normal,,Poori,Prepared,pieces,90.0
+2025-12-16,16,12,1,Snacks,Normal,,Puffs,Prepared,pieces,130.0
+2025-12-16,16,12,1,Lunch,Normal,,Pulao,Prepared,kg,4.31
+2025-12-16,16,12,1,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.79
+2025-12-16,16,12,1,Snacks,Normal,,Samosa,Prepared,pieces,135.0
+2025-12-16,16,12,1,Snacks,Normal,,Sandwich,Prepared,pieces,38.0
+2025-12-16,16,12,1,Breakfast,Normal,,Set Dosa,Prepared,pieces,84.0
+2025-12-17,17,12,2,Breakfast,Normal,,Ambade,Prepared,pieces,79.0
+2025-12-17,17,12,2,Snacks,Normal,,Bonde,Prepared,pieces,93.0
+2025-12-17,17,12,2,Breakfast,Normal,,Buns,Prepared,pieces,124.0
+2025-12-17,17,12,2,Lunch,Normal,,Fried Rice,Prepared,kg,4.640000000000001
+2025-12-17,17,12,2,Snacks,Normal,,Gobi Manchurian,Prepared,kg,3.8099999999999996
+2025-12-17,17,12,2,Snacks,Normal,,Goli Bajje,Prepared,pieces,96.0
+2025-12-17,17,12,2,Breakfast,Normal,,Idli,Prepared,pieces,173.0
+2025-12-17,17,12,2,Breakfast,Normal,,Masala Dosa,Prepared,pieces,119.0
+2025-12-17,17,12,2,Lunch,Normal,,Meals,Prepared,kg,5.38
+2025-12-17,17,12,2,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,60.0
+2025-12-17,17,12,2,Lunch,Normal,,Noodles,Prepared,kg,3.7800000000000002
+2025-12-17,17,12,2,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-12-17,17,12,2,Breakfast,Normal,,Poori,Prepared,pieces,94.0
+2025-12-17,17,12,2,Snacks,Normal,,Puffs,Prepared,pieces,115.0
+2025-12-17,17,12,2,Lunch,Normal,,Pulao,Prepared,kg,4.52
+2025-12-17,17,12,2,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.02
+2025-12-17,17,12,2,Snacks,Normal,,Samosa,Prepared,pieces,137.0
+2025-12-17,17,12,2,Snacks,Normal,,Sandwich,Prepared,pieces,44.0
+2025-12-17,17,12,2,Breakfast,Normal,,Set Dosa,Prepared,pieces,76.0
+2025-12-18,18,12,3,Breakfast,Normal,,Ambade,Prepared,pieces,82.0
+2025-12-18,18,12,3,Snacks,Normal,,Bonde,Prepared,pieces,104.0
+2025-12-18,18,12,3,Breakfast,Normal,,Buns,Prepared,pieces,119.0
+2025-12-18,18,12,3,Lunch,Normal,,Fried Rice,Prepared,kg,4.74
+2025-12-18,18,12,3,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.34
+2025-12-18,18,12,3,Snacks,Normal,,Goli Bajje,Prepared,pieces,99.0
+2025-12-18,18,12,3,Breakfast,Normal,,Idli,Prepared,pieces,183.0
+2025-12-18,18,12,3,Breakfast,Normal,,Masala Dosa,Prepared,pieces,104.0
+2025-12-18,18,12,3,Lunch,Normal,,Meals,Prepared,kg,4.6899999999999995
+2025-12-18,18,12,3,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,61.0
+2025-12-18,18,12,3,Lunch,Normal,,Noodles,Prepared,kg,3.58
+2025-12-18,18,12,3,Breakfast,Normal,,Plain Dosa,Prepared,pieces,83.0
+2025-12-18,18,12,3,Breakfast,Normal,,Poori,Prepared,pieces,115.0
+2025-12-18,18,12,3,Snacks,Normal,,Puffs,Prepared,pieces,127.0
+2025-12-18,18,12,3,Lunch,Normal,,Pulao,Prepared,kg,4.53
+2025-12-18,18,12,3,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,3.87
+2025-12-18,18,12,3,Snacks,Normal,,Samosa,Prepared,pieces,147.0
+2025-12-18,18,12,3,Snacks,Normal,,Sandwich,Prepared,pieces,44.0
+2025-12-18,18,12,3,Breakfast,Normal,,Set Dosa,Prepared,pieces,77.0
+2025-12-19,19,12,4,Breakfast,Normal,,Ambade,Prepared,pieces,81.0
+2025-12-19,19,12,4,Snacks,Normal,,Bonde,Prepared,pieces,100.0
+2025-12-19,19,12,4,Breakfast,Normal,,Buns,Prepared,pieces,125.0
+2025-12-19,19,12,4,Lunch,Normal,,Fried Rice,Prepared,kg,4.640000000000001
+2025-12-19,19,12,4,Snacks,Normal,,Gobi Manchurian,Prepared,kg,4.239999999999999
+2025-12-19,19,12,4,Snacks,Normal,,Goli Bajje,Prepared,pieces,102.0
+2025-12-19,19,12,4,Breakfast,Normal,,Idli,Prepared,pieces,195.0
+2025-12-19,19,12,4,Breakfast,Normal,,Masala Dosa,Prepared,pieces,114.0
+2025-12-19,19,12,4,Lunch,Normal,,Meals,Prepared,kg,4.72
+2025-12-19,19,12,4,Snacks,Normal,,Neeruli Bajje,Prepared,pieces,67.0
+2025-12-19,19,12,4,Lunch,Normal,,Noodles,Prepared,kg,3.89
+2025-12-19,19,12,4,Breakfast,Normal,,Plain Dosa,Prepared,pieces,90.0
+2025-12-19,19,12,4,Breakfast,Normal,,Poori,Prepared,pieces,109.0
+2025-12-19,19,12,4,Snacks,Normal,,Puffs,Prepared,pieces,151.0
+2025-12-19,19,12,4,Lunch,Normal,,Pulao,Prepared,kg,4.44
+2025-12-19,19,12,4,Breakfast,Normal,,Sajjige-Avalakki,Prepared,kg,4.23
+2025-12-19,19,12,4,Snacks,Normal,,Samosa,Prepared,pieces,138.0
+2025-12-19,19,12,4,Snacks,Normal,,Sandwich,Prepared,pieces,38.0
+2025-12-19,19,12,4,Breakfast,Normal,,Set Dosa,Prepared,pieces,78.0

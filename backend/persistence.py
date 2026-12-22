@@ -1,7 +1,9 @@
 
 """PostgreSQL persistence layer for the canteen prediction system."""
 
+import json
 import os
+import math
 from pathlib import Path
 from datetime import datetime
 
@@ -105,6 +107,8 @@ def initialize():
             quantity_available DOUBLE PRECISION NOT NULL,
             quantity_wasted DOUBLE PRECISION NOT NULL DEFAULT 0,
             quantity_demand DOUBLE PRECISION NOT NULL DEFAULT 0,
+            quantity_excess DOUBLE PRECISION NOT NULL DEFAULT 0
+                CHECK (quantity_excess >= 0),
             actual_preparation DOUBLE PRECISION NOT NULL,
             updated_at TEXT NOT NULL,
 
@@ -131,6 +135,19 @@ def initialize():
         for statement in statements:
             db.execute(statement)
 
+        column = db.execute("""
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = 'daily_food_entries'
+              AND column_name = 'quantity_excess'
+        """).fetchone()
+        if column is None:
+            raise RuntimeError(
+                "The daily_food_entries.quantity_excess migration is required. "
+                "Apply backend/migrations/20261222_add_quantity_excess.sql "
+                "before starting the backend."
+            )
 
 # --------------------------------------------------
 # GENERAL QUERY FUNCTION
@@ -150,6 +167,57 @@ def rows(query, params=()):
 
 def insert_prediction(data):
     with connect() as db:
+        natural_key = (
+            data["date"],
+            data["meal_period"],
+            data["food_item"],
+        )
+        lock_key = json.dumps(
+            natural_key,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        db.execute(
+            """
+            SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))
+            """,
+            (lock_key,),
+        ).fetchone()
+
+        existing = db.execute("""
+            SELECT id
+            FROM predictions
+            WHERE date = %s AND meal_period = %s AND food_item = %s
+            ORDER BY id DESC
+            LIMIT 1
+            FOR UPDATE
+        """, natural_key).fetchone()
+
+        if existing is not None:
+            db.execute("""
+                UPDATE predictions
+                SET weekday = %s,
+                    unit = %s,
+                    planned_quantity = %s,
+                    predicted_quantity = %s,
+                    final_quantity = %s,
+                    potential_excess = %s,
+                    event_type = %s,
+                    exam_type = %s
+                WHERE id = %s
+            """, (
+                data["weekday"],
+                data["unit"],
+                data["planned_quantity"],
+                data["predicted_quantity"],
+                data["final_quantity"],
+                data["potential_excess"],
+                data["event_type"],
+                data["exam_type"],
+                existing["id"],
+            ))
+            return existing["id"]
+
         values = tuple(data[key] for key in (
             "date", "weekday", "meal_period", "food_item", "unit",
             "planned_quantity", "predicted_quantity", "final_quantity",
@@ -199,6 +267,14 @@ def insert_daily(data):
         return result.fetchone()["id"]
 
 
+def get_prediction(prediction_id):
+    result = rows(
+        "SELECT * FROM predictions WHERE id = %s",
+        (prediction_id,)
+    )
+    return result[0] if result else None
+
+
 # --------------------------------------------------
 # DAILY DATE DETAILS
 # --------------------------------------------------
@@ -223,36 +299,98 @@ def save_daily_date(record_date, event_type, exam_type):
 # DAILY FOOD ENTRIES
 # --------------------------------------------------
 
+def _validate_daily_entry(data):
+    quantity_available = data["quantity_available"]
+    quantity_wasted = data["quantity_wasted"]
+    quantity_demand = data["quantity_demand"]
+    quantity_excess = data.get("quantity_excess", 0)
+    actual_preparation = data["actual_preparation"]
+
+    quantities = (
+        quantity_available,
+        quantity_wasted,
+        quantity_demand,
+        quantity_excess,
+        actual_preparation,
+    )
+    if any(not math.isfinite(value) or value < 0 for value in quantities):
+        raise ValueError("Daily quantities must be finite and non-negative.")
+    if actual_preparation != quantity_available:
+        raise ValueError(
+            "actual_preparation must equal the physical quantity_available."
+        )
+    if quantity_wasted > quantity_available:
+        raise ValueError("quantity_wasted cannot exceed quantity_available.")
+    if quantity_wasted > 0 and quantity_demand > 0:
+        raise ValueError("Wastage and unmet demand cannot both be positive.")
+    if quantity_excess > 0 and quantity_demand > 0:
+        raise ValueError("Excess and unmet demand cannot both be positive.")
+
+
+def _upsert_daily_food_entry(db, data, updated_at):
+    _validate_daily_entry(data)
+    result = db.execute("""
+        INSERT INTO daily_food_entries (
+            date, food_item, quantity_available, quantity_wasted,
+            quantity_demand, quantity_excess, actual_preparation, updated_at
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+
+        ON CONFLICT(date, food_item) DO UPDATE SET
+            quantity_available = EXCLUDED.quantity_available,
+            quantity_wasted = EXCLUDED.quantity_wasted,
+            quantity_demand = EXCLUDED.quantity_demand,
+            quantity_excess = EXCLUDED.quantity_excess,
+            actual_preparation = EXCLUDED.actual_preparation,
+            updated_at = EXCLUDED.updated_at
+
+        RETURNING id
+    """, (
+        data["date"],
+        data["food_item"],
+        data["quantity_available"],
+        data["quantity_wasted"],
+        data["quantity_demand"],
+        data.get("quantity_excess", 0),
+        data["actual_preparation"],
+        updated_at
+    ))
+    return result.fetchone()["id"]
+
+
 def upsert_daily_food_entry(data):
     updated_at = datetime.utcnow().isoformat(timespec="seconds")
+    with connect() as db:
+        return _upsert_daily_food_entry(db, data, updated_at)
+
+
+def save_daily_entries(record_date, event_type, exam_type, entries,
+                       delete_food_items=()):
+    updated_at = datetime.utcnow().isoformat(timespec="seconds")
+    saved_ids = []
 
     with connect() as db:
-        result = db.execute("""
-            INSERT INTO daily_food_entries (
-                date, food_item, quantity_available, quantity_wasted,
-                quantity_demand, actual_preparation, updated_at
-            )
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
-
-            ON CONFLICT(date, food_item) DO UPDATE SET
-                quantity_available = EXCLUDED.quantity_available,
-                quantity_wasted = EXCLUDED.quantity_wasted,
-                quantity_demand = EXCLUDED.quantity_demand,
-                actual_preparation = EXCLUDED.actual_preparation,
+        db.execute("""
+            INSERT INTO daily_dates (date, event_type, exam_type, updated_at)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT(date) DO UPDATE SET
+                event_type = EXCLUDED.event_type,
+                exam_type = EXCLUDED.exam_type,
                 updated_at = EXCLUDED.updated_at
+        """, (record_date, event_type, exam_type, updated_at))
 
-            RETURNING id
-        """, (
-            data["date"],
-            data["food_item"],
-            data["quantity_available"],
-            data["quantity_wasted"],
-            data["quantity_demand"],
-            data["actual_preparation"],
-            updated_at
-        ))
+        for entry in entries:
+            saved_ids.append(
+                _upsert_daily_food_entry(db, entry, updated_at)
+            )
 
-        return result.fetchone()["id"]
+        for food_item in delete_food_items:
+            db.execute("""
+                DELETE FROM daily_food_entries
+                WHERE date = %s AND food_item = %s
+            """, (record_date, food_item))
+
+    return saved_ids
 
 
 def get_daily_date(record_date):

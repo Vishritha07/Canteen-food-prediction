@@ -1,4 +1,3 @@
-
 import pandas as pd
 from pathlib import Path
 
@@ -56,8 +55,7 @@ categorical_features = [
     "Meal_Type",
     "Event_Type",
     "Exam_Type",
-    "Food_Item",
-    "Product_Type"
+    "Food_Item"
 ]
 
 feature_columns = numeric_features + categorical_features
@@ -140,7 +138,7 @@ df["Measurement_Unit"] = (
 # ==========================================
 
 df = df[
-    df["Product_Type"] == "Prepared Food"
+    df["Food_Item"].isin(PREPARED_ITEMS)
 ].copy()
 
 # Check the exact food-item list.
@@ -149,7 +147,7 @@ expected_items = set(PREPARED_ITEMS)
 
 if actual_items != expected_items:
     raise ValueError(
-        f"Prepared food item mismatch.\n"
+        f"Prepared Food item mismatch.\n"
         f"Missing: {sorted(expected_items - actual_items)}\n"
         f"Unexpected: {sorted(actual_items - expected_items)}"
     )
@@ -276,7 +274,7 @@ print("Duplicate rows removed:", before - len(df))
 selected_columns = (
     ["Date"]
     + feature_columns
-    + ["Measurement_Unit", target_column]
+    + ["Product_Type", "Measurement_Unit", target_column]
 )
 
 df = df[selected_columns].copy()
@@ -318,7 +316,7 @@ print(df["Date"].min(), "to", df["Date"].max())
 
 print("\nUnique dates:", df["Date"].nunique())
 
-print("\nPrepared food items:", df["Food_Item"].nunique())
+print("\nPrepared Food items:", df["Food_Item"].nunique())
 
 print("\nFood item distribution:")
 print(df["Food_Item"].value_counts())

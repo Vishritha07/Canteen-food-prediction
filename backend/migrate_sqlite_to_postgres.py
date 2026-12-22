@@ -324,7 +324,32 @@ def _check_postgres_columns(db):
             (table,),
         ).fetchall()
         columns = tuple(row["column_name"] for row in rows)
-        if columns != definition["columns"]:
+        if table == "daily_food_entries":
+            source_columns_in_postgres = tuple(
+                column for column in columns if column != "quantity_excess"
+            )
+            extra_column = db.execute(
+                """
+                SELECT data_type, is_nullable, column_default
+                FROM information_schema.columns
+                WHERE table_schema = current_schema()
+                  AND table_name = %s
+                  AND column_name = 'quantity_excess'
+                """,
+                (table,),
+            ).fetchone()
+            if (
+                source_columns_in_postgres != definition["columns"]
+                or extra_column is None
+                or extra_column["data_type"] != "double precision"
+                or extra_column["is_nullable"] != "NO"
+                or extra_column["column_default"] is None
+            ):
+                raise RuntimeError(
+                    "Unexpected PostgreSQL columns in daily_food_entries; "
+                    "migration stopped."
+                )
+        elif columns != definition["columns"]:
             raise RuntimeError(
                 f"Unexpected PostgreSQL columns in {table}; migration stopped."
             )

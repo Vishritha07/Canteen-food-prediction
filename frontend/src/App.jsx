@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import "./mobileNav.css";
+import {
+  calculatePlanOutcome,
+  calculateQuantityOutcome,
+  summarizePredictionTotals,
+} from "./quantityAnalysis.js";
 const API = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
-const PAGES = ["Overview", "Predictions", "Data Analytics"];
+const PAGES = ["Overview", "Predictions"];
 const emptyForm = {
   date: new Date().toISOString().slice(0, 10),
   meal_type: "Lunch",
@@ -11,6 +17,15 @@ const emptyForm = {
   exam_type: "None",
 };
 const n = (v) => Number(v || 0);
+const isValidQuantity = (value, unit) => {
+  const parsed = Number(value);
+  return (
+    value !== "" &&
+    Number.isFinite(parsed) &&
+    parsed >= 0 &&
+    (unit !== "pieces" || Number.isInteger(parsed))
+  );
+};
 const fmt = (v) =>
   Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 async function api(path, options = {}) {
@@ -38,6 +53,8 @@ function App() {
     [savedPrediction, setSavedPrediction] = useState(null);
   const [form, setForm] = useState(emptyForm),
     [finalQty, setFinalQty] = useState(""),
+    [actualPreparation, setActualPreparation] = useState(""),
+    [savedOutcome, setSavedOutcome] = useState(null),
     [dailyForm, setDailyForm] = useState({
       prepared_quantity: "",
       sold_quantity: "",
@@ -51,8 +68,7 @@ function App() {
       category: "Go-to-order",
       unit: "kg",
     });
-  const [range, setRange] = useState("all"),
-    [from, setFrom] = useState(""),
+  const [from, setFrom] = useState(""),
     [to, setTo] = useState(""),
     [mealFilter, setMealFilter] = useState("All"),
     [foodFilter, setFoodFilter] = useState("All");
@@ -76,7 +92,32 @@ function App() {
     }
   };
   useEffect(() => {
-    refresh();
+    let cancelled = false;
+    const loadInitialData = async () => {
+      try {
+        const [o, f, p, d, r] = await Promise.all([
+          api("/api/options"),
+          api("/api/food-items"),
+          api("/api/predictions"),
+          api("/api/daily-records"),
+          api("/api/records"),
+        ]);
+        if (cancelled) return;
+        setOptions(o);
+        setFoods(f);
+        setPredictions(p);
+        setDaily(d);
+        setRecords(r);
+        setError("");
+      } catch (e) {
+        if (cancelled) return;
+        setError(`${e.message}. Start the FastAPI backend and refresh.`);
+      }
+    };
+    loadInitialData();
+    return () => {
+      cancelled = true;
+    };
   }, []);
   const mealFoods = useMemo(
     () =>
@@ -100,10 +141,21 @@ function App() {
       ),
     [records, mealFilter, foodFilter, from, to],
   );
-  const actuals = daily.filter(
-    (x) => (!from || x.date >= from) && (!to || x.date <= to),
+  const legacyOnlyActuals = daily.filter(
+    (entry) =>
+      !records.some((record) => record.daily_record_id === entry.id),
+  );
+  const actuals = [...records, ...legacyOnlyActuals].filter(
+    (x) =>
+      x.prepared_quantity != null &&
+      (!from || x.date >= from) &&
+      (!to || x.date <= to),
   );
   const total = (key) => actuals.reduce((s, x) => s + n(x[key]), 0);
+  const overviewTotals = useMemo(
+    () => summarizePredictionTotals(predictions),
+    [predictions],
+  );
   const wastePct = total("prepared_quantity")
     ? (100 * total("wasted_quantity")) / total("prepared_quantity")
     : 0;
@@ -112,17 +164,54 @@ function App() {
     setSuccess("");
     setError("");
   };
-  const updateForm = (k, v) =>
+  const updateForm = (k, v) => {
     setForm((s) => ({
       ...s,
       [k]: v,
       ...(k === "meal_type" ? { food_item: "" } : {}),
+      ...(k === "event_type" && v !== "Exam" ? { exam_type: "None" } : {}),
     }));
+    setPrediction(null);
+    setSavedPrediction(null);
+    setSavedOutcome(null);
+    setActualPreparation("");
+  };
+  const actualPreparationNumber =
+    actualPreparation.trim() === "" ? null : Number(actualPreparation);
+  const planOutcome = prediction
+    ? calculatePlanOutcome(
+        Number(form.planned_quantity),
+        Number(prediction.predicted_quantity),
+      )
+    : null;
+  const quantityOutcome = useMemo(() => {
+    if (
+      !prediction ||
+      actualPreparationNumber === null ||
+      !Number.isFinite(actualPreparationNumber) ||
+      (prediction.measurement_unit === "pieces" &&
+        !Number.isInteger(actualPreparationNumber))
+    ) {
+      return null;
+    }
+
+    try {
+      return calculateQuantityOutcome(
+        Number(prediction.predicted_quantity),
+        actualPreparationNumber,
+      );
+    } catch {
+      return null;
+    }
+  }, [prediction, actualPreparationNumber]);
   const runPrediction = async (e) => {
     e.preventDefault();
     setBusy(true);
     setError("");
     setPrediction(null);
+    setSavedPrediction(null);
+    setSavedOutcome(null);
+    setActualPreparation("");
     try {
       const data = await api("/api/predict", {
         method: "POST",
@@ -144,6 +233,19 @@ function App() {
     }
   };
   const confirmPrediction = async () => {
+    if (
+      !prediction ||
+      !isValidQuantity(form.planned_quantity, prediction.measurement_unit) ||
+      !isValidQuantity(finalQty, prediction.measurement_unit)
+    ) {
+      setError(
+        prediction?.measurement_unit === "pieces"
+          ? "Planned and final piece quantities must be whole numbers."
+          : "Planned and final quantities must be valid non-negative numbers.",
+      );
+      return;
+    }
+
     setBusy(true);
     try {
       const data = await api("/api/predictions", {
@@ -161,7 +263,53 @@ function App() {
         }),
       });
       setSavedPrediction(data);
+      setSavedOutcome(null);
       setSuccess("Prediction confirmed and saved.");
+      await refresh();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const saveActualOutcome = async () => {
+    if (!savedPrediction || !quantityOutcome) return;
+
+    setBusy(true);
+    setError("");
+    try {
+      await api("/api/daily-records", {
+        method: "POST",
+        body: JSON.stringify({
+          date: savedPrediction.date,
+          event_type: savedPrediction.event_type,
+          exam_type: savedPrediction.exam_type,
+          entries: [
+            {
+              prediction_id: savedPrediction.id,
+              food_item: savedPrediction.food_item,
+              quantity_available: quantityOutcome.actual_preparation,
+            },
+          ],
+        }),
+      });
+
+      const dailyRecord = await api(
+        `/api/daily-records?date=${encodeURIComponent(savedPrediction.date)}`,
+      );
+      const persistedOutcome = dailyRecord.entries.find(
+        (entry) => entry.name === savedPrediction.food_item,
+      );
+      if (
+        !persistedOutcome?.recorded ||
+        persistedOutcome.actual_preparation !==
+          quantityOutcome.actual_preparation
+      ) {
+        throw new Error("Saved actual preparation could not be verified.");
+      }
+
+      setSavedOutcome(persistedOutcome);
+      setSuccess("Actual preparation and outcome saved and verified.");
       await refresh();
     } catch (e) {
       setError(e.message);
@@ -273,7 +421,7 @@ function App() {
               className={page === p ? "nav-item active" : "nav-item"}
               onClick={() => go(p)}
             >
-              <span>{["⌂", "✳", "▦", "◷", "▤", "▥"][i]}</span>
+              <span>{["⌂", "✳"][i]}</span>
               {p}
             </button>
           ))}
@@ -329,30 +477,45 @@ function App() {
               </div>
               <div className="metric-grid">
                 <Metric
-                  label="Total Prepared"
-                  value={fmt(total("prepared_quantity"))}
-                  unit="recorded units"
+                  label="Total Prepared (kg)"
+                  value={fmt(overviewTotals.kg.prepared)}
+                  unit="kg"
                   icon="▣"
                 />
                 <Metric
-                  label="Total Sold"
-                  value={fmt(total("sold_quantity"))}
-                  unit="recorded units"
-                  icon="↗"
+                  label="Total Prepared (pieces)"
+                  value={fmt(overviewTotals.pieces.prepared)}
+                  unit="pieces"
+                  icon="▣"
                 />
                 <Metric
-                  label="Total Wasted"
-                  value={fmt(total("wasted_quantity"))}
-                  unit="recorded units"
+                  label="Total Estimated Excess / Wastage (kg)"
+                  value={fmt(overviewTotals.kg.estimated_excess)}
+                  unit="kg · estimate, not measured waste"
                   icon="♧"
                 />
                 <Metric
-                  label="Waste Percentage"
-                  value={`${wastePct.toFixed(1)}%`}
-                  unit="waste / prepared"
-                  icon="%"
+                  label="Total Estimated Excess / Wastage (pieces)"
+                  value={fmt(overviewTotals.pieces.estimated_excess)}
+                  unit="pieces · estimate, not measured waste"
+                  icon="♧"
+                />
+                <Metric
+                  label="Total Unmet Demand (kg)"
+                  value={fmt(overviewTotals.kg.unmet_demand)}
+                  unit="kg"
+                />
+                <Metric
+                  label="Total Unmet Demand (pieces)"
+                  value={fmt(overviewTotals.pieces.unmet_demand)}
+                  unit="pieces"
                 />
               </div>
+              <p className="footnote">
+                Prepared totals use each latest administrator-confirmed
+                quantity. Estimated excess and demand compare the initial plan
+                with the ML recommendation.
+              </p>
               <div className="section-heading">
                 <div>
                   <p className="eyebrow">QUICK ACTIONS</p>
@@ -365,11 +528,6 @@ function App() {
                     "Predictions",
                     "Create a demand-based preparation recommendation.",
                     "✳",
-                  ],
-                  [
-                    "Data Analytics",
-                    "Explore preparation and wastage patterns.",
-                    "▥",
                   ],
                 ].map(([p, d, ic]) => (
                   <button className="quick-card" key={p} onClick={() => go(p)}>
@@ -441,7 +599,7 @@ function App() {
                     <input
                       type="number"
                       min="0"
-                      step="0.01"
+                      step={selectedFood?.unit === "pieces" ? "1" : "0.01"}
                       required
                       value={form.planned_quantity}
                       onChange={(e) =>
@@ -501,29 +659,33 @@ function App() {
               </form>
               {prediction && (
                 <div className="panel result-panel">
-                  <p className="eyebrow">
-                    MODEL RECOMMENDATION · {form.food_item}
-                  </p>
+                  <p className="eyebrow">FOOD ITEM</p>
+                  <h2>{form.food_item}</h2>
                   <div className="compare-grid">
                     <Metric
-                      label="Initially Planned"
+                      label="Your Planned Quantity"
                       value={fmt(form.planned_quantity)}
                       unit={prediction.measurement_unit}
                     />
                     <Metric
-                      label="ML Recommended"
-                      value={fmt(prediction.predicted_quantity)}
+                      label={
+                        planOutcome.estimated_excess > 0
+                          ? "Estimated Excess"
+                          : planOutcome.unmet_demand > 0
+                            ? "Unmet Demand"
+                            : "No Estimated Excess or Unmet Demand"
+                      }
+                      value={fmt(
+                        Math.max(
+                          planOutcome.estimated_excess,
+                          planOutcome.unmet_demand,
+                        ),
+                      )}
                       unit={prediction.measurement_unit}
                     />
                     <Metric
-                      label="Potential Excess vs Plan"
-                      value={fmt(
-                        Math.max(
-                          0,
-                          n(form.planned_quantity) -
-                            n(prediction.predicted_quantity),
-                        ),
-                      )}
+                      label="ML Suggested Preparation"
+                      value={fmt(prediction.predicted_quantity)}
                       unit={prediction.measurement_unit}
                     />
                   </div>
@@ -532,28 +694,114 @@ function App() {
                     <p>
                       The trained Random Forest model estimates preparation
                       quantity using date, weekday, meal period, event type,
-                      exam type, food item and food category. The difference
-                      shown is the amount by which the initial plan exceeds the
-                      model recommendation; it is a planning estimate, not
-                      measured or guaranteed food waste.
+                      exam type and food item. A plan above the recommendation
+                      shows estimated excess; a plan below it shows unmet
+                      demand. These are planning estimates, not measured or
+                      guaranteed food waste.
                     </p>
                   </div>
                   <Field label="Final Preparation Quantity (administrator decision)">
                     <input
                       type="number"
                       min="0"
-                      step="0.01"
+                      step={prediction.measurement_unit === "pieces" ? "1" : "0.01"}
                       value={finalQty}
                       onChange={(e) => setFinalQty(e.target.value)}
                     />
                   </Field>
                   <button
                     className="primary-button"
-                    disabled={busy || finalQty === ""}
+                    disabled={
+                      busy ||
+                      !isValidQuantity(
+                        form.planned_quantity,
+                        prediction.measurement_unit,
+                      ) ||
+                      !isValidQuantity(finalQty, prediction.measurement_unit)
+                    }
                     onClick={confirmPrediction}
                   >
                     Confirm & Save
                   </button>
+                  <div className="outcome-entry">
+                    <Field label={`Actual Preparation (${prediction.measurement_unit})`}>
+                      <input
+                        type="number"
+                        min="0"
+                        step={prediction.measurement_unit === "pieces" ? "1" : "0.01"}
+                        required
+                        value={actualPreparation}
+                        onChange={(e) => {
+                          setActualPreparation(e.target.value);
+                          setSavedOutcome(null);
+                        }}
+                        placeholder="Enter the physical quantity prepared"
+                      />
+                    </Field>
+                    {actualPreparation !== "" &&
+                      prediction.measurement_unit === "pieces" &&
+                      !Number.isInteger(actualPreparationNumber) && (
+                        <p className="validation-note">
+                          Piece quantities must be whole numbers.
+                        </p>
+                      )}
+                    {quantityOutcome && (
+                      <div className="compare-grid">
+                        <Metric
+                          label="Required Quantity"
+                          value={fmt(quantityOutcome.required_quantity)}
+                          unit={prediction.measurement_unit}
+                        />
+                        <Metric
+                          label="Actual Prepared"
+                          value={fmt(quantityOutcome.actual_preparation)}
+                          unit={prediction.measurement_unit}
+                        />
+                        <Metric
+                          label="Unmet Demand"
+                          value={fmt(quantityOutcome.quantity_demand)}
+                          unit={prediction.measurement_unit}
+                        />
+                        <Metric
+                          label="Calculated Excess"
+                          value={fmt(quantityOutcome.quantity_excess)}
+                          unit={prediction.measurement_unit}
+                        />
+                      </div>
+                    )}
+                    <p className="footnote">
+                      Excess is the amount above the model requirement; it is
+                      stored separately from measured physical wastage.
+                    </p>
+                    <button
+                      type="button"
+                      className="primary-button"
+                      disabled={
+                        busy || !savedPrediction || !quantityOutcome
+                      }
+                      onClick={saveActualOutcome}
+                    >
+                      {busy
+                        ? "Saving…"
+                        : savedPrediction
+                          ? "Save Actual Outcome"
+                          : "Confirm Prediction to Save Outcome"}
+                    </button>
+                    {savedOutcome && (
+                      <div className="success-panel persisted-outcome">
+                        <b>Verified saved outcome</b>
+                        <p>
+                          Actual prepared:{" "}
+                          {fmt(savedOutcome.actual_preparation)}{" "}
+                          {prediction.measurement_unit}; unmet demand:{" "}
+                          {fmt(savedOutcome.quantity_demand)}{" "}
+                          {prediction.measurement_unit}; calculated excess:{" "}
+                          {fmt(savedOutcome.quantity_excess)}{" "}
+                          {prediction.measurement_unit}.
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
               {savedPrediction && (
@@ -973,6 +1221,28 @@ function App() {
                     "value",
                   )}
                 </section>
+                <section className="panel">
+                  <h3>Calculated Excess by Food Item</h3>
+                  {chartBars(
+                    [...new Set(actuals.map((x) => x.food_item))]
+                      .map((food) => ({
+                        label: food,
+                        value: actuals
+                          .filter((x) => x.food_item === food)
+                          .reduce(
+                            (sum, x) => sum + n(x.quantity_excess),
+                            0,
+                          ),
+                      }))
+                      .sort((a, b) => b.value - a.value)
+                      .slice(0, 6),
+                    "value",
+                  )}
+                  <p className="footnote">
+                    Calculated excess is the amount above the saved model
+                    requirement; it is not confirmed physical waste.
+                  </p>
+                </section>
               </div>
               <div className="panel">
                 <h3>Initial Plan vs ML Prediction vs Actual Prepared</h3>
@@ -989,8 +1259,8 @@ function App() {
                 <p className="footnote">
                   This comparison uses the latest saved record per prediction.
                   No model accuracy or estimated actual waste is fabricated.
-                  Potential excess is a plan-to-recommendation difference, not a
-                  model output of waste.
+                  Potential plan excess and calculated preparation excess are
+                  not model outputs of confirmed waste.
                 </p>
               </div>
             </>

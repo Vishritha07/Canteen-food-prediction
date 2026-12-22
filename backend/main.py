@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend.schemas import PredictionRequest
 from backend.model_loader import (
@@ -15,6 +15,7 @@ from backend.model_loader import (
     load_menu_metadata
 )
 from backend.prediction import predict_food_quantity
+from backend.quantity_analysis import calculate_quantity_outcome
 from backend import persistence
 
 
@@ -58,12 +59,25 @@ class PredictionSave(BaseModel):
     date: Date
     meal_period: str
     food_item: str
-    unit: str
-    planned_quantity: float = Field(ge=0)
-    predicted_quantity: float = Field(ge=0)
-    final_quantity: float = Field(ge=0)
+    unit: Literal["kg", "pieces"]
+    planned_quantity: float = Field(ge=0, allow_inf_nan=False)
+    predicted_quantity: float = Field(ge=0, allow_inf_nan=False)
+    final_quantity: float = Field(ge=0, allow_inf_nan=False)
     event_type: str = "None"
     exam_type: str = "None"
+
+    @model_validator(mode="after")
+    def validate_piece_quantities(self):
+        if self.unit == "pieces" and any(
+            not value.is_integer()
+            for value in (
+                self.planned_quantity,
+                self.predicted_quantity,
+                self.final_quantity,
+            )
+        ):
+            raise ValueError("Piece quantities must be whole numbers.")
+        return self
 
 
 # Retained for compatibility with the old daily-record format.
@@ -80,15 +94,20 @@ class LegacyDailySave(BaseModel):
 
 class DailyFoodEntry(BaseModel):
     food_item: str
-    quantity_available: float | None = Field(default=None, ge=0)
+    prediction_id: int | None = Field(default=None, ge=1)
+    quantity_available: float | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
 
     outcome: Literal["Normal", "Wastage", "Demand"] = "Normal"
 
-    quantity_wasted: float = Field(default=0, ge=0)
-    quantity_demand: float = Field(default=0, ge=0)
+    quantity_wasted: float = Field(default=0, ge=0, allow_inf_nan=False)
+    quantity_demand: float = Field(default=0, ge=0, allow_inf_nan=False)
 
 
 class DailySave(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     date: Date
     event_type: str = "None"
     exam_type: str = "None"
@@ -233,7 +252,12 @@ def get_predictions():
 # --------------------------------------------------
 
 @app.post("/api/daily-records")
-def save_daily(item: DailySave):
+def save_daily(item: DailySave | LegacyDailySave):
+    if isinstance(item, LegacyDailySave):
+        data = item.model_dump()
+        data["date"] = item.date.isoformat()
+        daily_id = persistence.insert_daily(data)
+        return {"id": daily_id, **data}
 
     validate_daily_metadata(
         item.event_type,
@@ -249,6 +273,11 @@ def save_daily(item: DailySave):
 
         # Ignore rows where the user has not entered a quantity.
         if entry.quantity_available is None:
+            if entry.prediction_id is not None:
+                raise HTTPException(
+                    status_code=400,
+                    detail="A quantity is required for a linked prediction."
+                )
             continue
 
         menu_item = get_original_menu_item(entry.food_item)
@@ -259,60 +288,109 @@ def save_daily(item: DailySave):
                 detail=f"{entry.food_item} is not in the original menu."
             )
 
-        if entry.outcome == "Normal":
+        quantity_wasted = entry.quantity_wasted
+        quantity_demand = entry.quantity_demand
+        quantity_excess = 0.0
+
+        if entry.prediction_id is not None:
+            prediction_record = persistence.get_prediction(
+                entry.prediction_id
+            )
+            if prediction_record is None:
+                raise HTTPException(
+                    status_code=400,
+                    detail="The linked prediction does not exist."
+                )
+            if (
+                prediction_record["date"] != record_date
+                or prediction_record["food_item"] != menu_item["name"]
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="The prediction date or food item does not match."
+                )
+            if (
+                prediction_record["unit"] == "pieces"
+                and not entry.quantity_available.is_integer()
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Piece quantities must be whole numbers."
+                )
+
             if entry.quantity_wasted > 0 or entry.quantity_demand > 0:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"{entry.food_item}: Normal cannot have wastage or demand."
+                    detail=(
+                        "Demand and excess are calculated from the saved "
+                        "prediction; do not submit them manually."
+                    )
                 )
 
-        elif entry.outcome == "Wastage":
-            if entry.quantity_demand > 0:
+            required_quantity = float(
+                prediction_record["predicted_quantity"]
+            )
+            outcome = calculate_quantity_outcome(
+                required_quantity,
+                entry.quantity_available,
+            )
+            quantity_demand = outcome["quantity_demand"]
+            quantity_excess = outcome["quantity_excess"]
+            quantity_wasted = 0.0
+        else:
+            if (
+                menu_item["unit"] == "pieces"
+                and not entry.quantity_available.is_integer()
+            ):
                 raise HTTPException(
                     status_code=400,
-                    detail=f"{entry.food_item}: Wastage and demand cannot both be entered."
+                    detail="Piece quantities must be whole numbers."
                 )
-
-            if entry.quantity_wasted > entry.quantity_available:
+            if entry.outcome == "Normal":
+                if quantity_wasted > 0 or quantity_demand > 0:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"{entry.food_item}: Normal cannot have "
+                            "wastage or demand."
+                        )
+                    )
+            elif entry.outcome == "Wastage":
+                if quantity_demand > 0:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"{entry.food_item}: Wastage and demand "
+                            "cannot both be entered."
+                        )
+                    )
+                if quantity_wasted > entry.quantity_available:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"{entry.food_item}: Wastage cannot exceed "
+                            "prepared quantity."
+                        )
+                    )
+            elif entry.outcome == "Demand" and quantity_wasted > 0:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"{entry.food_item}: Wastage cannot exceed prepared quantity."
+                    detail=(
+                        f"{entry.food_item}: Wastage and demand "
+                        "cannot both be entered."
+                    )
                 )
-
-        elif entry.outcome == "Demand":
-            if entry.quantity_wasted > 0:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"{entry.food_item}: Wastage and demand cannot both be entered."
-                )
-
-        actual_preparation = (
-            entry.quantity_available
-            - entry.quantity_wasted
-            + entry.quantity_demand
-        )
 
         validated_entries.append({
             "date": record_date,
             "food_item": menu_item["name"],
             "quantity_available": entry.quantity_available,
-            "quantity_wasted": entry.quantity_wasted,
-            "quantity_demand": entry.quantity_demand,
-            "actual_preparation": actual_preparation
+            "quantity_wasted": quantity_wasted,
+            "quantity_demand": quantity_demand,
+            "quantity_excess": quantity_excess,
+            "actual_preparation": entry.quantity_available,
         })
 
-    # Save event and exam details once for the selected date.
-    persistence.save_daily_date(
-        record_date,
-        item.event_type,
-        item.exam_type
-    )
-
-    # Insert new entries or update existing entries.
-    for entry_data in validated_entries:
-        persistence.upsert_daily_food_entry(entry_data)
-
-    # Remove entries explicitly cleared by the user.
     for food_name in item.delete_food_items:
         if not get_original_menu_item(food_name):
             raise HTTPException(
@@ -320,15 +398,22 @@ def save_daily(item: DailySave):
                 detail=f"{food_name} is not in the original menu."
             )
 
-        persistence.delete_daily_food_entry(
-            record_date,
+    saved_ids = persistence.save_daily_entries(
+        record_date,
+        item.event_type,
+        item.exam_type,
+        validated_entries,
+        [
             get_original_menu_item(food_name)["name"]
-        )
+            for food_name in item.delete_food_items
+        ],
+    )
 
     return {
         "message": "Daily records saved successfully.",
         "date": record_date,
-        "saved_entries": len(validated_entries)
+        "saved_entries": len(validated_entries),
+        "entry_ids": saved_ids,
     }
 
 
@@ -374,6 +459,9 @@ def get_daily(date: Date | None = None):
             "quantity_demand": (
                 saved["quantity_demand"] if saved else 0
             ),
+            "quantity_excess": (
+                saved["quantity_excess"] if saved else 0
+            ),
             "actual_preparation": (
                 saved["actual_preparation"] if saved else None
             ),
@@ -403,12 +491,19 @@ def get_records():
         SELECT
             p.*,
             d.id AS daily_record_id,
-            d.prepared_quantity,
+            COALESCE(dfe.actual_preparation, d.prepared_quantity)
+                AS prepared_quantity,
             d.sold_quantity,
-            d.wasted_quantity
+            COALESCE(dfe.quantity_wasted, d.wasted_quantity)
+                AS wasted_quantity,
+            dfe.quantity_available,
+            dfe.quantity_demand,
+            dfe.quantity_excess
         FROM predictions p
         LEFT JOIN daily_records d
         ON d.prediction_id = p.id
+        LEFT JOIN daily_food_entries dfe
+        ON dfe.date = p.date AND dfe.food_item = p.food_item
         ORDER BY p.date DESC, p.id DESC
     """)
 
@@ -504,7 +599,7 @@ def get_historical_records(
     """
     Return original CSV history plus daily records after the CSV date range.
 
-    Original CSV rows are read-only. New daily records are read from SQLite.
+    Original CSV rows are read-only. New daily records are read from PostgreSQL.
     """
 
     if page < 1:
@@ -530,7 +625,7 @@ def get_historical_records(
             for record in historical_records
         )
 
-        # Read daily date metadata and saved food quantities from SQLite.
+        # Read daily date metadata and saved food quantities from PostgreSQL.
         saved_daily_rows = persistence.rows("""
             SELECT
                 dd.date,
