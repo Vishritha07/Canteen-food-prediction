@@ -15,6 +15,8 @@ from sklearn.metrics import (
     mean_squared_error,
     r2_score
 )
+from sklearn.model_selection import RandomizedSearchCV, TimeSeriesSplit
+
 
 # ==========================================
 # 1. FILE PATHS
@@ -45,8 +47,7 @@ categorical_features = [
     "Meal_Type",
     "Event_Type",
     "Exam_Type",
-    "Food_Item",
-    "Product_Type"
+    "Food_Item"
 ]
 
 feature_columns = numeric_features + categorical_features
@@ -89,6 +90,15 @@ for dataset_name, dataset in [
             f"{missing_columns}"
         )
 
+train_df["Date"] = pd.to_datetime(train_df["Date"], errors="coerce")
+test_df["Date"] = pd.to_datetime(test_df["Date"], errors="coerce")
+if train_df["Date"].isna().any() or test_df["Date"].isna().any():
+    raise ValueError("Training and testing data must contain valid dates.")
+if set(train_df["Date"]).intersection(test_df["Date"]):
+    raise ValueError("A date appears in both training and testing data.")
+if train_df["Date"].max() >= test_df["Date"].min():
+    raise ValueError("Training dates must precede all testing dates.")
+
 # ==========================================
 # 5. CHECK MISSING VALUES
 # ==========================================
@@ -102,16 +112,6 @@ print(test_df[required_columns].isnull().sum())
 # ==========================================
 # 6. CLEAN DATE AND TARGET
 # ==========================================
-
-train_df["Date"] = pd.to_datetime(
-    train_df["Date"],
-    errors="coerce"
-)
-
-test_df["Date"] = pd.to_datetime(
-    test_df["Date"],
-    errors="coerce"
-)
 
 for dataset_name, dataset in [
     ("Training", train_df),
@@ -188,55 +188,35 @@ def create_model():
 
     numeric_transformer = Pipeline(
         steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="median")
-            )
+            ("imputer", SimpleImputer(strategy="median"))
         ]
     )
 
     categorical_transformer = Pipeline(
         steps=[
-            (
-                "imputer",
-                SimpleImputer(strategy="most_frequent")
-            ),
-            (
-                "onehot",
-                OneHotEncoder(handle_unknown="ignore")
-            )
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore"))
         ]
     )
 
     preprocessor = ColumnTransformer(
         transformers=[
-            (
-                "numeric",
-                numeric_transformer,
-                numeric_features
-            ),
-            (
-                "categorical",
-                categorical_transformer,
-                categorical_features
-            )
+            ("numeric", numeric_transformer, numeric_features),
+            ("categorical", categorical_transformer, categorical_features)
         ]
     )
 
     random_forest = RandomForestRegressor(
-        n_estimators=300,
         random_state=42,
         n_jobs=-1
     )
 
-    model = Pipeline(
+    return Pipeline(
         steps=[
             ("preprocessor", preprocessor),
             ("model", random_forest)
         ]
     )
-
-    return model
 
 # ==========================================
 # 9. TRAIN AND EVALUATE FUNCTION
@@ -278,14 +258,59 @@ def train_and_evaluate(
     # ------------------------------
     # Create and train model
     # ------------------------------
-
+    
     model = create_model()
+    print("\nPreparing chronological validation folds...")
+    unique_dates = np.sort(
+        train_data["Date"].drop_duplicates().values
+    )
+    tscv = TimeSeriesSplit(n_splits=3)
+    cv_splits = []
+    for train_date_idx, val_date_idx in tscv.split(unique_dates):
+        fold_train_dates = unique_dates[train_date_idx]
+        fold_val_dates = unique_dates[val_date_idx]
+        
+        fold_train_idx = np.flatnonzero(
+            train_data["Date"].isin(fold_train_dates).values
+        )
+        fold_val_idx = np.flatnonzero(
+            train_data["Date"].isin(fold_val_dates).values
+        )
+        cv_splits.append((fold_train_idx, fold_val_idx))
+    param_grid = {
+        "model__n_estimators": [200, 300, 400],
+        "model__max_depth": [None, 10, 20],
+        "model__min_samples_split": [2, 5, 10],
+        "model__min_samples_leaf": [1, 2, 4],
+        "model__max_features": [0.7, 1.0]
+    }
 
-    print("\nTraining Random Forest model...")
+    print("\nTuning Random Forest parameters...")
 
-    model.fit(X_train, y_train)
+    search = RandomizedSearchCV(
+        estimator=model,
+        param_distributions=param_grid,
+        n_iter=12,
+        scoring="neg_mean_absolute_error",
+        cv=cv_splits,
+        random_state=42,
+        n_jobs=1,
+        verbose=1
+    )
 
-    print("Training completed!")
+    search.fit(X_train, y_train)
+
+    model = search.best_estimator_
+
+    print("\nBest parameters:")
+    print(search.best_params_)
+
+    print(
+        "\nBest chronological validation MAE:",
+        round(-search.best_score_, 4)
+    )
+
+    print("\nBest model training completed!")
 
     # ------------------------------
     # Make predictions
@@ -314,11 +339,29 @@ def train_and_evaluate(
         predictions
     )
 
+    food_means = train_data.groupby("Food_Item")[target_column].mean()
+    baseline_predictions = (
+        test_data["Food_Item"]
+        .map(food_means)
+        .fillna(y_train.mean())
+        .to_numpy()
+    )
+    baseline_mae = mean_absolute_error(y_test, baseline_predictions)
+    baseline_rmse = np.sqrt(
+        mean_squared_error(y_test, baseline_predictions)
+    )
+    baseline_r2 = r2_score(y_test, baseline_predictions)
+
     print("\n========== MODEL EVALUATION ==========")
     print("Measurement unit:", unit)
     print(f"MAE  : {mae:.4f}")
     print(f"RMSE : {rmse:.4f}")
     print(f"R2   : {r2:.4f}")
+    print(
+        "Training-only food-mean baseline:",
+        f"MAE={baseline_mae:.4f}, RMSE={baseline_rmse:.4f}, "
+        f"R2={baseline_r2:.4f}"
+    )
     print("======================================")
 
     # ------------------------------
@@ -331,7 +374,10 @@ def train_and_evaluate(
         "Testing_Rows": len(X_test),
         "MAE": mae,
         "RMSE": rmse,
-        "R2": r2
+        "R2": r2,
+        "Baseline_MAE": baseline_mae,
+        "Baseline_RMSE": baseline_rmse,
+        "Baseline_R2": baseline_r2
     })
 
     # ------------------------------
