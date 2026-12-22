@@ -2,9 +2,10 @@
 
 The project combines a React frontend, a FastAPI backend, PostgreSQL persistence
 and two Random Forest regressors to support canteen preparation planning. The
-frontend exposes three sections: **Overview**, **Predictions** and **Data
-Analytics**. Existing backend APIs and database tables for legacy records and
-menu management remain available.
+frontend navigation exposes **Overview**, **Predictions**, **Food Items**,
+**Daily Records** and **Historical Records**. Data Analytics remains
+implemented but is hidden from navigation. Existing backend APIs and database
+tables for legacy records and menu management remain available.
 
 ## Architecture
 
@@ -12,8 +13,10 @@ menu management remain available.
 - `backend/main.py` serves prediction, menu, daily outcome and history APIs.
 - `backend/persistence.py` connects to PostgreSQL using `DATABASE_URL` from
   `backend/.env`; credentials must not be committed or printed.
-- `backend/model_loader.py` validates and loads the two unit-specific models and
-  derives menu metadata from the datasets.
+- `backend/attendance_estimator.py` validates the extracted daily attendance
+  history and estimates future attendance using only earlier dates.
+- `backend/model_loader.py` validates and loads the two unit-specific models,
+  the attendance estimator and menu metadata.
 - `notebooks/` contains the preprocessing, chronological split, training and
   diagnostics scripts.
 - `dataset/` contains the source datasets and generated train/test data.
@@ -30,7 +33,7 @@ Quantity_Available - Quantity_Wasted + Quantity_Demand
 
 The operational daily-entry flow uses a different, explicit meaning for the
 same-named field: `actual_preparation` is the physical quantity the user says
-was prepared. The model input has seven features, in this order:
+was prepared. The baseline food-model features are:
 
 1. `DayOfMonth`
 2. `Month`
@@ -40,35 +43,83 @@ was prepared. The model input has seven features, in this order:
 6. `Exam_Type`
 7. `Food_Item`
 
-`Product_Type` remains menu metadata used for validating requests; it is not a
-model feature. The pipeline trains separate models for kilograms and pieces.
+The attendance-enhanced candidate adds the five estimated attendance/visit
+features in the order listed in the next section. `Product_Type` remains menu
+metadata used for validating requests; it is not a model feature. Separate
+Random Forests are trained for kilograms and pieces. The deployed model for
+each unit is selected independently using chronological validation within the
+training data; attendance is included only when it improves both validation
+MAE and RMSE.
 The date split is chronological and grouped by date, so records from one date
 cannot cross between training and test sets. Hyperparameter validation also
 uses chronological folds within the training data.
+
+### Historical attendance estimation
+
+`notebooks/02_preprocessing.py` extracts `dataset/daily_attendance_history.csv`
+from the latest `food_preparation_training_dataset.csv`. It keeps exactly one
+row per date with `Date`, `Day`, `Event_Type`, `Exam_Type`,
+`Engineering_Attendance`, `Engineering_Canteen_Visits`,
+`Degree_Student_Visits`, `PU_Student_Visits` and `Diploma_Student_Visits`.
+The extractor rejects inconsistent repeated values, duplicate dates, missing
+or invalid counts, negative counts and a `Day` that does not match `Date`.
+It does not use the separate, outdated attendance CSV or alter the source
+food-preparation dataset.
+
+At prediction time, the estimator averages matching historical dates, backing
+off from weekday + event + exam to less-specific weekday/event/exam contexts
+and finally all earlier history. Contexts need at least three dates except
+the final all-history fallback. Attendance for a prediction date is always
+calculated using dates strictly before it; unseen event/exam combinations
+therefore fall back without reading future actual attendance. The response
+labels these values as estimates, not recorded attendance.
 
 ### Dataset and evaluation
 
 The current source training CSV contains 9,269 rows. Preprocessing selects 19
 prepared-food items (6 measured in kg and 13 measured in pieces), producing
-5,681 rows over 299 dates from 2025-11-03 through 2026-11-30. The current
-80/20 chronological split contains 4,541 training rows across 239 dates and
-1,140 held-out test rows across the final 60 dates (2026-09-11 through
-2026-11-30).
+5,681 food rows over 299 dates from 2025-01-06 through 2025-12-19. The first
+date is excluded from food-model training because no earlier attendance
+history exists, leaving 5,662 rows. The chronological 80/20 split contains
+4,522 training rows across 238 dates and 1,140 test rows across the final 60
+dates (2025-10-11 through 2025-12-19).
 
 Evaluation uses the held-out dates as-is. The food-item-mean baseline is
 calculated using training rows only; no test outcomes are used to construct
-it. Metrics from the current Random Forest training run are:
+it. Baseline and attendance-enhanced Random Forests use the same split and
+chronological cross-validation folds. The following held-out metrics come
+from the current run; model selection used training-only CV, not these test
+metrics:
 
-| Unit | Test rows | Random Forest MAE | Random Forest RMSE | Random Forest R² | Training-only baseline MAE | Baseline RMSE | Baseline R² |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| kg | 360 | 1.009796 | 1.234200 | 0.313813 | 1.232822 | 1.518937 | -0.039323 |
-| pieces | 780 | 10.632324 | 12.622891 | 0.021459 | 10.491412 | 12.699405 | 0.009560 |
+| Unit | Candidate | CV MAE | CV RMSE | Test MAE | Test RMSE | Test R² |
+|---|---|---:|---:|---:|---:|---:|
+| kg | Baseline Random Forest | 0.236316 | 0.350311 | 0.220765 | 0.318809 | 0.915185 |
+| kg | Attendance-enhanced Random Forest (selected) | 0.231382 | 0.348681 | 0.206166 | 0.291948 | 0.928875 |
+| pieces | Baseline Random Forest | 6.077189 | 10.081049 | 5.395830 | 8.670520 | 0.959292 |
+| pieces | Attendance-enhanced Random Forest (selected) | 6.054970 | 9.820955 | 5.026056 | 7.744937 | 0.967519 |
 
-The pieces model has slightly higher MAE than the simple training-only
-food-item baseline, and its R² is close to zero. This is a material limitation,
-not a reason to alter the test split or report inflated scores. See
-`reports/model_evaluation.csv` and the diagnostic reports for the full metrics
-and error breakdowns.
+On this chronological holdout, the enhanced candidate reduced MAE and RMSE
+for both units (kg MAE 0.220765 to 0.206166; pieces MAE 5.395830 to
+5.026056). This supports selecting the enhanced candidate for both units; it
+does not establish that attendance features will improve future datasets.
+The separate training-only food-item-mean comparator is retained in
+`reports/model_evaluation.csv`.
+
+The attendance estimator was also evaluated on those same 60 held-out dates,
+using only earlier daily records for each estimate:
+
+| Target | MAE | RMSE | R² | Expanding-mean MAE |
+|---|---:|---:|---:|---:|
+| Engineering Attendance | 28.716667 | 36.376503 | 0.818581 | 69.066667 |
+| Engineering Canteen Visits | 24.516667 | 51.661236 | 0.772638 | 75.733333 |
+| Degree Student Visits | 10.633333 | 25.237538 | 0.732465 | 32.116667 |
+| PU Student Visits | 9.650000 | 21.838422 | 0.713053 | 27.966667 |
+| Diploma Student Visits | 5.133333 | 11.934544 | 0.751531 | 16.666667 |
+
+Full attendance estimates, comparison metrics, model predictions and graphs
+are saved in `reports/attendance_model_evaluation.csv`,
+`reports/attendance_test_predictions.csv`, `reports/food_model_comparison.csv`,
+`reports/test_predictions.csv` and `reports/diagnostics/`.
 
 The source dataset is used as provided. A separate provenance record or
 synthetic-data generator was not identified in the project, so no generator
@@ -86,12 +137,14 @@ python notebooks/04_train_evaluate.py
 python notebooks/05_model_diagnostics.py
 ```
 
-The training step overwrites the active unit-specific model and feature-list
-artifacts, plus `reports/model_evaluation.csv`,
-`reports/test_predictions.csv` and `reports/feature_importance.csv`.
-Diagnostics refresh the error summaries, per-food/meal/event/exam tables and
-graphs under `reports/`. Retain the chronological split and do not use test
-outcomes to tune or select a model.
+Preprocessing first writes the validated one-row-per-day attendance file; the
+split script then adds causal, walk-forward attendance estimates to food rows.
+The training step evaluates both feature sets and overwrites the active model
+and feature-list artifacts with the selected model. It also saves enhanced
+candidate artifacts and comparison reports. Diagnostics refresh the
+actual-versus-predicted, residual, per-food/meal/event/exam and feature
+importance reports and graphs. Retain the chronological split and do not use
+test outcomes to tune or select a model.
 
 ## Actual preparation, demand and excess
 
@@ -152,6 +205,10 @@ Relevant endpoints include:
 | GET | `/api/records` | Retrieve predictions joined with saved outcomes |
 | GET/POST/PATCH | `/api/food-items...` | Retained menu management operations |
 
+`POST /api/predict` returns an `attendance_estimates` object with all five
+attendance/visit values plus an estimation-context label. The frontend displays
+these separately from the predicted food quantity.
+
 Historical-record and other legacy API routes remain in the backend even though
 their sections are not linked from the current frontend navigation.
 
@@ -195,6 +252,12 @@ From the repository root, run the focused backend tests:
 
 ```powershell
 python -m unittest discover -s tests -v
+```
+
+The attendance-focused tests can also be run alone:
+
+```powershell
+python -m unittest tests.test_attendance_estimator -v
 ```
 
 The quantity calculations are also tested with Node's built-in test runner:

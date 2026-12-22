@@ -15,12 +15,39 @@ const PAGES = [
   "Historical Records",
 ];
 const PAGE_ICONS = ["⌂", "✳", "▤", "◷", "▥"];
+const ATTENDANCE_DISPLAY = [
+  {
+    key: "Engineering_Attendance",
+    label: "Estimated Engineering Attendance",
+    unit: "people",
+  },
+  {
+    key: "Engineering_Canteen_Visits",
+    label: "Estimated Engineering Canteen Visits",
+    unit: "visits",
+  },
+  {
+    key: "Degree_Student_Visits",
+    label: "Estimated Degree Student Visits",
+    unit: "visits",
+  },
+  {
+    key: "PU_Student_Visits",
+    label: "Estimated PU Student Visits",
+    unit: "visits",
+  },
+  {
+    key: "Diploma_Student_Visits",
+    label: "Estimated Diploma Student Visits",
+    unit: "visits",
+  },
+];
 const emptyForm = {
   date: new Date().toISOString().slice(0, 10),
   meal_type: "Lunch",
   food_item: "",
   planned_quantity: "",
-  event_type: "None",
+  event_type: "Normal",
   exam_type: "None",
 };
 const n = (v) => Number(v || 0);
@@ -701,12 +728,33 @@ function App() {
                     <p>
                       The trained Random Forest model estimates preparation
                       quantity using date, weekday, meal period, event type,
-                      exam type and food item. A plan above the recommendation
-                      shows estimated excess; a plan below it shows unmet
-                      demand. These are planning estimates, not measured or
-                      guaranteed food waste.
+                      exam type and food item, plus historical attendance
+                      estimates when selected by evaluation. A plan above the
+                      recommendation shows estimated excess; a plan below it
+                      shows unmet demand. These are planning estimates, not
+                      measured or guaranteed food waste.
                     </p>
                   </div>
+                  {prediction.attendance_estimates && (
+                    <section className="attendance-estimates">
+                      <h3>Historical attendance estimates</h3>
+                      <p className="footnote">
+                        Estimated from earlier records with similar weekday,
+                        event and exam conditions. These are estimates, not
+                        actual recorded attendance.
+                      </p>
+                      <div className="compare-grid">
+                        {ATTENDANCE_DISPLAY.map(({ key, label, unit }) => (
+                          <Metric
+                            key={key}
+                            label={label}
+                            value={fmt(prediction.attendance_estimates[key])}
+                            unit={unit}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  )}
                   <Field label="Final Preparation Quantity (administrator decision)">
                     <input
                       type="number"
