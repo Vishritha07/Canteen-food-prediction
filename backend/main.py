@@ -741,7 +741,7 @@ def add_food(item: FoodSave):
         )
 
     existing_override = persistence.rows(
-        "SELECT * FROM food_overrides WHERE LOWER(name) = LOWER(?)",
+        "SELECT * FROM food_overrides WHERE LOWER(name) = LOWER(%s)",
         (name,)
     )
 
@@ -755,7 +755,7 @@ def add_food(item: FoodSave):
         db.execute("""
             INSERT INTO food_overrides
             (name, meal_period, category, unit, active)
-            VALUES (?, ?, ?, ?, 1)
+            VALUES (%s, %s, %s, %s, TRUE)
         """, (
             name,
             item.meal_period,
@@ -780,7 +780,7 @@ def add_food(item: FoodSave):
 def deactivate_food(name: str):
 
     existing = persistence.rows(
-        "SELECT * FROM food_overrides WHERE name = ?",
+        "SELECT * FROM food_overrides WHERE name = %s",
         (name,)
     )
 
@@ -801,7 +801,7 @@ def deactivate_food(name: str):
     if existing:
         with persistence.connect() as db:
             db.execute(
-                "UPDATE food_overrides SET active = 0 WHERE name = ?",
+                "UPDATE food_overrides SET active = FALSE WHERE name = %s",
                 (name,)
             )
 
@@ -810,7 +810,7 @@ def deactivate_food(name: str):
             db.execute("""
                 INSERT INTO food_overrides
                 (name, meal_period, category, unit, active)
-                VALUES (?, ?, ?, ?, 0)
+                VALUES (%s, %s, %s, %s, FALSE)
             """, (
                 menu_item["name"],
                 menu_item["meal_period"],
