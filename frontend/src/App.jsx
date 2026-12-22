@@ -7,7 +7,14 @@ import {
   summarizePredictionTotals,
 } from "./quantityAnalysis.js";
 const API = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
-const PAGES = ["Overview", "Predictions"];
+const PAGES = [
+  "Overview",
+  "Predictions",
+  "Food Items",
+  "Daily Records",
+  "Historical Records",
+];
+const PAGE_ICONS = ["⌂", "✳", "▤", "◷", "▥"];
 const emptyForm = {
   date: new Date().toISOString().slice(0, 10),
   meal_type: "Lunch",
@@ -421,7 +428,7 @@ function App() {
               className={page === p ? "nav-item active" : "nav-item"}
               onClick={() => go(p)}
             >
-              <span>{["⌂", "✳"][i]}</span>
+              <span>{PAGE_ICONS[i]}</span>
               {p}
             </button>
           ))}
