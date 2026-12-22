@@ -1,14 +1,20 @@
-import pandas as pd
+import sys
 from pathlib import Path
+
+import pandas as pd
 
 # ==========================================
 # 1. FILE PATHS
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
+from backend.attendance_estimator import extract_daily_attendance
 
 INPUT_FILE = BASE_DIR / "dataset" / "food_preparation_training_dataset.csv"
 OUTPUT_FILE = BASE_DIR / "dataset" / "preprocessed_food_dataset.csv"
+ATTENDANCE_FILE = BASE_DIR / "dataset" / "daily_attendance_history.csv"
 
 # ==========================================
 # 2. FOOD ITEMS SUPPORTED BY ML
@@ -69,6 +75,15 @@ target_column = "Actual_Preparation"
 df = pd.read_csv(INPUT_FILE)
 
 print("Original dataset shape:", df.shape)
+
+daily_attendance = extract_daily_attendance(df)
+daily_attendance.to_csv(ATTENDANCE_FILE, index=False)
+print(
+    "Saved validated daily attendance history:",
+    len(daily_attendance),
+    "dates to",
+    ATTENDANCE_FILE,
+)
 
 required_columns = [
     "Date",

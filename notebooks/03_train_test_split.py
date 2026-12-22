@@ -1,4 +1,5 @@
 
+import sys
 import pandas as pd
 from pathlib import Path
 
@@ -7,8 +8,15 @@ from pathlib import Path
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
+from backend.attendance_estimator import (
+    add_walk_forward_attendance,
+    load_daily_attendance,
+)
 
 INPUT_FILE = BASE_DIR / "dataset" / "preprocessed_food_dataset.csv"
+ATTENDANCE_FILE = BASE_DIR / "dataset" / "daily_attendance_history.csv"
 TRAIN_FILE = BASE_DIR / "dataset" / "train_data.csv"
 TEST_FILE = BASE_DIR / "dataset" / "test_data.csv"
 
@@ -23,7 +31,23 @@ df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
 if df["Date"].isna().any():
     raise ValueError("Invalid dates found in preprocessed dataset.")
 
+if not ATTENDANCE_FILE.is_file():
+    raise FileNotFoundError(
+        "Validated daily attendance history is missing. "
+        "Run notebooks/02_preprocessing.py first."
+    )
+
+attendance_history = load_daily_attendance(ATTENDANCE_FILE)
+original_row_count = len(df)
+df = add_walk_forward_attendance(df, attendance_history)
+
 print("Dataset shape:", df.shape)
+print("Rows excluded without prior attendance:", original_row_count - len(df))
+print(
+    "Walk-forward attendance estimates added for",
+    df["Date"].nunique(),
+    "dates.",
+)
 
 # ==========================================
 # 3. SORT BY DATE

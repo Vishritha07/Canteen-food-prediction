@@ -8,6 +8,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from backend import model_loader, persistence
 from backend.schemas import PredictionRequest
+from backend.attendance_estimator import ATTENDANCE_COLUMNS
 
 
 _MENU = [{
@@ -19,7 +20,7 @@ _MENU = [{
     "model_supported": True,
 }]
 _METADATA = {
-    "event_types": ["None", "Exam", "Sports", "Cultural"],
+    "event_types": ["None", "Normal", "Exam", "Sports", "Cultural"],
     "exam_types": ["None", "IA", "SEE"],
     "food_details": {
         "Rice": {
@@ -38,14 +39,29 @@ _FEATURES = [
     "Exam_Type",
     "Food_Item",
 ]
+_ATTENDANCE_ESTIMATES = {
+    column: index * 100
+    for index, column in enumerate(ATTENDANCE_COLUMNS, start=1)
+}
+
+
+class _FakeAttendanceEstimator:
+    def __init__(self):
+        self.calls = []
+
+    def estimate_with_level(self, target_date, event_type, exam_type):
+        self.calls.append((target_date, event_type, exam_type))
+        return _ATTENDANCE_ESTIMATES, "weekday_event_exam"
 
 
 class _FakeModel:
     def __init__(self):
         self.input_columns = None
+        self.input_values = None
 
     def predict(self, frame):
         self.input_columns = list(frame.columns)
+        self.input_values = frame.iloc[0].to_dict()
         return [5.25]
 
 
@@ -58,6 +74,7 @@ class DailyApiTests(unittest.TestCase):
         cls.daily_record_calls = []
         cls.models = {"kg": _FakeModel(), "pieces": _FakeModel()}
         cls.feature_columns = {"kg": _FEATURES, "pieces": _FEATURES}
+        cls.attendance_estimator = _FakeAttendanceEstimator()
 
         cls.patches = [
             patch.object(persistence, "initialize"),
@@ -65,6 +82,11 @@ class DailyApiTests(unittest.TestCase):
                 model_loader,
                 "load_model_artifacts",
                 return_value=(cls.models, cls.feature_columns),
+            ),
+            patch.object(
+                model_loader,
+                "load_attendance_estimator",
+                return_value=cls.attendance_estimator,
             ),
             patch.object(model_loader, "load_dataset_metadata", return_value=_METADATA),
             patch.object(model_loader, "load_menu_metadata", return_value=_MENU),
@@ -154,6 +176,67 @@ class DailyApiTests(unittest.TestCase):
         response = self.app_module.predict(request)
         self.assertEqual(response["predicted_quantity"], 5.25)
         self.assertEqual(self.models["kg"].input_columns, _FEATURES)
+        self.assertEqual(
+            response["attendance_estimates"],
+            _ATTENDANCE_ESTIMATES,
+        )
+        self.assertEqual(
+            response["attendance_estimation_level"],
+            "weekday_event_exam",
+        )
+
+    def test_enhanced_model_receives_estimated_attendance_features(self):
+        enhanced_features = _FEATURES + list(ATTENDANCE_COLUMNS)
+        self.feature_columns["kg"] = enhanced_features
+        request = PredictionRequest(
+            date="2026-12-15",
+            food_item="Rice",
+            meal_type="Lunch",
+            event_type="None",
+            exam_type="None",
+            product_type="Prepared Food",
+        )
+
+        try:
+            response = self.app_module.predict(request)
+        finally:
+            self.feature_columns["kg"] = _FEATURES
+
+        self.assertEqual(response["predicted_quantity"], 5.25)
+        self.assertEqual(self.models["kg"].input_columns, enhanced_features)
+        for column, value in _ATTENDANCE_ESTIMATES.items():
+            self.assertEqual(self.models["kg"].input_values[column], value)
+
+    def test_prediction_api_passes_normal_event_exam_and_unseen_contexts(self):
+        scenarios = (
+            ("Normal", "None"),
+            ("Cultural", "None"),
+            ("Exam", "IA"),
+            ("Sports", "IA"),
+        )
+        for event_type, exam_type in scenarios:
+            with self.subTest(event_type=event_type, exam_type=exam_type):
+                request = PredictionRequest(
+                    date="2026-12-15",
+                    food_item="Rice",
+                    meal_type="Lunch",
+                    event_type=event_type,
+                    exam_type=exam_type,
+                    product_type="Prepared Food",
+                )
+                response = self.app_module.predict(request)
+                self.assertEqual(
+                    response["attendance_estimates"],
+                    _ATTENDANCE_ESTIMATES,
+                )
+
+        self.assertEqual(
+            self.app_module.attendance_estimator.calls[-4:],
+            [
+                (date(2026, 12, 15), event_type, exam_type)
+                for event_type, exam_type in scenarios
+            ],
+        )
 
     def test_prediction_save_rejects_fractional_piece_quantities(self):
         with self.assertRaises(ValidationError):

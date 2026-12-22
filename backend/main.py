@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from backend.schemas import PredictionRequest
 from backend.model_loader import (
     load_model_artifacts,
+    load_attendance_estimator,
     load_dataset_metadata,
     load_menu_metadata
 )
@@ -41,6 +42,7 @@ app.add_middleware(
 
 try:
     models, feature_columns = load_model_artifacts()
+    attendance_estimator = load_attendance_estimator()
     metadata = load_dataset_metadata()
     menu_items = load_menu_metadata(metadata["food_details"])
     persistence.initialize()
@@ -197,12 +199,23 @@ def predict(request: PredictionRequest):
         if request.product_type not in details["product_types"]:
             raise ValueError("Invalid food category.")
 
-        return predict_food_quantity(
+        attendance_estimates, estimation_level = (
+            attendance_estimator.estimate_with_level(
+                request.date,
+                request.event_type,
+                request.exam_type,
+            )
+        )
+        response = predict_food_quantity(
             request,
             models,
             feature_columns,
-            metadata["food_details"]
+            metadata["food_details"],
+            attendance_estimates,
         )
+        response["attendance_estimates"] = attendance_estimates
+        response["attendance_estimation_level"] = estimation_level
+        return response
 
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
