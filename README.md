@@ -1,281 +1,445 @@
 # Canteen Food Preparation Prediction System
 
-The project combines a React frontend, a FastAPI backend, PostgreSQL persistence
-and two Random Forest regressors to support canteen preparation planning. The
-frontend navigation exposes **Overview**, **Predictions**, **Food Items**,
-**Daily Records** and **Historical Records**. Data Analytics remains
-implemented but is hidden from navigation. Existing backend APIs and database
-tables for legacy records and menu management remain available.
+## 1. Project Overview
 
-## Architecture
+The Canteen Food Preparation Prediction System is a machine learning-based web application designed to help college canteens plan how much of a particular food item should be prepared for a selected date and meal period.
 
-- `frontend/` contains the Vite/React application.
-- `backend/main.py` serves prediction, menu, daily outcome and history APIs.
-- `backend/persistence.py` connects to PostgreSQL using `DATABASE_URL` from
-  `backend/.env`; credentials must not be committed or printed.
-- `backend/attendance_estimator.py` validates the extracted daily attendance
-  history and estimates future attendance using only earlier dates.
-- `backend/model_loader.py` validates and loads the two unit-specific models,
-  the attendance estimator and menu metadata.
-- `notebooks/` contains the preprocessing, chronological split, training and
-  diagnostics scripts.
-- `dataset/` contains the source datasets and generated train/test data.
-- `models/` and `reports/` contain the trained artifacts and evaluation outputs.
+The system uses historical canteen data and trained **Random Forest Regression** models to predict the recommended food preparation quantity.
 
-## Prediction model
+Users provide the date, meal period, food item, initially planned quantity and event details. The system automatically determines the weekday and uses historical attendance and canteen visit patterns during prediction.
 
-The target is `Actual_Preparation`. For the historical training data, it is
-validated against the source outcome relationship:
+The application compares the initially planned quantity with the recommended preparation quantity to estimate possible excess or unmet demand. Administrators can then confirm the final preparation quantity and record actual wastage or unmet demand after the meal.
+
+The main objective is to reduce food wastage while ensuring sufficient food availability for students.
+
+## 2. Project Objectives
+
+- Predict the recommended quantity of food to prepare for a selected food item.
+- Use historical canteen data for model training.
+- Estimate student attendance and canteen visits automatically using historical records.
+- Consider weekdays, meal periods and college events when making predictions.
+- Estimate possible excess or unmet demand based on the initially planned quantity.
+- Allow administrators to confirm the final preparation quantity.
+- Record actual wastage and unmet demand after meals.
+- Display date-wise preparation and prediction outcome summaries.
+- Reduce unnecessary food preparation and improve canteen planning.
+
+## 3. User Inputs
+
+The application accepts the following inputs:
+
+| Input | Description |
+|---|---|
+| Date | Date selected by the administrator. |
+| Weekday | Automatically calculated from the selected date. |
+| Event Type | Normal, Exam, Sports or Cultural. |
+| Exam Type | IA or SEE, displayed only when Exam is selected. |
+| Meal Period | Breakfast, Lunch or Snacks. |
+| Food Item | Selected from the available food items dropdown. |
+| Initially Planned Quantity | Quantity the administrator initially intends to prepare. |
+| Measurement Unit | Automatically determined based on the selected food item (kg or pieces). |
+
+Users do not need to manually enter attendance or canteen visit information.
+
+The date and event details are managed separately and saved for the selected date. Predictions use the saved event information.
+
+## 4. Dataset Description
+
+The project uses two CSV datasets.
+
+### 4.1 food_preparation_training_dataset.csv
+
+The main dataset used for training the food preparation prediction models.
+
+It contains:
+
+- Date and day
+- Meal type
+- Event type and exam type
+- Engineering attendance
+- Engineering canteen visits
+- Degree student visits
+- PU student visits
+- Diploma student visits
+- Food item
+- Product type
+- Historical popularity
+- Quantity available
+- Quantity sold
+- Quantity wasted
+- Unmet demand
+- Time sold out
+- Previous operating day's quantity wasted
+
+**Target Variable:** `Quantity_Available`
+
+### 4.2 daily_attendance_dataset.csv
+
+This dataset contains one record per operating date.
+
+It includes:
+
+- Date
+- Day
+- Event type
+- Exam type
+- Engineering attendance
+- Engineering canteen visits
+- Degree student visits
+- PU student visits
+- Diploma student visits
+
+It is used to estimate attendance and canteen visits for the date selected by the user.
+
+## 5. Data Cleaning and Preparation
+
+The revised dataset has undergone the following changes:
+
+1. Removed the three weather columns:
+   - `Weather_9AM`
+   - `Weather_12PM`
+   - `Weather_3PM`
+2. Removed `Event_Duration_Hours`.
+3. Removed `Data_Source`.
+4. Removed all rows corresponding to Sundays.
+5. Recalculated the day from the date.
+6. Set missing `Quantity_Available` values to zero for food items that were not prepared.
+7. Applied the demand and wastage correction:
+   - When `Unmet_Demand` is greater than `Quantity_Wasted`, and wastage is greater than zero, subtract wastage from unmet demand.
+   - Set `Quantity_Wasted` to zero.
+   - Set `Time_Sold_Out` to `Sold out`.
+8. Added `Previous_Operating_Day_Quantity_Wasted` for each food item. The first available record for each item has a value of zero.
+
+The original CSV datasets are retained as the source datasets for the trained prediction models.
+
+## 6. Machine Learning Approach
+
+The project uses **Random Forest Regression** as the prediction algorithm.
+
+- **Algorithm:** Random Forest Regressor
+- **Prediction Target:** `Quantity_Available`
+- **Training Data:** `food_preparation_training_dataset.csv`
+- **Attendance Reference:** `daily_attendance_dataset.csv`
+- **Data Splitting:** Chronological train-test splitting
+- **Evaluation Metrics:** MAE, RMSE and R²
+
+Separate trained models are used for food items measured in kilograms and pieces.
+
+The model predicts the recommended food preparation quantity rather than directly predicting food wastage.
+
+The initially planned quantity is compared with the recommended preparation quantity to estimate possible excess or unmet demand.
+
+Same-day outcome columns such as `Quantity_Sold`, `Quantity_Wasted`, `Unmet_Demand` and `Time_Sold_Out` are not used as future prediction inputs.
+
+## 7. Attendance and Canteen Visit Estimation
+
+Since users do not provide attendance and canteen visit information, the system estimates these values automatically.
+
+The estimation process uses historical daily records and considers:
+
+- Day of the week
+- Event type
+- Exam type
+
+Historical matching records are used to estimate expected attendance and canteen visits.
+
+This estimation is performed using historical statistical information rather than a separate machine learning model.
+
+During model evaluation, only historical records available before the prediction date should be used to avoid future data leakage.
+
+## 8. System Workflow
+
+### 8.1 Date and Event Management
+
+1. The administrator selects a date.
+2. The system automatically determines the weekday.
+3. The system checks whether event details are already saved for that date.
+4. If event details exist, they are displayed.
+5. The administrator can edit existing event details.
+6. If no event details exist, the administrator selects the event type.
+7. If the event is an exam, the administrator selects IA or SEE.
+8. Event details are saved only after clicking the Submit button.
+9. Predictions use the saved event details for the selected date.
+
+### 8.2 Food Preparation Prediction
+
+1. The administrator selects the meal period.
+2. The administrator selects a food item.
+3. The system automatically determines the measurement unit.
+4. The administrator enters the initially planned quantity.
+5. The system uses the selected date, weekday, meal period, food item and event details.
+6. The backend estimates attendance and canteen visits using historical records.
+7. The required features are passed to the trained prediction model.
+8. The model predicts the recommended food preparation quantity.
+9. The system compares the initially planned quantity with the recommended preparation quantity.
+10. The prediction result is displayed with estimated excess or unmet demand.
+11. The administrator reviews the recommendation and confirms the final preparation quantity.
+
+### 8.3 Prediction Result
+
+The prediction result displays:
+
+- Food item
+- Waste Prediction (estimated excess or unmet demand)
+- ML Suggested Preparation
+- Final Preparation Quantity (administrator decision)
+- Why this much preparation?
+
+The administrator can confirm the final preparation quantity after reviewing the prediction.
+
+The initially planned quantity, recommended preparation quantity and final preparation quantity are separate values.
+
+### 8.4 Prediction Explanation
+
+The application provides predefined, human-friendly explanations based on the selected event type and prediction outcome.
+
+The explanations are selected according to the following patterns:
+
+| Event Type | General Food Preparation Pattern |
+|---|---|
+| Sports | Food requirements are generally higher. |
+| Cultural | Food requirements are generally higher. |
+| Exam | Food requirements are generally lower. |
+| Normal | Food demand can vary. |
+
+Separate explanations are provided for estimated excess and unmet demand.
+
+The explanations help administrators understand the possible reasons for food wastage or insufficient preparation and provide guidance on the recommended preparation quantity.
+
+### 8.5 Final Preparation Confirmation
+
+The administrator confirms the quantity actually prepared after reviewing the prediction.
+
+- Final preparation quantity is initially unconfirmed.
+- The administrator enters and confirms the final quantity.
+- Previously confirmed quantities can be edited.
+- The confirmed quantity is stored for the corresponding prediction.
+- Only confirmed final preparation quantities contribute to the Total Prepared values in Overview.
+
+### 8.6 Actual Outcomes
+
+After the meal, the administrator can enter the actual outcome.
+
+The available outcome types are:
+
+- Actual Wastage
+- Actual Unmet Demand
+
+Administrators can:
+
+- Enter actual wastage or unmet demand.
+- Edit previously entered outcomes.
+- Clear an existing outcome.
+- Save the updated outcome.
+
+Only one actual outcome can be positive for the same prediction. Actual wastage and actual unmet demand cannot both be positive simultaneously.
+
+**Important:** Estimated excess and estimated unmet demand displayed during prediction are not actual outcomes. Actual outcomes must be entered separately after the meal.
+
+### 8.7 Prediction Accuracy Calculation
+
+The application evaluates predictions using the confirmed final preparation quantity and the actual outcome.
+
+**When actual wastage is entered:**
+
+Correct Preparation = Final Prepared − Actual Wastage
+
+**When actual unmet demand is entered:**
+
+Correct Preparation = Final Prepared + Actual Unmet Demand
+
+The difference is calculated as:
+
+Difference = Predicted Quantity − Correct Preparation
+
+Interpretation:
+
+- Positive difference: Estimated excess.
+- Negative difference: Unmet demand.
+- Zero difference: Exact prediction.
+- No actual outcome entered: Pending.
+
+Pending outcomes are not treated as zero and are excluded from outcome-based calculations.
+
+### 8.8 Overview
+
+The Overview page displays date-specific preparation information and prediction outcomes.
+
+It includes six summary cards:
+
+| Summary | Unit |
+|---|---|
+| Total Prepared | kg |
+| Total Prepared | pieces |
+| Total Estimated Excess / Wastage | kg |
+| Total Estimated Excess / Wastage | pieces |
+| Total Unmet Demand | kg |
+| Total Unmet Demand | pieces |
+
+The food-wise table displays:
+
+| Column | Description |
+|---|---|
+| Food Item | Name of the food item. |
+| Unit | kg or pieces. |
+| Predicted | Recommended preparation quantity. |
+| Actual Prepared | Administrator-confirmed final preparation quantity. |
+| Actual Wastage | Actual wastage entered after the meal. |
+| Actual Demand | Actual unmet demand entered after the meal. |
+| Prediction Accuracy | Excess, demand, exact prediction or pending status. |
+
+The Overview page includes a date selector. All six totals and the food-wise table update according to the selected date.
+
+Pending actual outcomes are excluded from excess and unmet-demand totals. Confirmed preparation quantities are included in Total Prepared even when the actual outcome is still pending.
+
+Kilograms and pieces are calculated and displayed separately.
+
+## 9. Project Structure
 
 ```text
-Quantity_Available - Quantity_Wasted + Quantity_Demand
+FDP_ME/
+│
+├── backend/
+│   ├── main.py
+│   ├── persistence.py
+│   ├── model_loader.py
+│   ├── attendance_estimator.py
+│   └── ...
+│
+├── dataset/
+│   ├── food_preparation_training_dataset.csv
+│   └── daily_attendance_dataset.csv
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── package.json
+│   └── ...
+│
+├── models/
+│   └── food_preparation_model.pkl
+│
+├── notebooks/
+│   ├── 01_data_analysis.py
+│   ├── 02_preprocessing.py
+│   ├── 03_train_test_split.py
+│   ├── 04_train_evaluate.py
+│   ├── 05_model_diagnostics.py
+│   └── 06_pattern_analysis.py
+│
+├── reports/
+│   ├── test_predictions.csv
+│   ├── model_evaluation.csv
+│   └── feature_importance.csv
+│
+└── README.md
 ```
 
-The operational daily-entry flow uses a different, explicit meaning for the
-same-named field: `actual_preparation` is the physical quantity the user says
-was prepared. The baseline food-model features are:
+*Note: The structure is illustrative. Retain the actual filenames and directories present in the repository.*
 
-1. `DayOfMonth`
-2. `Month`
-3. `DayOfWeek`
-4. `Meal_Type`
-5. `Event_Type`
-6. `Exam_Type`
-7. `Food_Item`
+## 10. Implementation Steps
 
-The attendance-enhanced candidate adds the five estimated attendance/visit
-features in the order listed in the next section. `Product_Type` remains menu
-metadata used for validating requests; it is not a model feature. Separate
-Random Forests are trained for kilograms and pieces. The deployed model for
-each unit is selected independently using chronological validation within the
-training data; attendance is included only when it improves both validation
-MAE and RMSE.
-The date split is chronological and grouped by date, so records from one date
-cannot cross between training and test sets. Hyperparameter validation also
-uses chronological folds within the training data.
+1. Update Python scripts to work with the revised datasets.
+2. Perform exploratory data analysis.
+3. Implement data preprocessing and feature engineering.
+4. Implement attendance and canteen visit estimation.
+5. Perform chronological train-test splitting.
+6. Train the Random Forest Regression model.
+7. Evaluate the model using MAE, RMSE and R².
+8. Perform model diagnostics and feature importance analysis.
+9. Save the trained model using Joblib.
+10. Develop backend APIs and prediction logic.
+11. Develop the frontend input fields and prediction result display.
+12. Implement date and event management.
+13. Implement final preparation confirmation and actual outcome recording.
+14. Integrate the frontend and backend.
+15. Implement date-wise Overview calculations.
+16. Test the complete website.
+17. Deploy the frontend and backend separately.
 
-### Historical attendance estimation
+## 11. Technologies Used
 
-`notebooks/02_preprocessing.py` extracts `dataset/daily_attendance_history.csv`
-from the latest `food_preparation_training_dataset.csv`. It keeps exactly one
-row per date with `Date`, `Day`, `Event_Type`, `Exam_Type`,
-`Engineering_Attendance`, `Engineering_Canteen_Visits`,
-`Degree_Student_Visits`, `PU_Student_Visits` and `Diploma_Student_Visits`.
-The extractor rejects inconsistent repeated values, duplicate dates, missing
-or invalid counts, negative counts and a `Day` that does not match `Date`.
-It does not use the separate, outdated attendance CSV or alter the source
-food-preparation dataset.
+- **Programming Languages:** Python, JavaScript
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Model Storage:** Joblib
+- **Backend:** FastAPI
+- **Frontend:** React, HTML, CSS, JavaScript
+- **Frontend Build Tool:** Vite
+- **Database:** PostgreSQL (Supabase)
+- **Local Database:** SQLite, where configured
+- **Backend Deployment:** Render Web Service
+- **Frontend Deployment:** Separate frontend hosting service
+- **Version Control:** Git and GitHub
 
-At prediction time, the estimator averages matching historical dates, backing
-off from weekday + event + exam to less-specific weekday/event/exam contexts
-and finally all earlier history. Contexts need at least three dates except
-the final all-history fallback. Attendance for a prediction date is always
-calculated using dates strictly before it; unseen event/exam combinations
-therefore fall back without reading future actual attendance. The response
-labels these values as estimates, not recorded attendance.
+## 12. Deployment
 
-### Dataset and evaluation
+The application frontend and backend are deployed separately.
 
-The current source training CSV contains 9,269 rows. Preprocessing selects 19
-prepared-food items (6 measured in kg and 13 measured in pieces), producing
-5,681 food rows over 299 dates from 2025-01-06 through 2025-12-19. The first
-date is excluded from food-model training because no earlier attendance
-history exists, leaving 5,662 rows. The chronological 80/20 split contains
-4,522 training rows across 238 dates and 1,140 test rows across the final 60
-dates (2025-10-11 through 2025-12-19).
+### 12.1 Backend Deployment
 
-Evaluation uses the held-out dates as-is. The food-item-mean baseline is
-calculated using training rows only; no test outcomes are used to construct
-it. Baseline and attendance-enhanced Random Forests use the same split and
-chronological cross-validation folds. The following held-out metrics come
-from the current run; model selection used training-only CV, not these test
-metrics:
+The FastAPI backend is deployed as a Render Web Service.
 
-| Unit | Candidate | CV MAE | CV RMSE | Test MAE | Test RMSE | Test R² |
-|---|---|---:|---:|---:|---:|---:|
-| kg | Baseline Random Forest | 0.236316 | 0.350311 | 0.220765 | 0.318809 | 0.915185 |
-| kg | Attendance-enhanced Random Forest (selected) | 0.231382 | 0.348681 | 0.206166 | 0.291948 | 0.928875 |
-| pieces | Baseline Random Forest | 6.077189 | 10.081049 | 5.395830 | 8.670520 | 0.959292 |
-| pieces | Attendance-enhanced Random Forest (selected) | 6.054970 | 9.820955 | 5.026056 | 7.744937 | 0.967519 |
+**Start Command:**
 
-On this chronological holdout, the enhanced candidate reduced MAE and RMSE
-for both units (kg MAE 0.220765 to 0.206166; pieces MAE 5.395830 to
-5.026056). This supports selecting the enhanced candidate for both units; it
-does not establish that attendance features will improve future datasets.
-The separate training-only food-item-mean comparator is retained in
-`reports/model_evaluation.csv`.
-
-The attendance estimator was also evaluated on those same 60 held-out dates,
-using only earlier daily records for each estimate:
-
-| Target | MAE | RMSE | R² | Expanding-mean MAE |
-|---|---:|---:|---:|---:|
-| Engineering Attendance | 28.716667 | 36.376503 | 0.818581 | 69.066667 |
-| Engineering Canteen Visits | 24.516667 | 51.661236 | 0.772638 | 75.733333 |
-| Degree Student Visits | 10.633333 | 25.237538 | 0.732465 | 32.116667 |
-| PU Student Visits | 9.650000 | 21.838422 | 0.713053 | 27.966667 |
-| Diploma Student Visits | 5.133333 | 11.934544 | 0.751531 | 16.666667 |
-
-Full attendance estimates, comparison metrics, model predictions and graphs
-are saved in `reports/attendance_model_evaluation.csv`,
-`reports/attendance_test_predictions.csv`, `reports/food_model_comparison.csv`,
-`reports/test_predictions.csv` and `reports/diagnostics/`.
-
-The source dataset is used as provided. A separate provenance record or
-synthetic-data generator was not identified in the project, so no generator
-provenance is claimed here.
-
-### Retraining and diagnostics
-
-Run these commands from the repository root with the project dependencies
-installed:
-
-```powershell
-python notebooks/02_preprocessing.py
-python notebooks/03_train_test_split.py
-python notebooks/04_train_evaluate.py
-python notebooks/05_model_diagnostics.py
+```bash
+uvicorn backend.main:app --host 0.0.0.0 --port $PORT
 ```
 
-Preprocessing first writes the validated one-row-per-day attendance file; the
-split script then adds causal, walk-forward attendance estimates to food rows.
-The training step evaluates both feature sets and overwrites the active model
-and feature-list artifacts with the selected model. It also saves enhanced
-candidate artifacts and comparison reports. Diagnostics refresh the
-actual-versus-predicted, residual, per-food/meal/event/exam and feature
-importance reports and graphs. Retain the chronological split and do not use
-test outcomes to tune or select a model.
+The backend deployment requires:
 
-## Actual preparation, demand and excess
+- Correct Python version.
+- Backend dependencies.
+- Required environment variables.
+- Database connection configuration.
+- Trained model artifacts required for prediction.
 
-After a prediction is saved, the user may enter the physical amount actually
-prepared. For a prediction-linked entry, the backend compares that amount with
-the saved model recommendation:
+### 12.2 Frontend Deployment
 
-```text
-quantity_demand = max(predicted_quantity - actual_preparation, 0)
-quantity_excess = max(actual_preparation - predicted_quantity, 0)
-```
+The React frontend is deployed separately using its configured hosting service.
 
-The saved `actual_preparation` and `quantity_available` remain equal to the
-entered physical amount. Calculated excess is stored separately from measured
-`quantity_wasted`; prediction-linked entries do not silently treat calculated
-excess as measured waste. Thus, for a 5-unit requirement:
+The frontend production build is generated using:
 
-| Actual prepared | Unmet demand | Calculated excess |
-|---:|---:|---:|
-| 4 | 1 | 0 |
-| 5 | 0 | 0 |
-| 6 | 0 | 1 |
-
-Piece quantities must be whole numbers. Quantities must be finite and
-non-negative. The database enforces a non-negative `quantity_excess`.
-
-### Required manual PostgreSQL schema step
-
-Before deploying the updated backend, apply
-[`backend/migrations/20261222_add_quantity_excess.sql`](backend/migrations/20261222_add_quantity_excess.sql)
-manually to the configured PostgreSQL database (for example, in the Supabase
-SQL editor). This adds one column to `daily_food_entries`; it does not recreate
-tables or alter unrelated tables. The backend checks that this column exists
-and fails clearly if it has not been applied. The application does not execute
-this migration automatically.
-
-The SQLite-to-PostgreSQL data migration is a separate operation. The script
-[`backend/migrate_sqlite_to_postgres.py`](backend/migrate_sqlite_to_postgres.py)
-is not run by the application or by the model workflow.
-
-## API and frontend
-
-The frontend uses `VITE_API_BASE_URL`, defaulting to
-`http://127.0.0.1:8000`. The backend currently allows the Vite development
-origins `http://localhost:5173` and `http://127.0.0.1:5173`.
-
-Relevant endpoints include:
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/options` | Prediction choices and model metadata |
-| POST | `/api/predict` | Generate a kg or pieces recommendation |
-| POST | `/api/predictions` | Save a confirmed prediction |
-| GET | `/api/predictions` | Retrieve prediction history |
-| POST | `/api/daily-records` | Save a prediction-linked outcome batch or a legacy daily record |
-| GET | `/api/daily-records?date=YYYY-MM-DD` | Retrieve per-food entries for a date |
-| GET | `/api/daily-records` | Retrieve legacy daily records |
-| GET | `/api/records` | Retrieve predictions joined with saved outcomes |
-| GET/POST/PATCH | `/api/food-items...` | Retained menu management operations |
-
-`POST /api/predict` returns an `attendance_estimates` object with all five
-attendance/visit values plus an estimation-context label. The frontend displays
-these separately from the predicted food quantity.
-
-Historical-record and other legacy API routes remain in the backend even though
-their sections are not linked from the current frontend navigation.
-
-### Prediction updates and Overview totals
-
-Saving the same food item for the same date and meal period updates the
-highest-ID matching prediction row instead of inserting another row. Existing
-duplicate rows are retained; the Overview counts only the highest-ID record
-for each `(date, meal_period, food_item)` key. Different dates, meal periods
-and food items remain independent.
-
-Overview totals are separated by unit. Total Prepared sums each current
-record's administrator-confirmed `final_quantity`. Estimated excess and unmet
-demand compare the initial `planned_quantity` with the
-`predicted_quantity`; they are estimates, not measured wastage.
-
-## Setup and run
-
-Install backend dependencies from `requirements.txt`, configure the PostgreSQL
-`DATABASE_URL` privately in `backend/.env`, and apply the manual schema step
-above before starting the API:
-
-```powershell
-python -m pip install -r requirements.txt
-uvicorn backend.main:app --reload
-```
-
-In another terminal:
-
-```powershell
-cd frontend
-npm ci
-npm run dev
-```
-
-For a production frontend bundle, run `npm run build` from `frontend/`.
-
-## Tests
-
-From the repository root, run the focused backend tests:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-The attendance-focused tests can also be run alone:
-
-```powershell
-python -m unittest tests.test_attendance_estimator -v
-```
-
-The quantity calculations are also tested with Node's built-in test runner:
-
-```powershell
-cd frontend
-node --test src/quantityAnalysis.test.js
-```
-
-Frontend lint and production build:
-
-```powershell
-npm run lint
+```bash
 npm run build
 ```
 
-Backend API tests use mocked persistence and do not write to Supabase. Live
-PostgreSQL write/persistence integration has not been run; perform it only after
-the manual schema step and with an explicitly approved test-data and cleanup
-plan. The SQLite database is not modified by the preprocessing, training,
-diagnostics or application test commands.
+The frontend must use the correct deployed backend API URL through its environment configuration.
+
+### 12.3 Redeployment
+
+When application changes are made:
+
+1. Complete and test the changes on the development branch.
+2. Commit the approved changes.
+3. Merge the changes into the appropriate deployment branch through GitHub.
+4. Push the updated branch.
+5. Deploy the updated backend through the existing Render Web Service.
+6. Deploy the updated frontend through its existing hosting service.
+7. Verify that both deployments are working together.
+
+**Important:** Frontend and backend must both be redeployed when changes affect both applications. Do not create new hosting services for routine updates.
+
+Database credentials and environment variables must be configured securely in the respective hosting services. Never commit `.env` files or secrets to GitHub.
+
+## 13. Expected Outcome
+
+The final application helps college canteen administrators make better food preparation decisions using historical data and machine learning.
+
+It provides:
+
+- Recommended food preparation quantities.
+- Estimated excess and unmet demand.
+- Event-based preparation explanations.
+- Administrator-confirmed final preparation quantities.
+- Actual wastage and unmet demand recording.
+- Date-wise preparation summaries.
+- Separate kilogram and pieces calculations.
+
+The system aims to reduce food wastage, avoid food shortages and improve daily canteen food preparation planning.
+
+## GitHub Repository
+
+[ Canteen Food Preparation Prediction System ](https://github.com/Vishritha07/Canteen-food-prediction)

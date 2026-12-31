@@ -1,463 +1,402 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-import "./mobileNav.css";
-import {
-  calculatePlanOutcome,
-  calculateQuantityOutcome,
-  summarizePredictionTotals,
-} from "./quantityAnalysis.js";
+
 const API = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
-const PAGES = [
-  "Overview",
-  "Predictions",
-];
-const PAGE_ICONS = ["⌂", "✳", "▤", "◷", "▥"];
-const ATTENDANCE_DISPLAY = [
-  {
-    key: "Engineering_Attendance",
-    label: "Estimated Engineering Attendance",
-    unit: "people",
-  },
-  {
-    key: "Engineering_Canteen_Visits",
-    label: "Estimated Engineering Canteen Visits",
-    unit: "visits",
-  },
-  {
-    key: "Degree_Student_Visits",
-    label: "Estimated Degree Student Visits",
-    unit: "visits",
-  },
-  {
-    key: "PU_Student_Visits",
-    label: "Estimated PU Student Visits",
-    unit: "visits",
-  },
-  {
-    key: "Diploma_Student_Visits",
-    label: "Estimated Diploma Student Visits",
-    unit: "visits",
-  },
-];
-const emptyForm = {
-  date: new Date().toISOString().slice(0, 10),
-  meal_type: "Lunch",
-  food_item: "",
-  planned_quantity: "",
-  event_type: "Normal",
-  exam_type: "None",
+
+const localToday = () => {
+  const date = new Date();
+  const offset = date.getTimezoneOffset();
+  return new Date(date.getTime() - offset * 60000).toISOString().slice(0, 10);
 };
-const n = (v) => Number(v || 0);
-const isValidQuantity = (value, unit) => {
-  const parsed = Number(value);
-  return (
-    value !== "" &&
-    Number.isFinite(parsed) &&
-    parsed >= 0 &&
-    (unit !== "pieces" || Number.isInteger(parsed))
-  );
+
+const fmt = (value) =>
+  Number(value || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2,
+  });
+
+const EXPLANATIONS = {
+  Sports: {
+    excess:
+      "Sports days usually mean more food is needed. But preparing more than customers actually need can leave extra food on the counter. A smaller preparation closer to the recommended quantity can help reduce wastage.",
+    unmet:
+      "Food demand is usually higher during sports events. Preparing more helps ensure that everyone gets enough food. The recommended quantity can help avoid running out.",
+  },
+  Cultural: {
+    excess:
+      "On college days, food sales are generally higher. Still, preparing more than necessary can result in leftovers. Following the recommended quantity can help prevent unnecessary food waste.",
+    unmet:
+      "College day celebrations usually increase the need for food in the canteen. If preparation is too limited, some customers may not get what they want. Consider preparing the recommended quantity.",
+  },
+  "College Day": {
+    excess:
+      "On college days, food sales are generally higher. Still, preparing more than necessary can result in leftovers. Following the recommended quantity can help prevent unnecessary food waste.",
+    unmet:
+      "College day celebrations usually increase the need for food in the canteen. If preparation is too limited, some customers may not get what they want. Consider preparing the recommended quantity.",
+  },
+  Exam: {
+    excess:
+      "During exams, many students spend less time at the canteen. Preparing the usual larger quantities can leave food unused. Preparing closer to the recommended quantity can help reduce waste.",
+    unmet:
+      "Even though canteen visits are generally lower during exams, this food may still be in demand. Make sure enough is prepared by following the recommended quantity.",
+  },
+  Normal: {
+    excess:
+      "Food sales can go up or down on a normal day. Preparing more than customers need may leave extra food at the end of the meal. Consider the recommended quantity to avoid unnecessary leftovers.",
+    unmet:
+      "Demand on a normal day is not always the same. If too little is prepared, customers may miss out on this food. Preparing the recommended quantity can help meet their needs.",
+  },
 };
-const fmt = (v) =>
-  Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+
+function getPredictionExplanation(
+  eventType,
+  plannedQuantity,
+  predictedQuantity,
+  unit,
+) {
+  if (plannedQuantity === predictedQuantity) {
+    return `Your planned quantity of ${fmt(plannedQuantity)} ${unit} matches the recommended preparation.`;
+  }
+
+  const normalizedEventType =
+    eventType === "Cultural" ? "Cultural" : eventType;
+  const eventExplanations =
+    EXPLANATIONS[normalizedEventType] || EXPLANATIONS.Normal;
+
+  return plannedQuantity > predictedQuantity
+    ? eventExplanations.excess
+    : eventExplanations.unmet;
+}
+
 async function api(path, options = {}) {
-  const res = await fetch(`${API}${path}`, {
+  const response = await fetch(`${API}${path}`, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || data.message || "Request failed");
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.detail || data.message || "Request failed");
+  }
   return data;
 }
+
 function App() {
-  const [page, setPage] = useState("Overview"),
-    [options, setOptions] = useState(null),
-    [foods, setFoods] = useState([]),
-    [predictions, setPredictions] = useState([]),
-    [daily, setDaily] = useState([]),
-    [records, setRecords] = useState([]),
-    [error, setError] = useState(""),
-    [busy, setBusy] = useState(false),
-    [search, setSearch] = useState(""),
-    [selected, setSelected] = useState(null),
-    [success, setSuccess] = useState(""),
-    [prediction, setPrediction] = useState(null),
-    [savedPrediction, setSavedPrediction] = useState(null);
-  const [form, setForm] = useState(emptyForm),
-    [finalQty, setFinalQty] = useState(""),
-    [actualPreparation, setActualPreparation] = useState(""),
-    [savedOutcome, setSavedOutcome] = useState(null),
-    [dailyForm, setDailyForm] = useState({
-      prepared_quantity: "",
-      sold_quantity: "",
-      wasted_quantity: "",
-    });
-  const [foodModal, setFoodModal] = useState(false),
-    [foodEditing, setFoodEditing] = useState(false),
-    [foodForm, setFoodForm] = useState({
-      name: "",
-      meal_period: "Breakfast",
-      category: "Go-to-order",
-      unit: "kg",
-    });
-  const [from, setFrom] = useState(""),
-    [to, setTo] = useState(""),
-    [mealFilter, setMealFilter] = useState("All"),
-    [foodFilter, setFoodFilter] = useState("All");
-  const refresh = async () => {
-    try {
-      const [o, f, p, d, r] = await Promise.all([
-        api("/api/options"),
-        api("/api/food-items"),
-        api("/api/predictions"),
-        api("/api/daily-records"),
-        api("/api/records"),
-      ]);
-      setOptions(o);
-      setFoods(f);
-      setPredictions(p);
-      setDaily(d);
-      setRecords(r);
-      setError("");
-    } catch (e) {
-      setError(`${e.message}. Start the FastAPI backend and refresh.`);
-    }
-  };
-  useEffect(() => {
-    let cancelled = false;
-    const loadInitialData = async () => {
-      try {
-        const [o, f, p, d, r] = await Promise.all([
-          api("/api/options"),
-          api("/api/food-items"),
-          api("/api/predictions"),
-          api("/api/daily-records"),
-          api("/api/records"),
-        ]);
-        if (cancelled) return;
-        setOptions(o);
-        setFoods(f);
-        setPredictions(p);
-        setDaily(d);
-        setRecords(r);
-        setError("");
-      } catch (e) {
-        if (cancelled) return;
-        setError(`${e.message}. Start the FastAPI backend and refresh.`);
-      }
-    };
-    loadInitialData();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const [page, setPage] = useState("Overview");
+  const [options, setOptions] = useState(null);
+  const [foods, setFoods] = useState([]);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const [overviewDate, setOverviewDate] = useState(localToday());
+  const [overview, setOverview] = useState({
+    totals: {
+      kg: { prepared: 0, estimated_excess: 0, unmet_demand: 0 },
+      pieces: { prepared: 0, estimated_excess: 0, unmet_demand: 0 },
+    },
+    table: [],
+  });
+
+  const [form, setForm] = useState({
+    date: localToday(),
+    meal_period: "Lunch",
+    food_item: "",
+    planned_quantity: "",
+    event_type: "Normal",
+    exam_type: "None",
+  });
+  const [eventDetails, setEventDetails] = useState({
+    exists: false,
+    event_type: "Normal",
+    exam_type: "None",
+  });
+  const [eventEditing, setEventEditing] = useState(false);
+  const [prediction, setPrediction] = useState(null);
+  const [finalQuantity, setFinalQuantity] = useState("");
+  const [savedPredictionId, setSavedPredictionId] = useState(null);
+  const [savedRecords, setSavedRecords] = useState([]);
+  const [drafts, setDrafts] = useState({});
+
   const mealFoods = useMemo(
     () =>
       foods.filter(
-        (x) =>
-          x.active && x.meal_period === form.meal_type && x.model_supported,
+        (item) =>
+          item.active &&
+          item.meal_period === form.meal_period &&
+          item.model_supported,
       ),
-    [foods, form.meal_type],
+    [foods, form.meal_period],
   );
-  const selectedFood = foods.find(
-    (x) => x.name === form.food_item && x.meal_period === form.meal_type,
-  );
-  const filteredRecords = useMemo(
-    () =>
-      records.filter(
-        (r) =>
-          (mealFilter === "All" || r.meal_period === mealFilter) &&
-          (foodFilter === "All" || r.food_item === foodFilter) &&
-          (!from || r.date >= from) &&
-          (!to || r.date <= to),
-      ),
-    [records, mealFilter, foodFilter, from, to],
-  );
-  const legacyOnlyActuals = daily.filter(
-    (entry) =>
-      !records.some((record) => record.daily_record_id === entry.id),
-  );
-  const actuals = [...records, ...legacyOnlyActuals].filter(
-    (x) =>
-      x.prepared_quantity != null &&
-      (!from || x.date >= from) &&
-      (!to || x.date <= to),
-  );
-  const total = (key) => actuals.reduce((s, x) => s + n(x[key]), 0);
-  const overviewTotals = useMemo(
-    () => summarizePredictionTotals(predictions),
-    [predictions],
-  );
-  const wastePct = total("prepared_quantity")
-    ? (100 * total("wasted_quantity")) / total("prepared_quantity")
-    : 0;
-  const go = (p) => {
-    setPage(p);
-    setSuccess("");
-    setError("");
-  };
-  const updateForm = (k, v) => {
-    setForm((s) => ({
-      ...s,
-      [k]: v,
-      ...(k === "meal_type" ? { food_item: "" } : {}),
-      ...(k === "event_type" && v !== "Exam" ? { exam_type: "None" } : {}),
-    }));
-    setPrediction(null);
-    setSavedPrediction(null);
-    setSavedOutcome(null);
-    setActualPreparation("");
-  };
-  const actualPreparationNumber =
-    actualPreparation.trim() === "" ? null : Number(actualPreparation);
-  const planOutcome = prediction
-    ? calculatePlanOutcome(
-        Number(form.planned_quantity),
-        Number(prediction.predicted_quantity),
-      )
-    : null;
-  const recommendationExplanation = (() => {
-    const explanations = [];
-    if (
-      form.event_type === "Exam" ||
-      (form.exam_type && form.exam_type !== "None")
-    ) {
-      explanations.push(
-        "Since it is an exam day, the recommended preparation quantity may be lower because fewer students are expected to visit the canteen.",
-      );
-    }
-    if (form.event_type === "Sports") {
-      explanations.push(
-        "Since it is Sports Day, the recommended preparation quantity may be higher due to increased canteen visits.",
-      );
-    }
-    if (form.event_type === "Cultural") {
-      explanations.push(
-        "Since it is a cultural event, the recommended preparation quantity may be higher due to increased canteen visits.",
-      );
-    }
-    return explanations.length
-      ? explanations.join(" ")
-      : "The recommended preparation quantity is based on previous canteen records for the selected day, meal and food item.";
-  })();
-  const quantityOutcome = useMemo(() => {
-    if (
-      !prediction ||
-      actualPreparationNumber === null ||
-      !Number.isFinite(actualPreparationNumber) ||
-      (prediction.measurement_unit === "pieces" &&
-        !Number.isInteger(actualPreparationNumber))
-    ) {
-      return null;
-    }
 
+  const selectedFood = foods.find(
+    (item) =>
+      item.name === form.food_item &&
+      item.meal_period === form.meal_period,
+  );
+
+  const loadOverview = async (date) => {
     try {
-      return calculateQuantityOutcome(
-        Number(prediction.predicted_quantity),
-        actualPreparationNumber,
-      );
-    } catch {
-      return null;
+      const data = await api(`/api/overview?date=${date}`);
+      setOverview(data);
+      setError("");
+    } catch (err) {
+      setError(err.message);
     }
-  }, [prediction, actualPreparationNumber]);
-  const runPrediction = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    setError("");
-    setPrediction(null);
-    setSavedPrediction(null);
-    setSavedOutcome(null);
-    setActualPreparation("");
+  };
+
+  const loadPredictions = async (date) => {
     try {
-      const data = await api("/api/predict", {
-        method: "POST",
+      const records = await api(`/api/predictions?date=${date}`);
+      setSavedRecords(records);
+      setDrafts((current) => {
+        const next = {};
+        records.forEach((record) => {
+          next[record.id] = current[record.id] || {
+            final_quantity:
+              record.final_quantity == null
+                ? ""
+                : String(record.final_quantity),
+            outcome:
+              record.actual_wastage != null
+                ? "Wastage"
+                : record.actual_unmet_demand != null
+                  ? "Demand"
+                  : "None",
+            amount:
+              record.actual_wastage != null
+                ? String(record.actual_wastage)
+                : record.actual_unmet_demand != null
+                  ? String(record.actual_unmet_demand)
+                  : "",
+          };
+        });
+        return next;
+      });
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const loadDateDetails = async (date) => {
+    try {
+      const event = await api(`/api/daily-events/${date}`);
+      setEventDetails(event);
+      setForm((current) => ({
+        ...current,
+        event_type: event.event_type,
+        exam_type: event.exam_type,
+      }));
+      setEventEditing(!event.exists);
+      await loadPredictions(date);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() => {
+    Promise.all([api("/api/options"), api("/api/food-items")])
+      .then(([optionData, foodData]) => {
+        setOptions(optionData);
+        setFoods(foodData);
+      })
+      .catch((err) => setError(err.message));
+  }, []);
+
+  useEffect(() => {
+    loadOverview(overviewDate);
+  }, [overviewDate]);
+
+  useEffect(() => {
+    loadDateDetails(form.date);
+  }, [form.date]);
+
+  const updateForm = (key, value) =>
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+      ...(key === "meal_period" ? { food_item: "" } : {}),
+    }));
+
+  const submitEventDetails = async () => {
+    if (form.event_type === "Exam" && (!form.exam_type || form.exam_type === "None")) {
+      setError("Select an exam type.");
+      return;
+    }
+    try {
+      setBusy(true);
+      const saved = await api(`/api/daily-events/${form.date}`, {
+        method: "PUT",
         body: JSON.stringify({
-          date: form.date,
-          meal_type: form.meal_type,
-          food_item: form.food_item,
-          product_type: selectedFood.category,
           event_type: form.event_type,
           exam_type: form.event_type === "Exam" ? form.exam_type : "None",
         }),
       });
-      setPrediction(data);
-      setFinalQty(String(data.predicted_quantity));
+      setEventDetails({ ...saved, exists: true });
+      setEventEditing(false);
+      setSuccess("Event details saved.");
+      setError("");
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
     }
   };
-  const confirmPrediction = async () => {
-    if (
-      !prediction ||
-      !isValidQuantity(form.planned_quantity, prediction.measurement_unit) ||
-      !isValidQuantity(finalQty, prediction.measurement_unit)
-    ) {
-      setError(
-        prediction?.measurement_unit === "pieces"
-          ? "Planned and final piece quantities must be whole numbers."
-          : "Planned and final quantities must be valid non-negative numbers.",
-      );
-      return;
-    }
 
+  const runPrediction = async (event) => {
+    event.preventDefault();
     setBusy(true);
+    setError("");
+    setSuccess("");
+    setPrediction(null);
+    setFinalQuantity("");
+    setSavedPredictionId(null);
+
     try {
-      const data = await api("/api/predictions", {
+      const savedEvent = await api(`/api/daily-events/${form.date}`);
+      const modelEvent = savedEvent.event_type === "Normal"
+        ? "None"
+        : savedEvent.event_type;
+      if (!savedEvent.exists) {
+        throw new Error("Submit Event Details for this date before creating a prediction.");
+      }
+
+      const result = await api("/api/predict", {
         method: "POST",
         body: JSON.stringify({
           date: form.date,
-          meal_period: form.meal_type,
+          meal_type: form.meal_period,
           food_item: form.food_item,
-          unit: prediction.measurement_unit,
-          planned_quantity: n(form.planned_quantity),
-          predicted_quantity: n(prediction.predicted_quantity),
-          final_quantity: n(finalQty),
-          event_type: form.event_type,
-          exam_type: form.exam_type,
+          product_type: selectedFood.category,
+          event_type: modelEvent,
+          exam_type: savedEvent.event_type === "Exam" ? savedEvent.exam_type : "None",
         }),
       });
-      setSavedPrediction(data);
-      setSavedOutcome(null);
-      setSuccess("Prediction confirmed and saved.");
-      await refresh();
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  const saveActualOutcome = async () => {
-    if (!savedPrediction || !quantityOutcome) return;
 
-    setBusy(true);
-    setError("");
-    try {
-      await api("/api/daily-records", {
+      const saved = await api("/api/predictions", {
         method: "POST",
         body: JSON.stringify({
-          date: savedPrediction.date,
-          event_type: savedPrediction.event_type,
-          exam_type: savedPrediction.exam_type,
-          entries: [
-            {
-              prediction_id: savedPrediction.id,
-              food_item: savedPrediction.food_item,
-              quantity_available: quantityOutcome.actual_preparation,
-            },
-          ],
+          date: form.date,
+          meal_period: form.meal_period,
+          food_item: form.food_item,
+          unit: result.measurement_unit,
+          planned_quantity: Number(form.planned_quantity),
+          predicted_quantity: result.predicted_quantity,
+          event_type: savedEvent.event_type,
+          exam_type: savedEvent.event_type === "Exam" ? savedEvent.exam_type : "None",
         }),
       });
 
-      const dailyRecord = await api(
-        `/api/daily-records?date=${encodeURIComponent(savedPrediction.date)}`,
-      );
-      const persistedOutcome = dailyRecord.entries.find(
-        (entry) => entry.name === savedPrediction.food_item,
-      );
-      if (
-        !persistedOutcome?.recorded ||
-        persistedOutcome.actual_preparation !==
-          quantityOutcome.actual_preparation
-      ) {
-        throw new Error("Saved actual preparation could not be verified.");
-      }
-
-      setSavedOutcome(persistedOutcome);
-      setSuccess("Actual preparation and outcome saved and verified.");
-      await refresh();
-    } catch (e) {
-      setError(e.message);
+      setPrediction(result);
+      setFinalQuantity(String(saved.final_quantity == null ? "" : saved.final_quantity));
+      setSavedPredictionId(saved.id);
+      setSuccess("Prediction generated and saved. Confirm the final preparation quantity.");
+      await loadPredictions(form.date);
+      await loadOverview(form.date);
+      setDrafts((current) => ({
+        ...current,
+        [saved.id]: {
+          final_quantity: "",
+          outcome: "None",
+          amount: "",
+        },
+      }));
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy(false);
     }
   };
-  const saveDaily = async (e) => {
-    e.preventDefault();
-    if (
-      n(dailyForm.sold_quantity) + n(dailyForm.wasted_quantity) >
-      n(dailyForm.prepared_quantity)
-    ) {
-      setError("Sold plus wasted cannot exceed the prepared quantity.");
+
+  const updateDraft = (recordId, key, value) => {
+    setDrafts((current) => ({
+      ...current,
+      [recordId]: {
+        final_quantity: "",
+        outcome: "None",
+        amount: "",
+        ...(current[recordId] || {}),
+        [key]: value,
+      },
+    }));
+  };
+
+  const confirmFinal = async (recordId) => {
+    const draft = drafts[recordId];
+    if (draft?.final_quantity === "" || draft?.final_quantity == null) {
+      setError("Enter a final preparation quantity before confirming.");
+      return;
+    }
+
+    try {
+      await api(`/api/predictions/${recordId}/confirm`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          final_quantity: Number(draft.final_quantity),
+        }),
+      });
+      setSuccess("Final preparation quantity confirmed.");
+      await loadPredictions(form.date);
+      await loadOverview(form.date);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const confirmCardFinal = async () => {
+    if (savedPredictionId == null || finalQuantity === "" || finalQuantity == null) {
+      setError("Enter a final preparation quantity before confirming.");
       return;
     }
     try {
-      await api("/api/daily-records", {
-        method: "POST",
+      await api(`/api/predictions/${savedPredictionId}/confirm`, {
+        method: "PATCH",
+        body: JSON.stringify({ final_quantity: Number(finalQuantity) }),
+      });
+      setSuccess("Final preparation quantity confirmed.");
+      await loadPredictions(form.date);
+      await loadOverview(form.date);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const saveOutcome = async (recordId) => {
+    const draft = drafts[recordId];
+    const outcome = draft?.outcome || "None";
+    let actualWastage = null;
+    let actualDemand = null;
+
+    if (outcome !== "None") {
+      if (draft?.amount === "" || draft?.amount == null) {
+        setError(`Enter the actual ${outcome === "Wastage" ? "wastage" : "unmet demand"} quantity.`);
+        return;
+      }
+      if (outcome === "Wastage") actualWastage = Number(draft.amount);
+      if (outcome === "Demand") actualDemand = Number(draft.amount);
+    }
+
+    try {
+      await api(`/api/predictions/${recordId}/outcome`, {
+        method: "PATCH",
         body: JSON.stringify({
-          prediction_id: savedPrediction?.id || selected?.id || null,
-          date: savedPrediction?.date || selected?.date,
-          meal_period: savedPrediction?.meal_period || selected?.meal_period,
-          food_item: savedPrediction?.food_item || selected?.food_item,
-          unit: savedPrediction?.unit || selected?.unit,
-          prepared_quantity: n(dailyForm.prepared_quantity),
-          sold_quantity: n(dailyForm.sold_quantity),
-          wasted_quantity: n(dailyForm.wasted_quantity),
+          actual_wastage: actualWastage,
+          actual_unmet_demand: actualDemand,
         }),
       });
-      setSuccess("Daily record saved.");
-      setDailyForm({
-        prepared_quantity: "",
-        sold_quantity: "",
-        wasted_quantity: "",
-      });
-      await refresh();
-    } catch (e) {
-      setError(e.message);
+      setSuccess(outcome === "None" ? "Outcome cleared." : "Actual outcome saved.");
+      await loadPredictions(form.date);
+      await loadOverview(form.date);
+    } catch (err) {
+      setError(err.message);
     }
   };
-  const saveFood = async (e) => {
-    e.preventDefault();
-    try {
-      await api("/api/food-items", {
-        method: "POST",
-        body: JSON.stringify(foodForm),
-      });
-      setFoodModal(false);
-      setFoodEditing(false);
-      setFoodForm({
-        name: "",
-        meal_period: "Breakfast",
-        category: "Go-to-order",
-        unit: "kg",
-      });
-      await refresh();
-      setSuccess(
-        "Food item saved. New food items are not ML-predictable until the model is retrained.",
-      );
-    } catch (e) {
-      setError(e.message);
-    }
+
+  const go = (nextPage) => {
+    setPage(nextPage);
+    setError("");
+    setSuccess("");
   };
-  const deactivate = async (name) => {
-    if (!confirm(`Deactivate ${name}?`)) return;
-    try {
-      await api(`/api/food-items/${encodeURIComponent(name)}`, {
-        method: "PATCH",
-      });
-      await refresh();
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-  const mealOptions = options?.meal_types || ["Breakfast", "Lunch", "Snacks"];
-  const chartBars = (items, key) => {
-    const max = Math.max(1, ...items.map((x) => n(x[key])));
-    return (
-      <div className="bars">
-        {items.map((x, i) => (
-          <div className="bar-row" key={`${x.label}-${i}`}>
-            <span>{x.label}</span>
-            <div>
-              <i style={{ width: `${(100 * n(x[key])) / max}%` }} />
-            </div>
-            <b>{fmt(x[key])}</b>
-          </div>
-        ))}
-      </div>
-    );
-  };
-  const title = page === "Predictions" ? "Create Prediction" : page;
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -470,14 +409,14 @@ function App() {
         </div>
         <p className="side-label">WORKSPACE</p>
         <nav>
-          {PAGES.map((p, i) => (
+          {["Overview", "Predictions"].map((item, index) => (
             <button
-              key={p}
-              className={page === p ? "nav-item active" : "nav-item"}
-              onClick={() => go(p)}
+              key={item}
+              className={page === item ? "nav-item active" : "nav-item"}
+              onClick={() => go(item)}
             >
-              <span>{PAGE_ICONS[i]}</span>
-              {p}
+              <span>{["⌂", "✳"][index]}</span>
+              {item}
             </button>
           ))}
         </nav>
@@ -485,15 +424,13 @@ function App() {
           <span className="status-dot" /> Canteen admin workspace
         </div>
       </aside>
+
       <main className="main-area">
         <header className="topbar">
-          <div>
-            Workspace <span>/</span> {title}
-          </div>
-          <div className="admin-chip">
-            <b>A</b> Administrator
-          </div>
+          <div>Workspace <span>/</span> {page}</div>
+          <div className="admin-chip"><b>A</b> Administrator</div>
         </header>
+
         <div className="page-content">
           {error && (
             <div className="alert error">
@@ -507,113 +444,95 @@ function App() {
               <button onClick={() => setSuccess("")}>×</button>
             </div>
           )}
+
           {page === "Overview" && (
             <>
-              <div className="welcome-row">
-                <div>
-                  <p className="eyebrow">CANTEEN OPERATIONS</p>
-                  <h1>Overview Dashboard</h1>
-                  <p className="subheading">
-                    Plan preparation, record actual outcomes and understand food
-                    waste.
-                  </p>
-                </div>
-                <button
-                  className="primary-button"
-                  onClick={() => {
-                    setForm(emptyForm);
-                    setPrediction(null);
-                    setSavedPrediction(null);
-                    go("Predictions");
-                  }}
-                >
-                  ＋ Create Prediction
-                </button>
+              <PageHead
+                eyebrow="CANTEEN OPERATIONS"
+                title="Overview Dashboard"
+                desc="Date-filtered preparation and prediction accuracy."
+              />
+              <div className="panel">
+                <Field label="Overview Date">
+                  <input
+                    type="date"
+                    value={overviewDate}
+                    onChange={(event) => setOverviewDate(event.target.value)}
+                  />
+                </Field>
               </div>
-              <div className="metric-grid">
-                <Metric
-                  label="Total Prepared (kg)"
-                  value={fmt(overviewTotals.kg.prepared)}
-                  unit="kg"
-                  icon="▣"
-                />
-                <Metric
-                  label="Total Prepared (pieces)"
-                  value={fmt(overviewTotals.pieces.prepared)}
-                  unit="pieces"
-                  icon="▣"
-                />
-                <Metric
-                  label="Total Estimated Excess / Wastage (kg)"
-                  value={fmt(overviewTotals.kg.estimated_excess)}
-                  unit="kg · estimate, not measured waste"
-                  icon="♧"
-                />
-                <Metric
-                  label="Total Estimated Excess / Wastage (pieces)"
-                  value={fmt(overviewTotals.pieces.estimated_excess)}
-                  unit="pieces · estimate, not measured waste"
-                  icon="♧"
-                />
-                <Metric
-                  label="Total Unmet Demand (kg)"
-                  value={fmt(overviewTotals.kg.unmet_demand)}
-                  unit="kg"
-                />
-                <Metric
-                  label="Total Unmet Demand (pieces)"
-                  value={fmt(overviewTotals.pieces.unmet_demand)}
-                  unit="pieces"
-                />
-              </div>
-              <p className="footnote">
-                Prepared totals use each latest administrator-confirmed
-                quantity. Estimated excess and demand compare the initial plan
-                with the ML recommendation.
-              </p>
+
               <div className="section-heading">
                 <div>
-                  <p className="eyebrow">QUICK ACTIONS</p>
-                  <h2>Manage canteen operations</h2>
+                  <p className="eyebrow">SELECTED DATE · {overviewDate}</p>
+                  <h2>Daily summary</h2>
                 </div>
               </div>
-              <div className="quick-grid">
-                {[
-                  [
-                    "Predictions",
-                    "Create a demand-based preparation recommendation.",
-                    "✳",
-                  ],
-                ].map(([p, d, ic]) => (
-                  <button className="quick-card" key={p} onClick={() => go(p)}>
-                    <span>{ic}</span>
-                    <b>{p}</b>
-                    <small>{d}</small>
-                    <em>Open page →</em>
-                  </button>
-                ))}
+
+              <div className="metric-grid">
+                <Metric label="Total Prepared" value={fmt(overview.totals.kg.prepared)} unit="kg" icon="▣" />
+                <Metric label="Total Prepared" value={fmt(overview.totals.pieces.prepared)} unit="pieces" icon="▣" />
+                <Metric label="Total Estimated Excess / Wastage" value={fmt(overview.totals.kg.estimated_excess)} unit="kg" icon="♧" />
+                <Metric label="Total Estimated Excess / Wastage" value={fmt(overview.totals.pieces.estimated_excess)} unit="pieces" icon="♧" />
               </div>
-              <p className="footnote">
-                Dashboard totals use saved end-of-day records only. Empty
-                records are shown as zero; no sample statistics are inserted.
-              </p>
+              <div className="metric-grid">
+                <Metric label="Total Unmet Demand" value={fmt(overview.totals.kg.unmet_demand)} unit="kg" icon="↗" />
+                <Metric label="Total Unmet Demand" value={fmt(overview.totals.pieces.unmet_demand)} unit="pieces" icon="↗" />
+              </div>
+
+              <section className="panel">
+                <h2>Food-wise Prediction Accuracy</h2>
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Food Item</th>
+                        <th>Unit</th>
+                        <th>Predicted</th>
+                        <th>Actual Prepared</th>
+                        <th>Actual Wastage</th>
+                        <th>Actual Demand</th>
+                        <th>Prediction Accuracy</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {overview.table.map((row) => (
+                        <tr key={row.id}>
+                          <td><b>{row.food_item}</b></td>
+                          <td>{row.unit}</td>
+                          <td>{fmt(row.predicted)}</td>
+                          <td>{row.actual_prepared == null ? "—" : fmt(row.actual_prepared)}</td>
+                          <td>{row.actual_wastage == null ? "—" : fmt(row.actual_wastage)}</td>
+                          <td>{row.actual_demand == null ? "—" : fmt(row.actual_demand)}</td>
+                          <td>{row.prediction_accuracy}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {overview.table.length === 0 && (
+                    <p className="empty">No predictions saved for this date.</p>
+                  )}
+                </div>
+              </section>
             </>
           )}
+
           {page === "Predictions" && (
             <>
               <PageHead
                 eyebrow="MORNING PLANNING"
                 title="Create Prediction"
-                desc="Compare the initial plan with the trained model recommendation. The administrator makes the final decision."
+                desc="Generate a recommendation, confirm final preparation, and enter the actual outcome."
               />
-              <form className="panel" onSubmit={runPrediction}>
+
+              <section className="panel">
                 <div className="form-grid">
                   <Field label="Date">
                     <input
                       type="date"
                       required
                       value={form.date}
-                      onChange={(e) => updateForm("date", e.target.value)}
+                      onChange={(event) => updateForm("date", event.target.value)}
                     />
                   </Field>
                   <Field label="Weekday">
@@ -621,20 +540,83 @@ function App() {
                       readOnly
                       value={
                         form.date
-                          ? new Date(
-                              `${form.date}T00:00:00`,
-                            ).toLocaleDateString("en-IN", { weekday: "long" })
-                          : "Auto-calculated"
+                          ? new Date(`${form.date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "long" })
+                          : ""
                       }
                     />
                   </Field>
+                  {eventEditing ? (
+                    <>
+                      <Field label="Event Type">
+                        <select
+                          value={form.event_type}
+                          onChange={(event) =>
+                            updateForm(
+                              "event_type",
+                              event.target.value,
+                            )
+                          }
+                        >
+                          {["Normal", "Sports", "Cultural", "Exam"].map((item) => (
+                            <option key={item}>{item}</option>
+                          ))}
+                        </select>
+                      </Field>
+                      {form.event_type === "Exam" && (
+                        <Field label="Exam Type">
+                          <select
+                            value={form.exam_type}
+                            onChange={(event) => updateForm("exam_type", event.target.value)}
+                          >
+                            {(options?.exam_types || ["IA", "SEE"]).map((item) => (
+                              <option key={item}>{item}</option>
+                            ))}
+                          </select>
+                        </Field>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <Field label="Event Type">
+                        <input readOnly value={eventDetails.event_type} />
+                      </Field>
+                      {eventDetails.event_type === "Exam" && (
+                        <Field label="Exam Type">
+                          <input readOnly value={eventDetails.exam_type} />
+                        </Field>
+                      )}
+                    </>
+                  )}
+                </div>
+                {eventEditing ? (
+                  <button
+                    type="button"
+                    className="primary-button"
+                    disabled={busy}
+                    onClick={submitEventDetails}
+                  >
+                    {busy ? "Saving…" : "Submit Event Details"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => setEventEditing(true)}
+                  >
+                    Edit Event Details
+                  </button>
+                )}
+              </section>
+
+              <form className="panel" onSubmit={runPrediction}>
+                <div className="form-grid">
                   <Field label="Meal Period">
                     <select
-                      value={form.meal_type}
-                      onChange={(e) => updateForm("meal_type", e.target.value)}
+                      value={form.meal_period}
+                      onChange={(event) => updateForm("meal_period", event.target.value)}
                     >
-                      {mealOptions.map((x) => (
-                        <option key={x}>{x}</option>
+                      {(options?.meal_types || ["Breakfast", "Lunch", "Snacks"]).map((item) => (
+                        <option key={item}>{item}</option>
                       ))}
                     </select>
                   </Field>
@@ -642,11 +624,11 @@ function App() {
                     <select
                       required
                       value={form.food_item}
-                      onChange={(e) => updateForm("food_item", e.target.value)}
+                      onChange={(event) => updateForm("food_item", event.target.value)}
                     >
                       <option value="">Select a food item</option>
-                      {mealFoods.map((x) => (
-                        <option key={x.name}>{x.name}</option>
+                      {mealFoods.map((item) => (
+                        <option key={item.name}>{item.name}</option>
                       ))}
                     </select>
                   </Field>
@@ -657,62 +639,28 @@ function App() {
                       step={selectedFood?.unit === "pieces" ? "1" : "0.01"}
                       required
                       value={form.planned_quantity}
-                      onChange={(e) =>
-                        updateForm("planned_quantity", e.target.value)
+                      onChange={(event) =>
+                        updateForm("planned_quantity", event.target.value)
                       }
                       placeholder="Enter planned quantity"
                     />
                   </Field>
                   <Field label="Measurement Unit">
-                    <input
-                      readOnly
-                      value={selectedFood?.unit || "Auto-filled"}
-                    />
+                    <input readOnly value={selectedFood?.unit || "Auto-filled"} />
                   </Field>
-                  <Field label="Event Type">
-                    <select
-                      value={form.event_type}
-                      onChange={(e) => updateForm("event_type", e.target.value)}
-                    >
-                      {(
-                        options?.event_types || [
-                          "None",
-                          "Exam",
-                          "Sports",
-                          "Cultural",
-                        ]
-                      ).map((x) => (
-                        <option key={x} value={x}>
-                          {x === "None" ? "Normal Day" : x}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
-                  {form.event_type === "Exam" && (
-                    <Field label="Exam Type">
-                      <select
-                        value={form.exam_type}
-                        onChange={(e) =>
-                          updateForm("exam_type", e.target.value)
-                        }
-                      >
-                        {(options?.exam_types || ["None", "IA", "SEE"]).map(
-                          (x) => (
-                            <option key={x}>{x}</option>
-                          ),
-                        )}
-                      </select>
-                    </Field>
-                  )}
                 </div>
-                
                 <button
                   className="primary-button"
-                  disabled={busy || !form.food_item || !form.planned_quantity}
+                  disabled={
+                    busy ||
+                    !form.food_item ||
+                    !form.planned_quantity
+                  }
                 >
                   {busy ? "Generating…" : "Create Prediction →"}
                 </button>
               </form>
+
               {prediction && (
                 <div className="panel result-panel">
                   <p className="eyebrow">FOOD ITEM</p>
@@ -720,22 +668,20 @@ function App() {
                   <div className="compare-grid">
                     <Metric
                       label={
-                        planOutcome.estimated_excess > 0
+                        Number(form.planned_quantity) > Number(prediction.predicted_quantity)
                           ? "Waste Prediction"
-                          : planOutcome.unmet_demand > 0
+                          : Number(form.planned_quantity) < Number(prediction.predicted_quantity)
                             ? "Demand Prediction"
                             : "No Estimated Excess or Unmet Demand"
                       }
                       value={fmt(
-                        Math.max(
-                          planOutcome.estimated_excess,
-                          planOutcome.unmet_demand,
+                        Math.abs(
+                          Number(form.planned_quantity) -
+                          Number(prediction.predicted_quantity),
                         ),
                       )}
                       unit={prediction.measurement_unit}
                     />
-                    
-                    
                     <Metric
                       label="ML Suggested Preparation"
                       value={fmt(prediction.predicted_quantity)}
@@ -747,559 +693,114 @@ function App() {
                       type="number"
                       min="0"
                       step={prediction.measurement_unit === "pieces" ? "1" : "0.01"}
-                      value={finalQty}
-                      onChange={(e) => setFinalQty(e.target.value)}
+                      value={finalQuantity}
+                      onChange={(event) => setFinalQuantity(event.target.value)}
                     />
                   </Field>
                   <div className="explanation">
-                  <b>Why this much preparation?</b>
-                  <p>{recommendationExplanation}</p>
-                </div>
+                    <b>Why this much preparation?</b>
+                    <p>
+                      {getPredictionExplanation(
+                        eventDetails.event_type,
+                        Number(form.planned_quantity),
+                        Number(prediction.predicted_quantity),
+                        prediction.measurement_unit,
+                      )}
+                    </p>
+                  </div>
                   <button
+                    type="button"
                     className="primary-button"
                     disabled={
-                      busy ||
-                      !isValidQuantity(
-                        form.planned_quantity,
-                        prediction.measurement_unit,
-                      ) ||
-                      !isValidQuantity(finalQty, prediction.measurement_unit)
+                      !finalQuantity ||
+                      savedPredictionId == null
                     }
-                    onClick={confirmPrediction}
+                    onClick={confirmCardFinal}
                   >
                     Confirm & Save
                   </button>
-                 
                 </div>
               )}
-              {savedPrediction && (
-                <div className="panel success-panel">
-                  <b>Prediction saved successfully</b>
-                  <p>Your preparation recommendation has been saved.</p>
-                </div>
-              )}
-            </>
-          )}
-          {page === "Food Items" && (
-            <>
-              <PageHead
-                eyebrow="MENU REFERENCE"
-                title="Food Items"
-                desc="Model-supported menu items and their meal periods, categories and measurement units."
-              />
-              <div className="toolbar">
-                <input
-                  placeholder="Search food items…"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-                <button
-                  className="primary-button"
-                  onClick={() => {
-                    setFoodEditing(false);
-                    setFoodForm({
-                      name: "",
-                      meal_period: "Breakfast",
-                      category: "Go-to-order",
-                      unit: "kg",
-                    });
-                    setFoodModal(true);
-                  }}
-                >
-                  ＋ Add Food Item
-                </button>
-              </div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Food Item</th>
-                      <th>Meal Period</th>
-                      <th>Category</th>
-                      <th>Unit</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {foods
-                      .filter((x) =>
-                        x.name.toLowerCase().includes(search.toLowerCase()),
-                      )
-                      .map((x, i) => (
-                        <tr key={`${x.name}-${x.meal_period}-${i}`}>
-                          <td>
-                            <b>{x.name}</b>
-                          </td>
-                          <td>{x.meal_period}</td>
-                          <td>{x.category}</td>
-                          <td>{x.unit}</td>
-                          <td>
-                            <span className="status">
-                              {x.model_supported
-                                ? "Model supported"
-                                : "Admin entry"}
-                            </span>
-                          </td>
-                          <td>
-                            <button
-                              className="text-button"
-                              onClick={() => {
-                                setFoodEditing(true);
-                                setFoodForm({
-                                  name: x.name,
-                                  meal_period: x.meal_period,
-                                  category: x.category,
-                                  unit: x.unit,
-                                });
-                                setFoodModal(true);
-                              }}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              className="text-button"
-                              onClick={() => deactivate(x.name)}
-                            >
-                              Deactivate
-                            </button>
-                          </td>
+
+              {savedRecords.length > 0 && (
+                <section className="panel">
+                  <h2>Actual Outcomes</h2>
+                  <p className="subheading">
+                    Enter, edit or clear actual wastage or unmet demand after the meal.
+                  </p>
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Food Item</th>
+                          <th>Actual Wastage / Demand</th>
+                          <th>Amount</th>
+                          <th>Action</th>
                         </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="footnote">
-                Only Go-to-order menu items are intended for this workflow.
-                Newly added items are stored as menu records; the existing ML
-                model cannot predict them until it is retrained with those
-                items.
-              </p>
-            </>
-          )}
-          {page === "Daily Records" && (
-            <>
-              <PageHead
-                eyebrow="END-OF-DAY ENTRY"
-                title="Daily Records"
-                desc="Record actual preparation, sales and measured wastage after the meal."
-              />
-              <div className="panel">
-                <div className="record-context">
-                  <b>
-                    {selected?.food_item ||
-                      savedPrediction?.food_item ||
-                      "Select a saved prediction"}
-                  </b>
-                  <span>
-                    {selected?.date ||
-                      savedPrediction?.date ||
-                      "Choose a prediction below"}{" "}
-                    ·{" "}
-                    {selected?.meal_period ||
-                      savedPrediction?.meal_period ||
-                      "—"}
-                  </span>
-                </div>
-                {!selected && !savedPrediction && (
-                  <div className="field">
-                    <label>Saved prediction</label>
-                    <select
-                      onChange={(e) =>
-                        setSelected(
-                          predictions.find(
-                            (x) => String(x.id) === e.target.value,
-                          ) || null,
-                        )
-                      }
-                    >
-                      <option value="">Select prediction</option>
-                      {predictions.map((x) => (
-                        <option key={x.id} value={x.id}>
-                          {x.date} · {x.meal_period} · {x.food_item}
-                        </option>
-                      ))}
-                    </select>
+                      </thead>
+                      <tbody>
+                        {savedRecords.map((record) => {
+                          const draft = drafts[record.id] || {
+                            outcome: "None",
+                            amount: "",
+                          };
+                          return (
+                            <tr key={record.id}>
+                              <td><b>{record.food_item}</b></td>
+                              <td>
+                                <select
+                                  aria-label={`${record.food_item} actual outcome`}
+                                  value={draft.outcome}
+                                  onChange={(event) =>
+                                    updateDraft(record.id, "outcome", event.target.value)
+                                  }
+                                >
+                                  <option value="None">None / Pending</option>
+                                  <option value="Wastage">Actual Wastage</option>
+                                  <option value="Demand">Actual Unmet Demand</option>
+                                </select>
+                              </td>
+                              <td>
+                                {draft.outcome === "None" ? (
+                                  "—"
+                                ) : (
+                                  <input
+                                    aria-label={`${record.food_item} actual outcome amount`}
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value={draft.amount}
+                                    onChange={(event) =>
+                                      updateDraft(record.id, "amount", event.target.value)
+                                    }
+                                  />
+                                )}
+                              </td>
+                              <td>
+                                <button
+                                  type="button"
+                                  className="text-button"
+                                  onClick={() => saveOutcome(record.id)}
+                                >
+                                  Save Outcome
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
-                )}
-                <form onSubmit={saveDaily}>
-                  <div className="form-grid">
-                    {[
-                      ["prepared_quantity", "Actual Quantity Prepared"],
-                      ["sold_quantity", "Quantity Sold"],
-                      ["wasted_quantity", "Quantity Wasted"],
-                    ].map(([k, l]) => (
-                      <Field key={k} label={l}>
-                        <input
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          required
-                          value={dailyForm[k]}
-                          onChange={(e) =>
-                            setDailyForm((s) => ({ ...s, [k]: e.target.value }))
-                          }
-                        />
-                      </Field>
-                    ))}
-                  </div>
-                  <button className="primary-button">Save Daily Record</button>
-                </form>
-              </div>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Food Item</th>
-                      <th>Prepared</th>
-                      <th>Sold</th>
-                      <th>Wasted</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {daily.map((x) => (
-                      <tr key={x.id}>
-                        <td>{x.date}</td>
-                        <td>{x.food_item}</td>
-                        <td>
-                          {fmt(x.prepared_quantity)} {x.unit}
-                        </td>
-                        <td>{fmt(x.sold_quantity)}</td>
-                        <td>{fmt(x.wasted_quantity)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <button
-                className="text-button"
-                onClick={() => go("Historical Records")}
-              >
-                View Historical Records →
-              </button>
-            </>
-          )}
-          {page === "Historical Records" && (
-            <>
-              <PageHead
-                eyebrow="SAVED OPERATIONS"
-                title="Historical Records"
-                desc="Compare morning plans and ML recommendations with actual end-of-day outcomes."
-              />
-              <Filters
-                meals={mealOptions}
-                foods={foods}
-                meal={mealFilter}
-                setMeal={setMealFilter}
-                food={foodFilter}
-                setFood={setFoodFilter}
-                from={from}
-                setFrom={setFrom}
-                to={to}
-                setTo={setTo}
-              />
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Date / Day</th>
-                      <th>Meal</th>
-                      <th>Food</th>
-                      <th>Initial Plan</th>
-                      <th>ML Predicted</th>
-                      <th>Final Confirmed</th>
-                      <th>Actual Prepared</th>
-                      <th>Sold</th>
-                      <th>Actual Wasted</th>
-                      <th>Potential Excess*</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredRecords.map((x) => (
-                      <tr
-                        key={x.id}
-                        onClick={() => setSelected(x)}
-                        className="click-row"
-                      >
-                        <td>
-                          {x.date}
-                          <small>{x.weekday}</small>
-                        </td>
-                        <td>{x.meal_period}</td>
-                        <td>{x.food_item}</td>
-                        <td>
-                          {fmt(x.planned_quantity)} {x.unit}
-                        </td>
-                        <td>{fmt(x.predicted_quantity)}</td>
-                        <td>{fmt(x.final_quantity)}</td>
-                        <td>
-                          {x.prepared_quantity == null
-                            ? "—"
-                            : fmt(x.prepared_quantity)}
-                        </td>
-                        <td>
-                          {x.sold_quantity == null ? "—" : fmt(x.sold_quantity)}
-                        </td>
-                        <td>
-                          {x.wasted_quantity == null
-                            ? "—"
-                            : fmt(x.wasted_quantity)}
-                        </td>
-                        <td>{fmt(x.potential_excess)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {filteredRecords.length === 0 && (
-                  <p className="empty">No saved records match these filters.</p>
-                )}
-              </div>
-              <p className="footnote">
-                *Potential excess is initial plan minus ML recommendation
-                (floored at zero). It is not actual waste. Actual wastage is
-                entered by the administrator.
-              </p>
-              {selected && (
-                <div className="panel detail-panel">
-                  <button className="close" onClick={() => setSelected(null)}>
-                    ×
-                  </button>
-                  <h3>Record details · {selected.food_item}</h3>
-                  <p>
-                    {selected.date} · {selected.meal_period}
-                  </p>
-                  <p>
-                    Potential excess: {fmt(selected.potential_excess)}{" "}
-                    {selected.unit} · Actual waste:{" "}
-                    {selected.wasted_quantity == null
-                      ? "Not recorded"
-                      : `${fmt(selected.wasted_quantity)} ${selected.unit}`}
-                  </p>
-                </div>
+                </section>
               )}
-            </>
-          )}
-          {page === "Data Analytics" && (
-            <>
-              <PageHead
-                eyebrow="DATA INSIGHTS"
-                title="Data Analytics"
-                desc="Analytics are calculated from saved end-of-day records and confirmed predictions."
-              />
-              <div className="filters">
-                <Field label="From">
-                  <input
-                    type="date"
-                    value={from}
-                    onChange={(e) => setFrom(e.target.value)}
-                  />
-                </Field>
-                <Field label="To">
-                  <input
-                    type="date"
-                    value={to}
-                    onChange={(e) => setTo(e.target.value)}
-                  />
-                </Field>
-                <Field label="Meal Period">
-                  <select
-                    value={mealFilter}
-                    onChange={(e) => setMealFilter(e.target.value)}
-                  >
-                    <option>All</option>
-                    {mealOptions.map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
-                  </select>
-                </Field>
-              </div>
-              <div className="metric-grid">
-                <Metric
-                  label="Total Prepared"
-                  value={fmt(total("prepared_quantity"))}
-                  unit="units"
-                />
-                <Metric
-                  label="Total Sold"
-                  value={fmt(total("sold_quantity"))}
-                  unit="units"
-                />
-                <Metric
-                  label="Actual Wasted"
-                  value={fmt(total("wasted_quantity"))}
-                  unit="units"
-                />
-                <Metric
-                  label="Waste Percentage"
-                  value={`${wastePct.toFixed(1)}%`}
-                  unit="waste / prepared"
-                />
-              </div>
-              <div className="analytics-grid">
-                <section className="panel">
-                  <h3>Prepared vs Sold</h3>
-                  {chartBars(
-                    [
-                      { label: "Prepared", value: total("prepared_quantity") },
-                      { label: "Sold", value: total("sold_quantity") },
-                    ],
-                    "value",
-                  )}
-                </section>
-                <section className="panel">
-                  <h3>Meal-wise Actual Wastage</h3>
-                  {chartBars(
-                    mealOptions.map((m) => ({
-                      label: m,
-                      value: actuals
-                        .filter((x) => x.meal_period === m)
-                        .reduce((s, x) => s + n(x.wasted_quantity), 0),
-                    })),
-                    "value",
-                  )}
-                </section>
-                <section className="panel">
-                  <h3>Most Wasted Food Items</h3>
-                  {chartBars(
-                    [...new Set(actuals.map((x) => x.food_item))]
-                      .map((f) => ({
-                        label: f,
-                        value: actuals
-                          .filter((x) => x.food_item === f)
-                          .reduce((s, x) => s + n(x.wasted_quantity), 0),
-                      }))
-                      .sort((a, b) => b.value - a.value)
-                      .slice(0, 6),
-                    "value",
-                  )}
-                </section>
-                <section className="panel">
-                  <h3>Daily Wastage Trend</h3>
-                  {chartBars(
-                    [...new Set(actuals.map((x) => x.date))]
-                      .sort()
-                      .slice(-10)
-                      .map((d) => ({
-                        label: d,
-                        value: actuals
-                          .filter((x) => x.date === d)
-                          .reduce((s, x) => s + n(x.wasted_quantity), 0),
-                      })),
-                    "value",
-                  )}
-                </section>
-                <section className="panel">
-                  <h3>Calculated Excess by Food Item</h3>
-                  {chartBars(
-                    [...new Set(actuals.map((x) => x.food_item))]
-                      .map((food) => ({
-                        label: food,
-                        value: actuals
-                          .filter((x) => x.food_item === food)
-                          .reduce(
-                            (sum, x) => sum + n(x.quantity_excess),
-                            0,
-                          ),
-                      }))
-                      .sort((a, b) => b.value - a.value)
-                      .slice(0, 6),
-                    "value",
-                  )}
-                  <p className="footnote">
-                    Calculated excess is the amount above the saved model
-                    requirement; it is not confirmed physical waste.
-                  </p>
-                </section>
-              </div>
-              <div className="panel">
-                <h3>Initial Plan vs ML Prediction vs Actual Prepared</h3>
-                {chartBars(
-                  filteredRecords.map((x) => ({
-                    label: `${x.date} · ${x.food_item}`,
-                    value:
-                      x.prepared_quantity == null
-                        ? x.predicted_quantity
-                        : x.prepared_quantity,
-                  })),
-                  "value",
-                )}
-                <p className="footnote">
-                  This comparison uses the latest saved record per prediction.
-                  No model accuracy or estimated actual waste is fabricated.
-                  Potential plan excess and calculated preparation excess are
-                  not model outputs of confirmed waste.
-                </p>
-              </div>
             </>
           )}
         </div>
       </main>
-      {foodModal && (
-        <div className="modal-backdrop">
-          <form className="modal panel" onSubmit={saveFood}>
-            <button
-              type="button"
-              className="close"
-              onClick={() => setFoodModal(false)}
-            >
-              ×
-            </button>
-            <h2>{foodEditing ? "Edit Food Item" : "Add Food Item"}</h2>
-            <div className="form-grid">
-              <Field label="Food Name">
-                <input
-                  required
-                  readOnly={foodEditing}
-                  value={foodForm.name}
-                  onChange={(e) =>
-                    setFoodForm((s) => ({ ...s, name: e.target.value }))
-                  }
-                />
-              </Field>
-              <Field label="Meal Period">
-                <select
-                  value={foodForm.meal_period}
-                  onChange={(e) =>
-                    setFoodForm((s) => ({ ...s, meal_period: e.target.value }))
-                  }
-                >
-                  {mealOptions.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Category">
-                <select
-                  value={foodForm.category}
-                  onChange={(e) =>
-                    setFoodForm((s) => ({ ...s, category: e.target.value }))
-                  }
-                >
-                  <option>Go-to-order</option>
-                  <option>Prepared Food</option>
-                  <option>Made to Order</option>
-                </select>
-              </Field>
-              <Field label="Measurement Unit">
-                <select
-                  value={foodForm.unit}
-                  onChange={(e) =>
-                    setFoodForm((s) => ({ ...s, unit: e.target.value }))
-                  }
-                >
-                  <option>kg</option>
-                  <option>pieces</option>
-                </select>
-              </Field>
-            </div>
-            <button className="primary-button">Save Food Item</button>
-          </form>
-        </div>
-      )}
     </div>
   );
 }
+
 function Metric({ label, value, unit, icon }) {
   return (
     <article className="metric-card">
@@ -1310,6 +811,7 @@ function Metric({ label, value, unit, icon }) {
     </article>
   );
 }
+
 function PageHead({ eyebrow, title, desc }) {
   return (
     <div className="page-heading">
@@ -1319,6 +821,7 @@ function PageHead({ eyebrow, title, desc }) {
     </div>
   );
 }
+
 function Field({ label, children }) {
   return (
     <label className="field">
@@ -1327,47 +830,5 @@ function Field({ label, children }) {
     </label>
   );
 }
-function Filters({
-  meals,
-  foods,
-  meal,
-  setMeal,
-  food,
-  setFood,
-  from,
-  setFrom,
-  to,
-  setTo,
-}) {
-  return (
-    <div className="filters">
-      <Field label="From">
-        <input
-          type="date"
-          value={from}
-          onChange={(e) => setFrom(e.target.value)}
-        />
-      </Field>
-      <Field label="To">
-        <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-      </Field>
-      <Field label="Meal Period">
-        <select value={meal} onChange={(e) => setMeal(e.target.value)}>
-          <option>All</option>
-          {meals.map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
-      </Field>
-      <Field label="Food Item">
-        <select value={food} onChange={(e) => setFood(e.target.value)}>
-          <option>All</option>
-          {[...new Set(foods.map((x) => x.name))].map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
-      </Field>
-    </div>
-  );
-}
+
 export default App;
