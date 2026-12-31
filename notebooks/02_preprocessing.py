@@ -1,15 +1,20 @@
+import sys
+from pathlib import Path
 
 import pandas as pd
-from pathlib import Path
 
 # ==========================================
 # 1. FILE PATHS
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
+from backend.attendance_estimator import extract_daily_attendance
 
 INPUT_FILE = BASE_DIR / "dataset" / "food_preparation_training_dataset.csv"
 OUTPUT_FILE = BASE_DIR / "dataset" / "preprocessed_food_dataset.csv"
+ATTENDANCE_FILE = BASE_DIR / "dataset" / "daily_attendance_history.csv"
 
 # ==========================================
 # 2. FOOD ITEMS SUPPORTED BY ML
@@ -56,8 +61,7 @@ categorical_features = [
     "Meal_Type",
     "Event_Type",
     "Exam_Type",
-    "Food_Item",
-    "Product_Type"
+    "Food_Item"
 ]
 
 feature_columns = numeric_features + categorical_features
@@ -71,6 +75,15 @@ target_column = "Actual_Preparation"
 df = pd.read_csv(INPUT_FILE)
 
 print("Original dataset shape:", df.shape)
+
+daily_attendance = extract_daily_attendance(df)
+daily_attendance.to_csv(ATTENDANCE_FILE, index=False)
+print(
+    "Saved validated daily attendance history:",
+    len(daily_attendance),
+    "dates to",
+    ATTENDANCE_FILE,
+)
 
 required_columns = [
     "Date",
@@ -140,7 +153,7 @@ df["Measurement_Unit"] = (
 # ==========================================
 
 df = df[
-    df["Product_Type"] == "Prepared Food"
+    df["Food_Item"].isin(PREPARED_ITEMS)
 ].copy()
 
 # Check the exact food-item list.
@@ -149,7 +162,7 @@ expected_items = set(PREPARED_ITEMS)
 
 if actual_items != expected_items:
     raise ValueError(
-        f"Prepared food item mismatch.\n"
+        f"Prepared Food item mismatch.\n"
         f"Missing: {sorted(expected_items - actual_items)}\n"
         f"Unexpected: {sorted(actual_items - expected_items)}"
     )
@@ -276,7 +289,7 @@ print("Duplicate rows removed:", before - len(df))
 selected_columns = (
     ["Date"]
     + feature_columns
-    + ["Measurement_Unit", target_column]
+    + ["Product_Type", "Measurement_Unit", target_column]
 )
 
 df = df[selected_columns].copy()
@@ -318,7 +331,7 @@ print(df["Date"].min(), "to", df["Date"].max())
 
 print("\nUnique dates:", df["Date"].nunique())
 
-print("\nPrepared food items:", df["Food_Item"].nunique())
+print("\nPrepared Food items:", df["Food_Item"].nunique())
 
 print("\nFood item distribution:")
 print(df["Food_Item"].value_counts())

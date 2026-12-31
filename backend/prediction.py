@@ -6,7 +6,8 @@ def predict_food_quantity(
     request,
     models,
     feature_columns,
-    food_details
+    food_details,
+    attendance_estimates=None,
 ):
     food_item = request.food_item
 
@@ -29,9 +30,10 @@ def predict_food_quantity(
         "Meal_Type": request.meal_type,
         "Event_Type": request.event_type,
         "Exam_Type": request.exam_type,
-        "Food_Item": food_item,
-        "Product_Type": request.product_type
+        "Food_Item": food_item
     }
+    if attendance_estimates is not None:
+        input_data.update(attendance_estimates)
 
     # Use the exact feature order saved during training.
     columns = feature_columns[unit]

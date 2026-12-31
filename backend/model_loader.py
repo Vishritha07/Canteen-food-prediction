@@ -3,8 +3,27 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+from backend.attendance_estimator import (
+    ATTENDANCE_COLUMNS,
+    HistoricalAttendanceEstimator,
+    load_daily_attendance,
+)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = BASE_DIR / "models"
+ATTENDANCE_HISTORY_PATH = BASE_DIR / "dataset" / "daily_attendance_history.csv"
+EXPECTED_FEATURE_COLUMNS = [
+    "DayOfMonth",
+    "Month",
+    "DayOfWeek",
+    "Meal_Type",
+    "Event_Type",
+    "Exam_Type",
+    "Food_Item",
+]
+EXPECTED_ENHANCED_FEATURE_COLUMNS = (
+    EXPECTED_FEATURE_COLUMNS + list(ATTENDANCE_COLUMNS)
+)
 
 # Preprocessed dataset used for ML metadata
 DATASET_PATH = BASE_DIR / "dataset" / "preprocessed_food_dataset.csv"
@@ -28,6 +47,25 @@ def load_model_artifacts():
         MODEL_DIR / "feature_columns_kg.pkl"
     )
 
+    for unit, model, features in (
+        ("pieces", pieces_model, list(pieces_features)),
+        ("kg", kg_model, list(kg_features)),
+    ):
+        if features not in (
+            EXPECTED_FEATURE_COLUMNS,
+            EXPECTED_ENHANCED_FEATURE_COLUMNS,
+        ):
+            raise ValueError(
+                f"Unexpected {unit} model features: {features}"
+            )
+
+        model_input_count = getattr(model, "n_features_in_", None)
+        if model_input_count != len(features):
+            raise ValueError(
+                f"The {unit} model expects {model_input_count} features, "
+                f"but its feature list contains {len(features)}."
+            )
+
     return (
         {"pieces": pieces_model, "kg": kg_model},
         {
@@ -35,6 +73,13 @@ def load_model_artifacts():
             "kg": list(kg_features)
         }
     )
+
+
+def load_attendance_estimator():
+    history = load_daily_attendance(ATTENDANCE_HISTORY_PATH)
+    if history.empty:
+        raise ValueError("Daily attendance history contains no records.")
+    return HistoricalAttendanceEstimator(history)
 
 
 def load_dataset_metadata():

@@ -1,15 +1,15 @@
 
 from datetime import date
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class PredictionRequest(BaseModel):
     date: date
-    food_item: str
-    meal_type: str
-    event_type: str
-    exam_type: str
-    product_type: str
+    food_item: str = Field(min_length=1)
+    meal_type: str = Field(min_length=1)
+    event_type: str = Field(min_length=1)
+    exam_type: str = Field(min_length=1)
+    product_type: str = Field(min_length=1)
 
 
 class PredictionResponse(BaseModel):

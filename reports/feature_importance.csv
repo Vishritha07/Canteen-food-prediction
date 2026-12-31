@@ -1,43 +1,55 @@
-Feature,Importance,Measurement_Unit
-numeric__DayOfWeek,0.31454375387408545,kg
-numeric__DayOfMonth,0.2565640413168083,kg
-numeric__Month,0.2262115036361849,kg
-categorical__Food_Item_Fried Rice,0.03089756902326269,kg
-categorical__Food_Item_Noodles,0.030533486421160567,kg
-categorical__Food_Item_Pulao,0.02996814665248241,kg
-categorical__Food_Item_Meals,0.02882926113769971,kg
-categorical__Food_Item_Gobi Manchurian,0.026229290821087416,kg
-categorical__Meal_Type_Breakfast,0.011054076722498888,kg
-categorical__Meal_Type_Lunch,0.010944749404700823,kg
-categorical__Food_Item_Sajjige-Avalakki,0.010765830610674883,kg
-categorical__Exam_Type_SEE,0.00783091777129377,kg
-categorical__Exam_Type_IA,0.007455515444516211,kg
-categorical__Event_Type_Exam,0.0037797921733098644,kg
-categorical__Event_Type_Sports,0.0024830754657879824,kg
-categorical__Event_Type_Cultural,0.0019089895244461,kg
-categorical__Product_Type_Prepared Food,0.0,kg
-numeric__DayOfMonth,0.3013698018955328,pieces
-numeric__Month,0.17287130886764504,pieces
-numeric__DayOfWeek,0.150035363279667,pieces
-categorical__Food_Item_Masala Dosa,0.027236812351814143,pieces
-categorical__Food_Item_Puffs,0.023924996494683517,pieces
-categorical__Food_Item_Goli Bajje,0.023667910475127212,pieces
-categorical__Food_Item_Buns,0.02227613937762619,pieces
-categorical__Food_Item_Idli,0.02203381089468656,pieces
-categorical__Food_Item_Ambade,0.02196846658292065,pieces
-categorical__Food_Item_Sandwich,0.02150309526205425,pieces
-categorical__Food_Item_Neeruli Bajje,0.02110035039843312,pieces
-categorical__Food_Item_Poori,0.020825659146871928,pieces
-categorical__Food_Item_Bonde,0.02077405238061493,pieces
-categorical__Exam_Type_SEE,0.01925395768407865,pieces
-categorical__Food_Item_Plain Dosa,0.019166698848452384,pieces
-categorical__Exam_Type_IA,0.018892701141374472,pieces
-categorical__Meal_Type_Breakfast,0.018844805840954496,pieces
-categorical__Food_Item_Set Dosa,0.01868248646232223,pieces
-categorical__Food_Item_Samosa,0.01838213514636418,pieces
-categorical__Meal_Type_Lunch,0.01634614694287123,pieces
-categorical__Meal_Type_Snacks,0.013055867959003443,pieces
-categorical__Event_Type_Exam,0.0040611489471504714,pieces
-categorical__Event_Type_Cultural,0.0025058183892011235,pieces
-categorical__Event_Type_Sports,0.001220465230550047,pieces
-categorical__Product_Type_Prepared Food,0.0,pieces
+Feature,Importance,Measurement_Unit,Model
+categorical__Event_Type_Normal,0.25072031615197166,kg,Attendance-enhanced Random Forest
+categorical__Event_Type_Exam,0.22055509776769322,kg,Attendance-enhanced Random Forest
+categorical__Exam_Type_None,0.19205564737733158,kg,Attendance-enhanced Random Forest
+categorical__Event_Type_Cultural,0.05686177099961562,kg,Attendance-enhanced Random Forest
+numeric__DayOfWeek,0.05359796512164217,kg,Attendance-enhanced Random Forest
+categorical__Event_Type_Sports,0.048652845544112325,kg,Attendance-enhanced Random Forest
+categorical__Meal_Type_Lunch,0.028437724961718612,kg,Attendance-enhanced Random Forest
+numeric__Engineering_Canteen_Visits,0.0231861906168657,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Noodles,0.021834387303332797,kg,Attendance-enhanced Random Forest
+numeric__Degree_Student_Visits,0.01889093827335337,kg,Attendance-enhanced Random Forest
+numeric__Engineering_Attendance,0.016015756687611266,kg,Attendance-enhanced Random Forest
+categorical__Exam_Type_SSE,0.012728660618241239,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Meals,0.008060788800657387,kg,Attendance-enhanced Random Forest
+categorical__Meal_Type_Breakfast,0.007923745932515472,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Sajjige-Avalakki,0.006847289237080256,kg,Attendance-enhanced Random Forest
+numeric__PU_Student_Visits,0.005932800806196575,kg,Attendance-enhanced Random Forest
+numeric__DayOfMonth,0.005544351477428025,kg,Attendance-enhanced Random Forest
+numeric__Diploma_Student_Visits,0.005422104462394725,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Fried Rice,0.004644647645390958,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Pulao,0.004226281646373228,kg,Attendance-enhanced Random Forest
+categorical__Meal_Type_Snacks,0.0028894755906021963,kg,Attendance-enhanced Random Forest
+numeric__Month,0.0022277272317401658,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Gobi Manchurian,0.0020164177072576357,kg,Attendance-enhanced Random Forest
+categorical__Exam_Type_IA,0.0007270680388737498,kg,Attendance-enhanced Random Forest
+categorical__Food_Item_Idli,0.24100140213634377,pieces,Attendance-enhanced Random Forest
+categorical__Event_Type_Normal,0.1233947423902024,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Sandwich,0.11698333367889058,pieces,Attendance-enhanced Random Forest
+categorical__Event_Type_Exam,0.09832026277201437,pieces,Attendance-enhanced Random Forest
+categorical__Exam_Type_None,0.09441246093987304,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Samosa,0.06979141522637691,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Puffs,0.04752722844976083,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Neeruli Bajje,0.04395941364749542,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Buns,0.029064174566105685,pieces,Attendance-enhanced Random Forest
+numeric__DayOfWeek,0.024125213251399186,pieces,Attendance-enhanced Random Forest
+categorical__Event_Type_Cultural,0.016330256849705797,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Masala Dosa,0.014286567579534245,pieces,Attendance-enhanced Random Forest
+categorical__Event_Type_Sports,0.011346042505397471,pieces,Attendance-enhanced Random Forest
+numeric__Engineering_Canteen_Visits,0.008587919532983965,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Set Dosa,0.007015475514240789,pieces,Attendance-enhanced Random Forest
+numeric__Engineering_Attendance,0.006845289318927544,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Poori,0.00604278794460882,pieces,Attendance-enhanced Random Forest
+numeric__Degree_Student_Visits,0.005670244817505643,pieces,Attendance-enhanced Random Forest
+categorical__Exam_Type_SSE,0.004122902775206013,pieces,Attendance-enhanced Random Forest
+numeric__DayOfMonth,0.004021352190303483,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Goli Bajje,0.003946807101063268,pieces,Attendance-enhanced Random Forest
+numeric__Diploma_Student_Visits,0.0035897273349199733,pieces,Attendance-enhanced Random Forest
+numeric__PU_Student_Visits,0.003497553129686279,pieces,Attendance-enhanced Random Forest
+categorical__Meal_Type_Snacks,0.003043257918614934,pieces,Attendance-enhanced Random Forest
+categorical__Meal_Type_Breakfast,0.0030309389430314146,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Plain Dosa,0.0026816738884722514,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Ambade,0.0023887462415248914,pieces,Attendance-enhanced Random Forest
+categorical__Food_Item_Bonde,0.0023594660672264325,pieces,Attendance-enhanced Random Forest
+numeric__Month,0.0020749290830929783,pieces,Attendance-enhanced Random Forest
+categorical__Exam_Type_IA,0.0005384142054916088,pieces,Attendance-enhanced Random Forest
