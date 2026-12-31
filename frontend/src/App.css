@@ -199,6 +199,16 @@ h1 {
   opacity: 0.55;
   cursor: not-allowed;
 }
+.secondary-button {
+  border: 1px solid #aebba9;
+  border-radius: 9px;
+  background: white;
+  color: #315b40;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 16px;
+}
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
