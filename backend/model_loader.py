@@ -11,7 +11,7 @@ from backend.attendance_estimator import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = BASE_DIR / "models"
-ATTENDANCE_HISTORY_PATH = BASE_DIR / "dataset" / "daily_attendance_history.csv"
+ATTENDANCE_HISTORY_PATH = BASE_DIR / "dataset" / "daily_attendance_dataset.csv"
 EXPECTED_FEATURE_COLUMNS = [
     "DayOfMonth",
     "Month",
