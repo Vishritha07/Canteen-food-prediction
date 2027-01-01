@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from backend import persistence
 from backend.model_loader import (
+    load_attendance_estimator,
     load_dataset_metadata,
     load_menu_metadata,
     load_model_artifacts,
@@ -16,9 +17,9 @@ from backend.schemas import PredictionRequest
 
 
 app = FastAPI(title="Canteen Food Prediction API", version="3.0.0")
+
 app.add_middleware(
     CORSMiddleware,
-        CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -33,10 +34,10 @@ try:
     models, feature_columns = load_model_artifacts()
     metadata = load_dataset_metadata()
     menu_items = load_menu_metadata(metadata["food_details"])
+    attendance_estimator = load_attendance_estimator()
     persistence.initialize()
 except Exception as exc:
     raise RuntimeError(f"Could not initialize prediction backend: {exc}")
-
 
 class PredictionSave(BaseModel):
     date: Date
@@ -115,8 +116,18 @@ def predict(request: PredictionRequest):
             raise ValueError("Invalid exam type.")
         if request.product_type not in details["product_types"]:
             raise ValueError("Invalid food category.")
+        attendance_estimates = attendance_estimator.estimate(
+            request.date,
+            request.event_type,
+            request.exam_type,
+        )
+
         return predict_food_quantity(
-            request, models, feature_columns, metadata["food_details"]
+            request,
+            models,
+            feature_columns,
+            metadata["food_details"],
+            attendance_estimates,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
@@ -137,7 +148,7 @@ def save_prediction(item: PredictionSave):
 def get_predictions(date: Optional[Date] = None):
     if date is not None:
         return persistence.rows(
-            "SELECT * FROM predictions WHERE date=? "
+            "SELECT * FROM predictions WHERE date=%s "
             "ORDER BY meal_period, food_item",
             (date.isoformat(),),
         )
@@ -154,7 +165,7 @@ def confirm_prediction(prediction_id: int, item: ConfirmFinalQuantity):
     if not updated:
         raise HTTPException(status_code=404, detail="Prediction not found.")
     return persistence.rows(
-        "SELECT * FROM predictions WHERE id=?", (prediction_id,)
+        "SELECT * FROM predictions WHERE id=%s", (prediction_id,)
     )[0]
 
 
@@ -168,14 +179,14 @@ def save_prediction_outcome(prediction_id: int, item: PredictionOutcome):
     if not updated:
         raise HTTPException(status_code=404, detail="Prediction not found.")
     return persistence.rows(
-        "SELECT * FROM predictions WHERE id=?", (prediction_id,)
+        "SELECT * FROM predictions WHERE id=%s", (prediction_id,)
     )[0]
 
 
 @app.get("/api/daily-events/{date}")
 def get_daily_event(date: Date):
     rows = persistence.rows(
-        "SELECT * FROM daily_dates WHERE date=?", (date.isoformat(),)
+        "SELECT * FROM daily_dates WHERE date=%s", (date.isoformat(),)
     )
     if not rows:
         return {"date": date.isoformat(), "event_type": "Normal", "exam_type": "None", "exists": False}
@@ -212,7 +223,7 @@ def save_daily_event(date: Date, item: DailyEventSave):
 @app.get("/api/overview")
 def get_overview(date: Date):
     prediction_rows = persistence.rows(
-        "SELECT * FROM predictions WHERE date=? "
+        "SELECT * FROM predictions WHERE date=%s "
         "ORDER BY meal_period, food_item",
         (date.isoformat(),),
     )
@@ -335,7 +346,7 @@ def add_food(item: FoodSave):
         )
 
     existing_override = persistence.rows(
-        "SELECT * FROM food_overrides WHERE LOWER(name)=LOWER(?)", (name,)
+        "SELECT * FROM food_overrides WHERE LOWER(name)=LOWER(%s)", (name,)
     )
     if existing_override:
         raise HTTPException(
@@ -348,7 +359,7 @@ def add_food(item: FoodSave):
             """
             INSERT INTO food_overrides
                 (name, meal_period, category, unit, active)
-            VALUES (?, ?, ?, ?, 1)
+            VALUES (%s, %s, %s, %s, 1)
             """,
             (name, item.meal_period, item.category, item.unit),
         )
@@ -358,7 +369,7 @@ def add_food(item: FoodSave):
 @app.patch("/api/food-items/{name}")
 def deactivate_food(name: str):
     existing = persistence.rows(
-        "SELECT * FROM food_overrides WHERE name=?", (name,)
+        "SELECT * FROM food_overrides WHERE name=%s", (name,)
     )
     menu_item = next(
         (item for item in menu_items if item["name"] == name),
@@ -370,7 +381,7 @@ def deactivate_food(name: str):
     if existing:
         with persistence.connect() as db:
             db.execute(
-                "UPDATE food_overrides SET active=0 WHERE name=?", (name,)
+                "UPDATE food_overrides SET active=0 WHERE name=%s", (name,)
             )
     else:
         with persistence.connect() as db:
@@ -378,7 +389,7 @@ def deactivate_food(name: str):
                 """
                 INSERT INTO food_overrides
                     (name, meal_period, category, unit, active)
-                VALUES (?, ?, ?, ?, 0)
+                VALUES (%s, %s, %s, %s, 0)
                 """,
                 (
                     menu_item["name"],
